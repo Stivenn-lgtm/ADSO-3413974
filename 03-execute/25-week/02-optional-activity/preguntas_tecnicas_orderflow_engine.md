@@ -1,4 +1,4 @@
-# Preguntas técnicas para la sustentación — OrderFlow Engine
+# Preguntas - OrderFlow Engine
 
 1. **¿Cuál es la secuencia de procesamiento que debe seguir el motor de precios para aplicar correctamente los combos, los descuentos por escala, los obsequios, la base gravable y los impuestos, evitando descuentos duplicados?**
 

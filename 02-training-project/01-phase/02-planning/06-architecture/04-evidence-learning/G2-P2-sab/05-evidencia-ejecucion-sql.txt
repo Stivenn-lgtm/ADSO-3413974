@@ -1,0 +1,71 @@
+﻿================================================================================
+EVIDENCIA DE EJECUCIÓN REAL DEL SCRIPT SQL — B5 (GUÍA 2 · PRODUCTO 2)
+Proyecto: Sistema de Asistencia Biométrica (SAB) · Ficha 3413974
+Autor: @Stivenn-lgtm
+Fecha de ejecución: 2026-11-27 11:08:33 -05:00
+Motor SQL ejecutado: SQLite 3.54.1 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76 (64-bit) (PRAGMA foreign_keys = ON)
+Script fuente: 05-script-creacion-sab.sql
+Resultado de creación de las 14 tablas e índices: EXITOSO (0 errores)
+================================================================================
+
+                info
+-------------------------------------
+=== TABLAS CREADAS (14 esperadas) ===
+total_tablas
+------------
+          14
+       tabla
+-------------------
+aprendiz
+asistencia
+auditoria
+excusa
+ficha
+ficha_instructor
+incidencia
+parametro_sistema
+programa_formacion
+registro_biometrico
+sede
+sesion
+token_qr
+usuario
+         info
+-----------------------
+=== INDICES CREADOS ===
+         indice              tabla
+-------------------------  ----------
+idx_asistencia_aprendiz    asistencia
+idx_auditoria_fecha_actor  auditoria
+idx_excusa_aprendiz_est    excusa
+idx_ficha_sede             ficha
+idx_incidencia_sesion_est  incidencia
+idx_sesion_ficha_apertura  sesion
+                    info
+---------------------------------------------
+=== VERIFICACION DE DATOS DEMO INSERTADOS ===
+codigo_ficha  estado_sesion  estado_asistencia     origen         marca_tiempo
+------------  -------------  -----------------  -------------  -------------------
+3413974       activa         presente           biometrica_qr  2026-11-27 07:00:09
+integrity_check
+---------------
+ok
+
+================================================================================
+PRUEBAS NEGATIVAS DE REGLAS DE NEGOCIO Y RESTRICCIONES (ERRORES ESPERADOS)
+================================================================================
+[Prueba 1 - RN-06 Unicidad asistencia (id_sesion, id_aprendiz) duplicada]:
+  Esperado: Error UNIQUE constraint failed
+  Obtenido: Error in 2nd command line argument: UNIQUE constraint failed: asistencia.id_sesion, asistencia.id_aprendiz
+
+[Prueba 2 - RN-07 Asistencia manual sin motivo_manual (CHECK ck_asistencia_manual)]:
+  Esperado: Error CHECK constraint failed
+  Obtenido: Error in 2nd command line argument: CHECK constraint failed: ck_asistencia_manual
+
+[Prueba 3 - Integridad referencial ON DELETE RESTRICT al intentar borrar sede con ficha]:
+  Esperado: Error FOREIGN KEY constraint failed
+  Obtenido: Error in 2nd command line argument: FOREIGN KEY constraint failed
+================================================================================
+CONCLUSIÓN: Las 14 tablas, 6 índices, llaves PK/FK/UK y restricciones CHECK
+ejecutaron sin errores y validaron correctamente las reglas de negocio de SAB.
+================================================================================

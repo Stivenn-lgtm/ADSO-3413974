@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 930" width="1340" height="930" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <rect width="1340" height="930" fill="#FFFFFF"/>
+  <text x="670" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#185200">Modelo Lógico Relacional en 3FN (B2) — 14 Tablas con PK, FK, UK y Tipos (SAB · PostgreSQL 16)</text>
+
+  <!-- Relations -->
+  <g stroke-width="1.5" fill="none">
+    <line x1="255" y1="108" x2="330" y2="108" stroke="#334155"/>
+    <path d="M255,250 L292,250 L292,165 L330,165" stroke="#334155"/>
+    <line x1="560" y1="125" x2="635" y2="125" stroke="#B45309"/>
+    <line x1="885" y1="125" x2="970" y2="125" stroke="#B45309"/>
+    <line x1="1100" y1="238" x2="1100" y2="300" stroke="#226D00"/>
+    <line x1="1100" y1="452" x2="1100" y2="515" stroke="#AD1457"/>
+    <line x1="445" y1="220" x2="445" y2="335" stroke="#226D00"/>
+    <line x1="330" y1="422" x2="262" y2="422" stroke="#006B5E" stroke-width="2"/>
+    <line x1="585" y1="422" x2="645" y2="422" stroke="#226D00"/>
+    <line x1="895" y1="410" x2="970" y2="410" stroke="#226D00"/>
+    <line x1="445" y1="518" x2="445" y2="575" stroke="#B45309"/>
+    <path d="M585,485 L615,485 L615,650 L645,650" stroke="#334155"/>
+    <path d="M970,435 L932,435 L932,650 L895,650" stroke="#334155"/>
+    <path d="M560,192 L595,192 L595,275 L1005,275 L1005,300" stroke="#226D00" stroke-dasharray="4,3"/>
+    <path d="M1240,125 L1295,125 L1295,882 L145,882 L145,795" stroke="#475569"/>
+    <path d="M1240,150 L1275,150 L1275,785 L1235,785" stroke="#475569" stroke-dasharray="4,3"/>
+  </g>
+
+  <!-- Tables -->
+  <g font-size="10.5">
+    <!-- sede -->
+    <g transform="translate(28,45)">
+      <rect width="227" height="122" fill="#FFF" stroke="#334155" stroke-width="1.6"/>
+      <rect width="227" height="24" fill="#E2E8F0" stroke="#334155" stroke-width="1.6"/>
+      <text x="113" y="16" text-anchor="middle" font-size="12" font-weight="700">sede</text>
+      <text x="8" y="42" font-weight="700">PK id_sede : INTEGER</text>
+      <text x="8" y="58">UK codigo_sede : VARCHAR(20)</text>
+      <text x="8" y="74">nombre : VARCHAR(100)</text>
+      <text x="8" y="90">ciudad : VARCHAR(60)</text>
+      <text x="8" y="106">estado : VARCHAR(15)</text>
+    </g>
+
+    <!-- programa_formacion -->
+    <g transform="translate(28,190)">
+      <rect width="227" height="112" fill="#FFF" stroke="#334155" stroke-width="1.6"/>
+      <rect width="227" height="24" fill="#E2E8F0" stroke="#334155" stroke-width="1.6"/>
+      <text x="113" y="16" text-anchor="middle" font-size="12" font-weight="700">programa_formacion</text>
+      <text x="8" y="42" font-weight="700">PK id_programa : INTEGER</text>
+      <text x="8" y="58">UK codigo_programa : VARCHAR(20)</text>
+      <text x="8" y="74">nombre_programa : VARCHAR(120)</text>
+      <text x="8" y="90">nivel_formacion : VARCHAR(30)</text>
+    </g>
+
+    <!-- ficha -->
+    <g transform="translate(330,65)">
+      <rect width="230" height="154" fill="#FFF" stroke="#226D00" stroke-width="1.8"/>
+      <rect width="230" height="24" fill="#E8F5E9" stroke="#226D00" stroke-width="1.8"/>
+      <text x="115" y="16" text-anchor="middle" font-size="12" font-weight="700">ficha</text>
+      <text x="8" y="42" font-weight="700">PK id_ficha : INTEGER</text>
+      <text x="8" y="58" fill="#006B5E">FK id_sede : INTEGER</text>
+      <text x="8" y="74" fill="#006B5E">FK id_programa : INTEGER</text>
+      <text x="8" y="90">UK codigo_ficha : VARCHAR(20)</text>
+      <text x="8" y="106">jornada : VARCHAR(20)</text>
+      <text x="8" y="122">estado : VARCHAR(15)</text>
+    </g>
+
+    <!-- ficha_instructor -->
+    <g transform="translate(635,45)">
+      <rect width="250" height="168" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+      <rect width="250" height="24" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+      <text x="125" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">ficha_instructor (N:M)</text>
+      <text x="8" y="42" font-weight="700">PK id_asignacion : INTEGER</text>
+      <text x="8" y="58" fill="#006B5E">FK id_ficha : INTEGER</text>
+      <text x="8" y="74" fill="#006B5E">FK id_usuario_instructor : INTEGER</text>
+      <text x="8" y="90">es_lider : SMALLINT (0|1)</text>
+      <text x="8" y="106">fecha_asignacion : DATE</text>
+      <text x="8" y="122">fecha_fin : DATE</text>
+      <text x="8" y="138">estado : VARCHAR(15)</text>
+    </g>
+
+    <!-- usuario -->
+    <g transform="translate(970,45)">
+      <rect width="270" height="193" fill="#FFF" stroke="#226D00" stroke-width="1.8"/>
+      <rect width="270" height="24" fill="#E8F5E9" stroke="#226D00" stroke-width="1.8"/>
+      <text x="135" y="16" text-anchor="middle" font-size="12" font-weight="700">usuario</text>
+      <text x="8" y="42" font-weight="700">PK id_usuario : INTEGER</text>
+      <text x="8" y="58">UK documento : VARCHAR(20)</text>
+      <text x="8" y="74">nombre_institucional : VARCHAR(120)</text>
+      <text x="8" y="90">rol : VARCHAR(20)</text>
+      <text x="8" y="106">hash_contrasena : VARCHAR(255)</text>
+      <text x="8" y="122">sal_contrasena : VARCHAR(64)</text>
+      <text x="8" y="138">estado : VARCHAR(15)</text>
+      <text x="8" y="154">intentos_login : INTEGER</text>
+      <text x="8" y="170">ultimo_acceso : TIMESTAMP</text>
+    </g>
+
+    <!-- aprendiz -->
+    <g transform="translate(970,300)">
+      <rect width="270" height="152" fill="#FFF" stroke="#226D00" stroke-width="1.8"/>
+      <rect width="270" height="24" fill="#E8F5E9" stroke="#226D00" stroke-width="1.8"/>
+      <text x="135" y="16" text-anchor="middle" font-size="12" font-weight="700">aprendiz</text>
+      <text x="8" y="42" font-weight="700">PK id_aprendiz : INTEGER</text>
+      <text x="8" y="58" fill="#006B5E">FK,UK id_usuario : INTEGER</text>
+      <text x="8" y="74" fill="#006B5E">FK id_ficha : INTEGER</text>
+      <text x="8" y="90">consentimiento_ley1581 : SMALLINT</text>
+      <text x="8" y="106">fecha_consentimiento : TIMESTAMP</text>
+      <text x="8" y="122">estado_vinculacion : VARCHAR(20)</text>
+    </g>
+
+    <!-- registro_biometrico -->
+    <g transform="translate(970,515)">
+      <rect width="270" height="150" fill="#FFF" stroke="#AD1457" stroke-width="1.8"/>
+      <rect width="270" height="24" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8"/>
+      <text x="135" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#880E4F">registro_biometrico</text>
+      <text x="8" y="42" font-weight="700">PK id_biometria : INTEGER</text>
+      <text x="8" y="58" fill="#006B5E">FK,UK id_aprendiz : INTEGER</text>
+      <text x="8" y="74">referencia_cifrada : VARCHAR(512)</text>
+      <text x="8" y="90">estado : VARCHAR(20)</text>
+      <text x="8" y="106">fecha_enrolamiento : TIMESTAMP</text>
+      <text x="8" y="122">fecha_baja : TIMESTAMP</text>
+    </g>
+
+    <!-- token_qr -->
+    <g transform="translate(28,358)">
+      <rect width="234" height="136" fill="#FFF" stroke="#006B5E" stroke-width="2"/>
+      <rect width="234" height="24" fill="#CCFBF1" stroke="#006B5E" stroke-width="2"/>
+      <text x="117" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#004D40">token_qr (ON DELETE CASCADE)</text>
+      <text x="8" y="42" font-weight="700">PK,FK id_sesion : INTEGER</text>
+      <text x="8" y="58" font-weight="700">PK secuencia_qr : INTEGER</text>
+      <text x="8" y="74">UK firma_aleatoria : VARCHAR(128)</text>
+      <text x="8" y="90">fecha_emision : TIMESTAMP</text>
+      <text x="8" y="106">fecha_expiracion : TIMESTAMP</text>
+    </g>
+
+    <!-- sesion -->
+    <g transform="translate(330,335)">
+      <rect width="255" height="183" fill="#FFF" stroke="#226D00" stroke-width="1.8"/>
+      <rect width="255" height="24" fill="#E8F5E9" stroke="#226D00" stroke-width="1.8"/>
+      <text x="127" y="16" text-anchor="middle" font-size="12" font-weight="700">sesion</text>
+      <text x="8" y="42" font-weight="700">PK id_sesion : INTEGER</text>
+      <text x="8" y="58" fill="#006B5E">FK id_ficha : INTEGER</text>
+      <text x="8" y="74" fill="#006B5E">FK id_usuario_instructor : INTEGER</text>
+      <text x="8" y="90">fecha_apertura : TIMESTAMP</text>
+      <text x="8" y="106">fecha_cierre : TIMESTAMP</text>
+      <text x="8" y="122">estado : VARCHAR(15)</text>
+      <text x="8" y="138">motivo_cancelacion : VARCHAR(255)</text>
+      <text x="8" y="154">ruta_soporte_cancelacion : VARCHAR(255)</text>
+    </g>
+
+    <!-- asistencia -->
+    <g transform="translate(645,335)">
+      <rect width="250" height="183" fill="#FFF" stroke="#226D00" stroke-width="1.8"/>
+      <rect width="250" height="24" fill="#E8F5E9" stroke="#226D00" stroke-width="1.8"/>
+      <text x="125" y="16" text-anchor="middle" font-size="12" font-weight="700">asistencia (UK1: RN-06)</text>
+      <text x="8" y="42" font-weight="700">PK id_asistencia : INTEGER</text>
+      <text x="8" y="58" fill="#006B5E">FK,UK1 id_sesion : INTEGER</text>
+      <text x="8" y="74" fill="#006B5E">FK,UK1 id_aprendiz : INTEGER</text>
+      <text x="8" y="90">estado : VARCHAR(15)</text>
+      <text x="8" y="106">origen : VARCHAR(25)</text>
+      <text x="8" y="122">marca_tiempo : TIMESTAMP</text>
+      <text x="8" y="138">motivo_manual : VARCHAR(255)</text>
+      <text x="8" y="154" fill="#006B5E">FK id_usuario_registro : INTEGER</text>
+    </g>
+
+    <!-- auditoria -->
+    <g transform="translate(28,600)">
+      <rect width="236" height="195" fill="#FFF" stroke="#334155" stroke-width="1.6"/>
+      <rect width="236" height="24" fill="#E2E8F0" stroke="#334155" stroke-width="1.6"/>
+      <text x="118" y="16" text-anchor="middle" font-size="12" font-weight="700">auditoria</text>
+      <text x="8" y="42" font-weight="700">PK id_auditoria : INTEGER</text>
+      <text x="8" y="58" fill="#006B5E">FK id_usuario_actor : INTEGER</text>
+      <text x="8" y="74">operacion : VARCHAR(60)</text>
+      <text x="8" y="90">recurso : VARCHAR(80)</text>
+      <text x="8" y="106">valor_anterior : VARCHAR(500)</text>
+      <text x="8" y="122">valor_nuevo : VARCHAR(500)</text>
+      <text x="8" y="138">fecha_evento : TIMESTAMP</text>
+      <text x="8" y="154">resultado : VARCHAR(20)</text>
+    </g>
+
+    <!-- incidencia -->
+    <g transform="translate(330,575)">
+      <rect width="255" height="205" fill="#FFF" stroke="#B45309" stroke-width="1.6"/>
+      <rect width="255" height="24" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+      <text x="127" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">incidencia</text>
+      <text x="8" y="42" font-weight="700">PK id_incidencia : INTEGER</text>
+      <text x="8" y="58" fill="#006B5E">FK id_sesion : INTEGER</text>
+      <text x="8" y="74" fill="#006B5E">FK id_aprendiz : INTEGER</text>
+      <text x="8" y="90">tipo_incidencia : VARCHAR(40)</text>
+      <text x="8" y="106">intentos_fallidos : INTEGER</text>
+      <text x="8" y="122">estado : VARCHAR(20)</text>
+      <text x="8" y="138">decision_instructor : VARCHAR(255)</text>
+      <text x="8" y="154" fill="#006B5E">FK id_usuario_resuelve : INTEGER</text>
+      <text x="8" y="170">fecha_resolucion : TIMESTAMP</text>
+    </g>
+
+    <!-- excusa -->
+    <g transform="translate(645,575)">
+      <rect width="250" height="205" fill="#FFF" stroke="#334155" stroke-width="1.6"/>
+      <rect width="250" height="24" fill="#E2E8F0" stroke="#334155" stroke-width="1.6"/>
+      <text x="125" y="16" text-anchor="middle" font-size="12" font-weight="700">excusa</text>
+      <text x="8" y="42" font-weight="700">PK id_excusa : INTEGER</text>
+      <text x="8" y="58" fill="#006B5E">FK id_aprendiz : INTEGER</text>
+      <text x="8" y="74" fill="#006B5E">FK id_sesion : INTEGER</text>
+      <text x="8" y="90">tipo_excusa : VARCHAR(40)</text>
+      <text x="8" y="106">descripcion : VARCHAR(500)</text>
+      <text x="8" y="122">ruta_soporte : VARCHAR(255)</text>
+      <text x="8" y="138">estado : VARCHAR(20)</text>
+      <text x="8" y="154" fill="#006B5E">FK id_usuario_confirma : INTEGER</text>
+      <text x="8" y="170">fecha_recepcion : TIMESTAMP</text>
+    </g>
+
+    <!-- parametro_sistema -->
+    <g transform="translate(970,715)">
+      <rect width="265" height="145" fill="#FFF" stroke="#334155" stroke-width="1.6"/>
+      <rect width="265" height="24" fill="#E2E8F0" stroke="#334155" stroke-width="1.6"/>
+      <text x="132" y="16" text-anchor="middle" font-size="12" font-weight="700">parametro_sistema</text>
+      <text x="8" y="42" font-weight="700">PK id_parametro : INTEGER</text>
+      <text x="8" y="58">UK clave : VARCHAR(50)</text>
+      <text x="8" y="74">valor : VARCHAR(100)</text>
+      <text x="8" y="90">descripcion : VARCHAR(200)</text>
+      <text x="8" y="106" fill="#006B5E">FK id_usuario_actualiza : INTEGER</text>
+      <text x="8" y="122">fecha_actualizacion : TIMESTAMP</text>
+    </g>
+  </g>
+
+  <text x="670" y="912" text-anchor="middle" font-size="11" fill="#64748B">14 tablas en 3FN · Nombres y tipos 100 % idénticos al diccionario (B4) y al script SQL (B5) · Autor: @Stivenn-lgtm</text>
+</svg>

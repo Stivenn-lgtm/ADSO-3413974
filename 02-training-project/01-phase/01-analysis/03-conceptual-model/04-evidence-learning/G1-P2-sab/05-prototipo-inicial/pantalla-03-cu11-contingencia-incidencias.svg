@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="1000" height="640" fill="#F7F9FF"/>
+  <!-- CU Label Banner -->
+  <rect x="0" y="0" width="1000" height="40" fill="#92400E"/>
+  <text x="20" y="25" font-size="13" font-weight="700" fill="#FFFFFF">PROTOTIPO SAB · PANTALLA 3 · Caso de Uso: CU-11 Contingencia manual / cancelación y CU-10 Incidencias (RF-BIO-031 a 039)</text>
+
+  <text x="36" y="82" font-size="21" font-weight="700" fill="#181C20">Panel de Contingencia Operativa e Incidencias — Ficha 3413974</text>
+  <text x="36" y="104" font-size="12.5" fill="#5F6368">Toda acción queda registrada con causa, responsable, origen manual y bitácora inmutable (RN-07, RN-08, RN-12)</text>
+
+  <!-- Left Card: Manual Contingency -->
+  <rect x="36" y="126" width="460" height="480" rx="16" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="58" y="158" font-size="15.5" font-weight="700" fill="#92400E">1. Registro Manual de Emergencia (RN-07)</text>
+  <text x="58" y="182" font-size="12" fill="#5F6368">Motivo obligatorio de contingencia *</text>
+  <rect x="58" y="192" width="416" height="42" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="72" y="218" font-size="12" fill="#181C20">Falla temporal del lector biométrico en ambiente 302</text>
+
+  <text x="58" y="260" font-size="12" font-weight="600" fill="#181C20">Aprendices afectados (se marcarán con origen: manual_contingencia):</text>
+  <rect x="58" y="274" width="416" height="175" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g font-size="12" fill="#181C20">
+    <rect x="74" y="292" width="16" height="16" rx="3" fill="#226D00"/><text x="78" y="305" fill="#FFF" font-size="11">✓</text>
+    <text x="102" y="305">Aprendiz Demo 05 · Presente (Manual)</text>
+    <rect x="74" y="330" width="16" height="16" rx="3" fill="#226D00"/><text x="78" y="343" fill="#FFF" font-size="11">✓</text>
+    <text x="102" y="343">Aprendiz Demo 06 · Presente (Manual)</text>
+    <rect x="74" y="368" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+    <text x="102" y="381">Aprendiz Demo 07 · Ausente</text>
+    <text x="74" y="425" font-size="11" fill="#92400E">Nota: En reportes PDF/XLSX se distinguirá explícitamente de Huella+QR.</text>
+  </g>
+
+  <rect x="58" y="468" width="416" height="42" rx="12" fill="#226D00"/>
+  <text x="266" y="494" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Guardar Asistencia Manual Auditada</text>
+
+  <!-- Cancel Session Mini Box -->
+  <rect x="58" y="526" width="416" height="62" rx="12" fill="#FEF2F2" stroke="#EF4444"/>
+  <text x="74" y="548" font-size="12.5" font-weight="700" fill="#991B1B">¿Clase inviable? Cancelar Sesión (RN-08)</text>
+  <text x="74" y="568" font-size="11" fill="#7F1D1D">Requiere motivo + archivo soporte adjunto (PDF/JPG máx. 5 MB).</text>
+  <rect x="360" y="538" width="98" height="34" rx="8" fill="#BA1A1A"/>
+  <text x="409" y="559" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">Cancelar</text>
+
+  <!-- Right Card: Incidencias Queue -->
+  <rect x="518" y="126" width="446" height="480" rx="16" fill="#FFFFFF" stroke="#DFE3E8" stroke-width="1.6"/>
+  <text x="540" y="158" font-size="15.5" font-weight="700" fill="#181C20">2. Buzón de Incidencias (CU-10 · RF-BIO-031..035)</text>
+  <text x="540" y="180" font-size="11.5" fill="#5F6368">Una incidencia rechazada nunca se convierte automáticamente en asistencia.</text>
+
+  <!-- Incident 1 -->
+  <rect x="540" y="200" width="402" height="165" rx="12" fill="#FFFBEB" stroke="#F59E0B"/>
+  <text x="556" y="224" font-size="13" font-weight="700" fill="#92400E">INC-042 · Límite de 3 intentos superado</text>
+  <text x="556" y="246" font-size="11.5" fill="#181C20">Aprendiz Demo 03 · Sesión SES-014 · 07:05:12</text>
+  <text x="556" y="266" font-size="11.5" fill="#5F6368">Causa: 3 fallos consecutivos de cotejo biométrico (RN-05)</text>
+  <rect x="556" y="282" width="370" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="568" y="302" font-size="11" fill="#64748B">Observación de resolución auditada...</text>
+  <rect x="556" y="324" width="175" height="30" rx="8" fill="#226D00"/>
+  <text x="643" y="343" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">Validar presencialmente</text>
+  <rect x="746" y="324" width="180" height="30" rx="8" fill="#BA1A1A"/>
+  <text x="836" y="343" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">Rechazar (sin asistencia)</text>
+
+  <!-- Incident 2 -->
+  <rect x="540" y="384" width="402" height="115" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="556" y="408" font-size="13" font-weight="700" fill="#334155">INC-041 · QR caducado reiterado (Resuelta)</text>
+  <text x="556" y="430" font-size="11.5" fill="#5F6368">Aprendiz Demo 09 · Resuelta por Instructor líder · 07:09</text>
+  <text x="556" y="450" font-size="11.5" fill="#226D00">Decisión: Confirmado presente en aula — trazado en bitácora.</text>
+  <text x="556" y="480" font-size="10.5" fill="#64748B">✓ Sin exposición de plantillas ni imágenes biométricas (RF-BIO-053)</text>
+</svg>

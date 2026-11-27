@@ -1,0 +1,113 @@
+<mxfile host="app.diagrams.net" modified="2026-11-27T15:45:00.000Z" agent="Antigravity" version="24.7.17">
+  <diagram id="g1-p2-act-cu07" name="Actividad CU-07 Registrar Asistencia Biométrica y QR">
+    <mxGraphModel dx="1280" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Swimlanes -->
+        <mxCell id="lane_apr" value="Aprendiz" style="swimlane;startSize=32;fillColor=#E8F5E9;strokeColor=#226D00;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="330" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sys" value="Sistema SAB" style="swimlane;startSize=32;fillColor=#F1F5F9;strokeColor=#1E293B;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="360" y="30" width="460" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_bio" value="Servicio biométrico" style="swimlane;startSize=32;fillColor=#E0F2F1;strokeColor=#006B5E;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="820" y="30" width="300" height="900" as="geometry" />
+        </mxCell>
+
+        <!-- Start / Actions Aprendiz -->
+        <mxCell id="start" value="" style="ellipse;fillColor=#181C20;strokeColor=#181C20;" vertex="1" parent="lane_apr">
+          <mxGeometry x="150" y="50" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="Seleccionar sesión activa&#xa;de su ficha" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#226D00;" vertex="1" parent="lane_apr">
+          <mxGeometry x="65" y="100" width="195" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="Presentar huella digital&#xa;en lector compatible" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#226D00;" vertex="1" parent="lane_apr">
+          <mxGeometry x="65" y="185" width="195" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="Escanear código QR proyectado&#xa;(ventana de 10 s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#226D00;" vertex="1" parent="lane_apr">
+          <mxGeometry x="65" y="430" width="195" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="Visualizar confirmación&#xa;o mensaje genérico" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#226D00;" vertex="1" parent="lane_apr">
+          <mxGeometry x="65" y="750" width="195" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="" style="ellipse;shape=doubleEllipse;fillColor=#181C20;strokeColor=#181C20;" vertex="1" parent="lane_apr">
+          <mxGeometry x="148" y="830" width="28" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- Actions Sistema SAB -->
+        <mxCell id="s1" value="Verificar sesión activa y&#xa;enrolamiento biométrico" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;" vertex="1" parent="lane_sys">
+          <mxGeometry x="120" y="100" width="210" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="d_bio" value="¿Huella&#xa;coincide?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontStyle=1;" vertex="1" parent="lane_sys">
+          <mxGeometry x="175" y="255" width="100" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="s_inc_cnt" value="Incrementar contador de intentos&#xa;y verificar límite (máx. 3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#B45309;" vertex="1" parent="lane_sys">
+          <mxGeometry x="20" y="340" width="195" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="d_lim" value="¿Intentos&#xa;&gt;= 3?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontStyle=1;" vertex="1" parent="lane_sys">
+          <mxGeometry x="255" y="340" width="90" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="s_inc" value="Bloquear flujo ordinario, crear&#xa;incidencia y notificar instructor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;" vertex="1" parent="lane_sys">
+          <mxGeometry x="235" y="435" width="205" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s_en_qr" value="Habilitar etapa QR&#xa;(temporizador 10 s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#226D00;" vertex="1" parent="lane_sys">
+          <mxGeometry x="20" y="435" width="175" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="d_qr" value="¿QR vigente&#xa;y de sesión?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontStyle=1;" vertex="1" parent="lane_sys">
+          <mxGeometry x="155" y="510" width="110" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="d_dup" value="¿Ya existe&#xa;asistencia?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontStyle=1;" vertex="1" parent="lane_sys">
+          <mxGeometry x="155" y="605" width="110" height="70" as="geometry" />
+        </mxCell>
+        <!-- Fork / Join -->
+        <mxCell id="fork" value="" style="shape=rect;fillColor=#181C20;strokeColor=#181C20;" vertex="1" parent="lane_sys">
+          <mxGeometry x="70" y="695" width="280" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="s_save" value="Registrar asistencia válida&#xa;(origen: biométrica_qr)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#226D00;" vertex="1" parent="lane_sys">
+          <mxGeometry x="25" y="720" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s_aud" value="Registrar evento en bitácora&#xa;de auditoría (sin biometría)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#226D00;" vertex="1" parent="lane_sys">
+          <mxGeometry x="225" y="720" width="195" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="join" value="" style="shape=rect;fillColor=#181C20;strokeColor=#181C20;" vertex="1" parent="lane_sys">
+          <mxGeometry x="70" y="782" width="280" height="6" as="geometry" />
+        </mxCell>
+
+        <!-- Actions Servicio Biometrico -->
+        <mxCell id="b1" value="Capturar y cotejar muestra&#xa;contra plantilla cifrada" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#006B5E;" vertex="1" parent="lane_bio">
+          <mxGeometry x="45" y="185" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="Retornar resultado booleano&#xa;(éxito / fallo / error técnico)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#006B5E;" vertex="1" parent="lane_bio">
+          <mxGeometry x="45" y="266" width="210" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="endArrow=classic;strokeColor=#1E293B;" edge="1" parent="1" source="start" target="a1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="endArrow=classic;strokeColor=#1E293B;" edge="1" parent="1" source="a1" target="s1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="endArrow=classic;strokeColor=#1E293B;" edge="1" parent="1" source="s1" target="a2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="endArrow=classic;strokeColor=#006B5E;" edge="1" parent="1" source="a2" target="b1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="endArrow=classic;strokeColor=#006B5E;" edge="1" parent="1" source="b1" target="b2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="endArrow=classic;strokeColor=#006B5E;" edge="1" parent="1" source="b2" target="d_bio"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="[Huella válida]" style="endArrow=classic;strokeColor=#226D00;fontStyle=1;" edge="1" parent="1" source="d_bio" target="s_en_qr"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" value="[Huella no coincide / error]" style="endArrow=classic;strokeColor=#B45309;fontStyle=1;" edge="1" parent="1" source="d_bio" target="s_inc_cnt"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="endArrow=classic;strokeColor=#B45309;" edge="1" parent="1" source="s_inc_cnt" target="d_lim"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="[Intentos &lt; 3]" style="endArrow=classic;strokeColor=#B45309;" edge="1" parent="1" source="d_lim" target="a2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="[Intentos &gt;= 3]" style="endArrow=classic;strokeColor=#B91C1C;fontStyle=1;" edge="1" parent="1" source="d_lim" target="s_inc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" style="endArrow=classic;strokeColor=#B91C1C;" edge="1" parent="1" source="s_inc" target="a4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" style="endArrow=classic;strokeColor=#226D00;" edge="1" parent="1" source="s_en_qr" target="a3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" style="endArrow=classic;strokeColor=#226D00;" edge="1" parent="1" source="a3" target="d_qr"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e15" value="[QR vencido / ajeno / &gt;10s]" style="endArrow=classic;strokeColor=#B45309;" edge="1" parent="1" source="d_qr" target="s_inc_cnt"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e16" value="[QR válido]" style="endArrow=classic;strokeColor=#226D00;fontStyle=1;" edge="1" parent="1" source="d_qr" target="d_dup"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e17" value="[Ya registrada]" style="endArrow=classic;strokeColor=#64748B;" edge="1" parent="1" source="d_dup" target="a4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e18" value="[Sin duplicado]" style="endArrow=classic;strokeColor=#226D00;fontStyle=1;" edge="1" parent="1" source="d_dup" target="fork"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e19" style="endArrow=classic;strokeColor=#226D00;" edge="1" parent="1" source="fork" target="s_save"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e20" style="endArrow=classic;strokeColor=#226D00;" edge="1" parent="1" source="fork" target="s_aud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e21" style="endArrow=classic;strokeColor=#226D00;" edge="1" parent="1" source="s_save" target="join"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e22" style="endArrow=classic;strokeColor=#226D00;" edge="1" parent="1" source="s_aud" target="join"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e23" style="endArrow=classic;strokeColor=#226D00;" edge="1" parent="1" source="join" target="a4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e24" style="endArrow=classic;strokeColor=#181C20;" edge="1" parent="1" source="a4" target="end"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

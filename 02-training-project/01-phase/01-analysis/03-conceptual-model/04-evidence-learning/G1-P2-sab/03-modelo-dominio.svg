@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 920" width="1320" height="920" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="genTri" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <polygon points="1,1 11,6 1,11" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    </marker>
+    <marker id="compDiam" markerWidth="14" markerHeight="10" refX="1" refY="5" orient="auto">
+      <polygon points="1,5 7,1 13,5 7,9" fill="#006B5E" stroke="#006B5E" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <rect width="1320" height="920" fill="#FFFFFF"/>
+  <text x="660" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#185200">Modelo de Dominio — Sistema de Asistencia Biométrica (SAB) · Clases Conceptuales (sin métodos ni FK)</text>
+
+  <!-- Generalization lines to Usuario -->
+  <path d="M175,215 L175,180 L625,180 L625,148" fill="none" stroke="#226D00" stroke-width="1.6" marker-end="url(#genTri)"/>
+  <path d="M475,215 L475,180 L625,180" fill="none" stroke="#226D00" stroke-width="1.6"/>
+  <path d="M775,215 L775,180 L625,180" fill="none" stroke="#226D00" stroke-width="1.6"/>
+  <path d="M1070,215 L1070,180 L625,180" fill="none" stroke="#226D00" stroke-width="1.6"/>
+
+  <!-- Associations -->
+  <g stroke-width="1.5" fill="none">
+    <!-- Instructor <-> Ficha + Association Class -->
+    <line x1="475" y1="305" x2="475" y2="395" stroke="#B45309"/>
+    <line x1="475" y1="350" x2="660" y2="380" stroke="#B45309" stroke-dasharray="5,3"/>
+    <!-- Sede <-> Ficha -->
+    <line x1="990" y1="450" x2="610" y2="450" stroke="#334155"/>
+    <!-- Aprendiz <-> Ficha -->
+    <path d="M280,265 L345,265 L345,435 L400,435" stroke="#226D00"/>
+    <!-- Aprendiz <-> RegistroBiometrico -->
+    <line x1="175" y1="315" x2="175" y2="390" stroke="#AD1457"/>
+    <!-- Ficha <-> SesionFormacion -->
+    <line x1="505" y1="508" x2="505" y2="575" stroke="#226D00"/>
+    <!-- SesionFormacion <*>-- TokenQR -->
+    <line x1="615" y1="630" x2="730" y2="630" stroke="#006B5E" marker-start="url(#compDiam)"/>
+    <!-- Sesion <-> Asistencia -->
+    <line x1="400" y1="630" x2="285" y2="630" stroke="#226D00"/>
+    <!-- Aprendiz <-> Asistencia -->
+    <path d="M70,275 L35,275 L35,630 L70,630" stroke="#226D00"/>
+    <!-- Sesion <-> Incidencia -->
+    <line x1="505" y1="688" x2="505" y2="758" stroke="#B45309"/>
+    <!-- Aprendiz <-> Incidencia -->
+    <path d="M285,660 L345,660 L345,815 L400,815" stroke="#B45309" stroke-dasharray="3,2"/>
+    <!-- Aprendiz <-> Excusa -->
+    <path d="M70,295 L20,295 L20,815 L70,815" stroke="#334155"/>
+    <!-- Sesion <-> Excusa -->
+    <path d="M400,675 L325,675 L325,790 L285,790" stroke="#334155"/>
+    <!-- Usuario <-> EventoAuditoria -->
+    <path d="M735,95 L1255,95 L1255,815 L1215,815" stroke="#475569"/>
+    <!-- Coordinador <-> Sede -->
+    <path d="M870,260 L1085,260 L1085,395" stroke="#334155" stroke-dasharray="3,3"/>
+  </g>
+
+  <!-- Multiplicities & Labels -->
+  <g font-size="11" font-weight="600" fill="#1E293B">
+    <text x="482" y="325">1..*</text><text x="482" y="388">0..*</text><text x="430" y="355" fill="#B45309">lidera</text>
+    <text x="968" y="443">1</text><text x="622" y="443">0..*</text><text x="815" y="443">contiene</text>
+    <text x="288" y="258">0..*</text><text x="380" y="428">1</text><text x="350" y="340" fill="#226D00">inscrito en</text>
+    <text x="182" y="335">1</text><text x="182" y="383">0..1</text><text x="184" y="360" fill="#AD1457">enrola</text>
+    <text x="512" y="525">1</text><text x="512" y="568">0..*</text><text x="514" y="547">programa</text>
+    <text x="630" y="622">1</text><text x="700" y="622">1..*</text><text x="670" y="646" fill="#006B5E">emite</text>
+    <text x="382" y="622">1</text><text x="292" y="622">0..*</text><text x="342" y="622">consolida</text>
+    <text x="42" y="455">1 → 0..*</text>
+    <text x="512" y="706">1</text><text x="512" y="750">0..*</text><text x="514" y="729" fill="#B45309">genera</text>
+    <text x="290" y="784">0..*</text><text x="378" y="692">1</text>
+    <text x="1220" y="795">0..*</text><text x="748" y="88">1 (origina)</text>
+    <text x="1092" y="335">supervisa (1..*)</text>
+  </g>
+
+  <!-- Class Boxes (No methods, no FKs!) -->
+  <!-- Usuario -->
+  <g transform="translate(520,45)">
+    <rect width="215" height="102" fill="#FFFFFF" stroke="#226D00" stroke-width="2"/>
+    <rect width="215" height="28" fill="#E8F5E9" stroke="#226D00" stroke-width="2"/>
+    <text x="107" y="19" text-anchor="middle" font-size="13" font-weight="700" fill="#185200">Usuario</text>
+    <text x="10" y="46" font-size="11.5">documentoIdentidad</text>
+    <text x="10" y="62" font-size="11.5">nombreInstitucional</text>
+    <text x="10" y="78" font-size="11.5">estadoCuenta</text>
+    <text x="10" y="94" font-size="11.5">ultimoAcceso</text>
+  </g>
+
+  <!-- Aprendiz -->
+  <g transform="translate(70,215)">
+    <rect width="210" height="100" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    <rect width="210" height="26" fill="#F1F8E9" stroke="#226D00" stroke-width="1.6"/>
+    <text x="105" y="18" text-anchor="middle" font-size="12.5" font-weight="700">Aprendiz</text>
+    <text x="10" y="44" font-size="11.5">estadoVinculacion</text>
+    <text x="10" y="60" font-size="11.5">consentimientoBiometrico</text>
+    <text x="10" y="76" font-size="11.5">fechaAceptacionAviso</text>
+    <text x="10" y="92" font-size="11.5">fechaEgreso</text>
+  </g>
+
+  <!-- Instructor -->
+  <g transform="translate(380,215)">
+    <rect width="190" height="90" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    <rect width="190" height="26" fill="#F1F8E9" stroke="#226D00" stroke-width="1.6"/>
+    <text x="95" y="18" text-anchor="middle" font-size="12.5" font-weight="700">Instructor</text>
+    <text x="10" y="44" font-size="11.5">especialidad</text>
+    <text x="10" y="60" font-size="11.5">estadoLaboral</text>
+    <text x="10" y="76" font-size="11.5">esLiderActivo</text>
+  </g>
+
+  <!-- Coordinador -->
+  <g transform="translate(680,215)">
+    <rect width="190" height="90" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    <rect width="190" height="26" fill="#F1F8E9" stroke="#226D00" stroke-width="1.6"/>
+    <text x="95" y="18" text-anchor="middle" font-size="12.5" font-weight="700">Coordinador</text>
+    <text x="10" y="44" font-size="11.5">alcanceSupervision</text>
+    <text x="10" y="60" font-size="11.5">areaAcademica</text>
+  </g>
+
+  <!-- Administrador -->
+  <g transform="translate(975,215)">
+    <rect width="190" height="90" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    <rect width="190" height="26" fill="#F1F8E9" stroke="#226D00" stroke-width="1.6"/>
+    <text x="95" y="18" text-anchor="middle" font-size="12.5" font-weight="700">Administrador</text>
+    <text x="10" y="44" font-size="11.5">nivelAutorizacion</text>
+    <text x="10" y="60" font-size="11.5">alcanceConfiguracion</text>
+  </g>
+
+  <!-- Clase de Asociacion: AsignacionLiderazgo -->
+  <g transform="translate(660,335)">
+    <rect width="215" height="96" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+    <rect width="215" height="26" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+    <text x="107" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">AsignacionLiderazgo</text>
+    <text x="10" y="44" font-size="11.5">esLiderPrincipal</text>
+    <text x="10" y="60" font-size="11.5">fechaInicioAsignacion</text>
+    <text x="10" y="76" font-size="11.5">fechaFinAsignacion</text>
+    <text x="10" y="90" font-size="11.5">estadoAsignacion</text>
+  </g>
+
+  <!-- RegistroBiometrico -->
+  <g transform="translate(70,390)">
+    <rect width="215" height="108" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.6"/>
+    <rect width="215" height="26" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.6"/>
+    <text x="107" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#880E4F">RegistroBiometrico</text>
+    <text x="10" y="44" font-size="11.5">referenciaProtegida</text>
+    <text x="10" y="60" font-size="11.5">estadoPlantilla</text>
+    <text x="10" y="76" font-size="11.5">fechaEnrolamiento</text>
+    <text x="10" y="92" font-size="11.5">fechaSupresionEgreso</text>
+  </g>
+
+  <!-- Ficha -->
+  <g transform="translate(400,395)">
+    <rect width="210" height="113" fill="#FFFFFF" stroke="#226D00" stroke-width="1.8"/>
+    <rect width="210" height="26" fill="#E8F5E9" stroke="#226D00" stroke-width="1.8"/>
+    <text x="105" y="18" text-anchor="middle" font-size="12.5" font-weight="700">Ficha</text>
+    <text x="10" y="44" font-size="11.5">codigoFicha</text>
+    <text x="10" y="60" font-size="11.5">programaFormacion</text>
+    <text x="10" y="76" font-size="11.5">jornada</text>
+    <text x="10" y="92" font-size="11.5">estadoFicha</text>
+  </g>
+
+  <!-- Sede -->
+  <g transform="translate(990,395)">
+    <rect width="200" height="108" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+    <rect width="200" height="26" fill="#E2E8F0" stroke="#334155" stroke-width="1.6"/>
+    <text x="100" y="18" text-anchor="middle" font-size="12.5" font-weight="700">Sede</text>
+    <text x="10" y="44" font-size="11.5">codigoSede</text>
+    <text x="10" y="60" font-size="11.5">nombreSede</text>
+    <text x="10" y="76" font-size="11.5">ciudad</text>
+    <text x="10" y="92" font-size="11.5">estadoSede</text>
+  </g>
+
+  <!-- Asistencia -->
+  <g transform="translate(70,575)">
+    <rect width="215" height="113" fill="#FFFFFF" stroke="#226D00" stroke-width="1.8"/>
+    <rect width="215" height="26" fill="#E8F5E9" stroke="#226D00" stroke-width="1.8"/>
+    <text x="107" y="18" text-anchor="middle" font-size="12.5" font-weight="700">Asistencia</text>
+    <text x="10" y="44" font-size="11.5">estadoAsistencia</text>
+    <text x="10" y="60" font-size="11.5">origenRegistro</text>
+    <text x="10" y="76" font-size="11.5">marcaTiempo</text>
+    <text x="10" y="92" font-size="11.5">motivoContingencia</text>
+  </g>
+
+  <!-- SesionFormacion -->
+  <g transform="translate(400,575)">
+    <rect width="215" height="113" fill="#FFFFFF" stroke="#226D00" stroke-width="1.8"/>
+    <rect width="215" height="26" fill="#E8F5E9" stroke="#226D00" stroke-width="1.8"/>
+    <text x="107" y="18" text-anchor="middle" font-size="12.5" font-weight="700">SesionFormacion</text>
+    <text x="10" y="44" font-size="11.5">fechaHoraApertura</text>
+    <text x="10" y="60" font-size="11.5">fechaHoraCierre</text>
+    <text x="10" y="76" font-size="11.5">estadoSesion</text>
+    <text x="10" y="92" font-size="11.5">motivoCancelacion</text>
+  </g>
+
+  <!-- TokenQR -->
+  <g transform="translate(730,575)">
+    <rect width="215" height="113" fill="#FFFFFF" stroke="#006B5E" stroke-width="1.8"/>
+    <rect width="215" height="26" fill="#CCFBF1" stroke="#006B5E" stroke-width="1.8"/>
+    <text x="107" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#004D40">TokenQR</text>
+    <text x="10" y="44" font-size="11.5">codigoFirmado</text>
+    <text x="10" y="60" font-size="11.5">instanteEmision</text>
+    <text x="10" y="76" font-size="11.5">instanteExpiracion</text>
+    <text x="10" y="92" font-size="11.5">vigenciaSegundos</text>
+  </g>
+
+  <!-- Excusa -->
+  <g transform="translate(70,758)">
+    <rect width="215" height="113" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+    <rect width="215" height="26" fill="#E2E8F0" stroke="#334155" stroke-width="1.6"/>
+    <text x="107" y="18" text-anchor="middle" font-size="12.5" font-weight="700">Excusa</text>
+    <text x="10" y="44" font-size="11.5">tipoExcusa</text>
+    <text x="10" y="60" font-size="11.5">descripcionJustificacion</text>
+    <text x="10" y="76" font-size="11.5">soporteAdjunto</text>
+    <text x="10" y="92" font-size="11.5">estadoRecepcion</text>
+  </g>
+
+  <!-- Incidencia -->
+  <g transform="translate(400,758)">
+    <rect width="215" height="113" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+    <rect width="215" height="26" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+    <text x="107" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">Incidencia</text>
+    <text x="10" y="44" font-size="11.5">tipoAnomalia</text>
+    <text x="10" y="60" font-size="11.5">cantidadIntentos</text>
+    <text x="10" y="76" font-size="11.5">estadoResolucion</text>
+    <text x="10" y="92" font-size="11.5">decisionInstructor</text>
+  </g>
+
+  <!-- EventoAuditoria -->
+  <g transform="translate(1000,758)">
+    <rect width="215" height="113" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+    <rect width="215" height="26" fill="#E2E8F0" stroke="#334155" stroke-width="1.6"/>
+    <text x="107" y="18" text-anchor="middle" font-size="12.5" font-weight="700">EventoAuditoria</text>
+    <text x="10" y="44" font-size="11.5">operacionEjecutada</text>
+    <text x="10" y="60" font-size="11.5">recursoAfectado</text>
+    <text x="10" y="76" font-size="11.5">instanteEvento</text>
+    <text x="10" y="92" font-size="11.5">resultadoOperacion</text>
+  </g>
+
+  <text x="660" y="902" text-anchor="middle" font-size="11" fill="#64748B">14 clases conceptuales · Generalización (Usuario) + Clase de asociación (AsignacionLiderazgo) + Composición (SesionFormacion–TokenQR) · Autor: @Stivenn-lgtm</text>
+</svg>

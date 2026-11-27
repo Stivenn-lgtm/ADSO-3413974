@@ -1,0 +1,86 @@
+<mxfile host="app.diagrams.net" modified="2026-11-27T15:52:00.000Z" agent="Antigravity" version="24.7.17">
+  <diagram id="g1-p2-dominio-sab" name="Modelo de Dominio - SAB">
+    <mxGraphModel dx="1380" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Superclase Usuario -->
+        <mxCell id="c_usuario" value="Usuario&#xa;---&#xa;documentoIdentidad&#xa;nombreCompleto&#xa;estadoCuenta&#xa;ultimoAcceso" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#E8F5E9;strokeColor=#226D00;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="520" y="30" width="210" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c_aprendiz" value="Aprendiz&#xa;---&#xa;estadoVinculacion&#xa;consentimientoBiometrico&#xa;fechaAceptacionAviso" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#FFFFFF;strokeColor=#226D00;" vertex="1" parent="1">
+          <mxGeometry x="70" y="210" width="215" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c_instructor" value="Instructor&#xa;---&#xa;especialidad&#xa;estadoLaboral" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#FFFFFF;strokeColor=#226D00;" vertex="1" parent="1">
+          <mxGeometry x="380" y="210" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c_coord" value="Coordinador&#xa;---&#xa;alcanceSupervision&#xa;areaAcademica" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#FFFFFF;strokeColor=#226D00;" vertex="1" parent="1">
+          <mxGeometry x="660" y="210" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c_admin" value="Administrador&#xa;---&#xa;nivelAutorizacion&#xa;sedePrincipal" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#FFFFFF;strokeColor=#226D00;" vertex="1" parent="1">
+          <mxGeometry x="940" y="210" width="190" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Clase de Asociacion -->
+        <mxCell id="c_asig" value="AsignacionLiderazgo&#xa;---&#xa;esLiderPrincipal&#xa;fechaInicio&#xa;fechaFin&#xa;estadoAsignacion" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#FEF3C7;strokeColor=#B45309;" vertex="1" parent="1">
+          <mxGeometry x="660" y="345" width="205" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Sede y Ficha -->
+        <mxCell id="c_sede" value="Sede&#xa;---&#xa;codigoSede&#xa;nombreSede&#xa;ciudad&#xa;estadoSede" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#F1F5F9;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="385" width="190" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ficha" value="Ficha&#xa;---&#xa;codigoFicha&#xa;nombrePrograma&#xa;jornada&#xa;estadoFicha" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#E8F5E9;strokeColor=#226D00;" vertex="1" parent="1">
+          <mxGeometry x="410" y="390" width="200" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Sesion y TokenQR -->
+        <mxCell id="c_sesion" value="SesionFormacion&#xa;---&#xa;fechaHoraApertura&#xa;fechaHoraCierre&#xa;estadoSesion&#xa;motivoCancelacion" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#E8F5E9;strokeColor=#226D00;" vertex="1" parent="1">
+          <mxGeometry x="410" y="575" width="205" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c_qr" value="TokenQR&#xa;---&#xa;valorFirmado&#xa;instanteEmision&#xa;instanteExpiracion&#xa;vigenciaSegundos" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#E0F2F1;strokeColor=#006B5E;" vertex="1" parent="1">
+          <mxGeometry x="710" y="585" width="205" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Asistencia, Incidencia, Excusa, RegistroBiometrico, Auditoria -->
+        <mxCell id="c_asist" value="Asistencia&#xa;---&#xa;estadoAsistencia&#xa;origenRegistro&#xa;marcaTiempo&#xa;motivoContingencia" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#E8F5E9;strokeColor=#226D00;" vertex="1" parent="1">
+          <mxGeometry x="70" y="575" width="215" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c_bio" value="RegistroBiometrico&#xa;---&#xa;referenciaProtegida&#xa;estadoPlantilla&#xa;fechaEnrolamiento&#xa;fechaBajaEgreso" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#FCE4EC;strokeColor=#AD1457;" vertex="1" parent="1">
+          <mxGeometry x="70" y="385" width="215" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c_inc" value="Incidencia&#xa;---&#xa;tipoAnomalia&#xa;intentosFallidos&#xa;estadoResolucion&#xa;decisionInstructor" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#FFF3E0;strokeColor=#B45309;" vertex="1" parent="1">
+          <mxGeometry x="410" y="760" width="205" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c_exc" value="Excusa&#xa;---&#xa;tipoExcusa&#xa;descripcion&#xa;soporteAdjunto&#xa;estadoRecepcion" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#FFFFFF;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="70" y="760" width="215" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c_aud" value="EventoAuditoria&#xa;---&#xa;operacion&#xa;recursoAfectado&#xa;instanteEvento&#xa;resultado" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#F1F5F9;strokeColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="960" y="745" width="215" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Generalizaciones -->
+        <mxCell id="g1" style="endArrow=block;endFill=0;strokeColor=#226D00;strokeWidth=1.5;" edge="1" parent="1" source="c_aprendiz" target="c_usuario"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g2" style="endArrow=block;endFill=0;strokeColor=#226D00;strokeWidth=1.5;" edge="1" parent="1" source="c_instructor" target="c_usuario"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g3" style="endArrow=block;endFill=0;strokeColor=#226D00;strokeWidth=1.5;" edge="1" parent="1" source="c_coord" target="c_usuario"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="g4" style="endArrow=block;endFill=0;strokeColor=#226D00;strokeWidth=1.5;" edge="1" parent="1" source="c_admin" target="c_usuario"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Asociaciones con multiplicidades -->
+        <mxCell id="r_sede_ficha" value="1 — contiene — 0..*" style="endArrow=none;strokeColor=#334155;" edge="1" parent="1" source="c_sede" target="c_ficha"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_ins_ficha" value="1..* — lidera/atiende — 0..*" style="endArrow=none;strokeColor=#B45309;" edge="1" parent="1" source="c_instructor" target="c_ficha"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_asig_link" value="" style="endArrow=none;dashed=1;strokeColor=#B45309;" edge="1" parent="1" source="c_asig" target="r_ins_ficha"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_apr_ficha" value="0..* — pertenece a — 1" style="endArrow=none;strokeColor=#226D00;" edge="1" parent="1" source="c_aprendiz" target="c_ficha"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_apr_bio" value="1 — enrola — 0..1" style="endArrow=none;strokeColor=#AD1457;" edge="1" parent="1" source="c_aprendiz" target="c_bio"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_ficha_ses" value="1 — programa — 0..*" style="endArrow=none;strokeColor=#226D00;" edge="1" parent="1" source="c_ficha" target="c_sesion"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_ses_qr" value="1 — emite — 1..*" style="endArrow=none;startArrow=diamondThin;startFill=1;strokeColor=#006B5E;" edge="1" parent="1" source="c_sesion" target="c_qr"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_ses_asi" value="1 — consolida — 0..*" style="endArrow=none;strokeColor=#226D00;" edge="1" parent="1" source="c_sesion" target="c_asist"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_apr_asi" value="1 — registra — 0..*" style="endArrow=none;strokeColor=#226D00;" edge="1" parent="1" source="c_aprendiz" target="c_asist"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_ses_inc" value="1 — genera — 0..*" style="endArrow=none;strokeColor=#B45309;" edge="1" parent="1" source="c_sesion" target="c_inc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_apr_exc" value="1 — presenta — 0..*" style="endArrow=none;strokeColor=#334155;" edge="1" parent="1" source="c_aprendiz" target="c_exc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_ses_exc" value="1 — recibe — 0..*" style="endArrow=none;strokeColor=#334155;" edge="1" parent="1" source="c_sesion" target="c_exc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_usr_aud" value="1 — origina — 0..*" style="endArrow=none;strokeColor=#334155;" edge="1" parent="1" source="c_usuario" target="c_aud"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

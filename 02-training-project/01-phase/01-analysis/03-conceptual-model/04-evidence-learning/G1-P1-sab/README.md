@@ -1,4 +1,4 @@
-# Entrega Guía 1 · Producto 1: Plan de análisis y casos de uso (SAB)
+﻿# Entrega Guía 1 · Producto 1: Plan de análisis y casos de uso (SAB)
 
 ## 1. Datos de la entrega
 
@@ -19,9 +19,9 @@
 
 | # | Artefacto | Qué cambié y por qué | Enlace al commit |
 |---|---|---|---|
-| 1 | Plan de actividades de análisis | Transformé la Hoja de Ruta genérica de semana 17 en un plan iterativo Scrum de 8 actividades priorizadas con responsable, fechas y entregables verificables (mejora C2). | `[actualizar tras commit Día 1]` |
-| 2 | Matriz RF → CU | Amplié los 12 RF preliminares de semana 16 hasta los 54 RF de `SRS-SAB-001` v1.1 (100 % cobertura) y separé explícitamente los 24 RNF como restricciones transversales (mejora C3). | `[actualizar tras commit Día 1]` |
-| 3 | Diagrama de casos de uso UML | Evolucioné el listado de 11 CU solo-QR de semana 16 hacia 15 CU UML 2.5 con frontera del sistema, generalización de actores, actor secundario (`Servicio biométrico`), `«include»` (`CU-08`, `CU-09`) y `«extend»` (`CU-10`, `CU-11`) justificados y sin CRUD fragmentado (mejora C4). | `[actualizar tras commit Día 2]` |
+| 1 | Plan de actividades de análisis | Transformé la Hoja de Ruta genérica de semana 17 en un plan iterativo Scrum de 8 actividades priorizadas con responsable, fechas y entregables verificables (mejora C2). | `[821efe6](https://github.com/Stivenn-lgtm/ADSO-3413974/commit/821efe60d8dd13f6249a9bc971597928dcaf9841)` |
+| 2 | Matriz RF → CU | Amplié los 12 RF preliminares de semana 16 hasta los 54 RF de `SRS-SAB-001` v1.1 (100 % cobertura) y separé explícitamente los 24 RNF como restricciones transversales (mejora C3). | `[821efe6](https://github.com/Stivenn-lgtm/ADSO-3413974/commit/821efe60d8dd13f6249a9bc971597928dcaf9841)` |
+| 3 | Diagrama de casos de uso UML | Evolucioné el listado de 11 CU solo-QR de semana 16 hacia 15 CU UML 2.5 con frontera del sistema, generalización de actores, actor secundario (`Servicio biométrico`), `«include»` (`CU-08`, `CU-09`) y `«extend»` (`CU-10`, `CU-11`) justificados y sin CRUD fragmentado (mejora C4). | `[821efe6](https://github.com/Stivenn-lgtm/ADSO-3413974/commit/821efe60d8dd13f6249a9bc971597928dcaf9841) *(ajuste Día 2 pendiente antes 6:00 a. m.)*` |
 
 ## 4. Qué construí nuevo
 
@@ -61,3 +61,5 @@ Firma (usuario de GitHub y fecha): `@Stivenn-lgtm` · `2026-11-27`
 - [ ] Hice commits propios en al menos 2 días distintos entre la publicación de la guía (sábado 21 de noviembre de 2026) y la entrega *(Planificado: Día 1 = 2026-11-27, Día 2 = 2026-11-28 antes de 6:00 a. m.)*.
 - [x] No subí el marco documental del instructor, plantillas sin diligenciar ni archivos de otras personas.
 - [ ] Hice `push` y comprobé en GitHub que la carpeta está publicada.
+
+

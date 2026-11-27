@@ -1,4 +1,4 @@
-# Entrega Guía 1 · Producto 2: Modelo de análisis y verificación (SAB)
+﻿# Entrega Guía 1 · Producto 2: Modelo de análisis y verificación (SAB)
 
 ## 1. Datos de la entrega
 
@@ -19,9 +19,9 @@
 
 | # | Artefacto | Qué cambié y por qué | Enlace al commit |
 |---|---|---|---|
-| 1 | Prototipo inicial (mockups) | Eliminé el mapa de geolocalización GPS de semana 17 (excluido en SRS 1.5), incorporé el flujo de 2 pasos Huella+QR (15 s / 10 s / 3 intentos), agregué pantallas de contingencia/incidencias y excusas, y rotulé las 4 pantallas con su caso de uso (`H-06`, mejora C5). | `[actualizar tras commit Día 1]` |
-| 2 | Diagramas de actividades y plantillas extendidas | Convertí las descripciones textuales del SRS en 2 diagramas UML con calles, guardas completas y barras `«fork»`/`«join»`, y 4 plantillas extendidas sin detalles técnicos, corrigiendo la guarda de duplicidad `RN-06` (`H-01`, `H-03`, mejora C1 y C2). | `[actualizar tras commit Día 2]` |
-| 3 | Modelo de dominio y MER | Separé el nivel conceptual (14 clases sin métodos ni FK, agregando la clase de asociación `AsignacionLiderazgo`) del MER en pata de gallo (13 entidades con `FICHA_INSTRUCTOR` N:M y `TOKEN_QR` como entidad débil) (`H-04`, `H-05`, mejora C3 y C4). | `[actualizar tras commit Día 2]` |
+| 1 | Prototipo inicial (mockups) | Eliminé el mapa de geolocalización GPS de semana 17 (excluido en SRS 1.5), incorporé el flujo de 2 pasos Huella+QR (15 s / 10 s / 3 intentos), agregué pantallas de contingencia/incidencias y excusas, y rotulé las 4 pantallas con su caso de uso (`H-06`, mejora C5). | `[62b310f](https://github.com/Stivenn-lgtm/ADSO-3413974/commit/62b310f16476f2076d3e69162ef86ece97aa9022)` |
+| 2 | Diagramas de actividades y plantillas extendidas | Convertí las descripciones textuales del SRS en 2 diagramas UML con calles, guardas completas y barras `«fork»`/`«join»`, y 4 plantillas extendidas sin detalles técnicos, corrigiendo la guarda de duplicidad `RN-06` (`H-01`, `H-03`, mejora C1 y C2). | `[62b310f](https://github.com/Stivenn-lgtm/ADSO-3413974/commit/62b310f16476f2076d3e69162ef86ece97aa9022) *(verificación Día 2 pendiente antes 6:00 a. m.)*` |
+| 3 | Modelo de dominio y MER | Separé el nivel conceptual (14 clases sin métodos ni FK, agregando la clase de asociación `AsignacionLiderazgo`) del MER en pata de gallo (13 entidades con `FICHA_INSTRUCTOR` N:M y `TOKEN_QR` como entidad débil) (`H-04`, `H-05`, mejora C3 y C4). | `[62b310f](https://github.com/Stivenn-lgtm/ADSO-3413974/commit/62b310f16476f2076d3e69162ef86ece97aa9022) *(verificación Día 2 pendiente antes 6:00 a. m.)*` |
 
 ## 4. Qué construí nuevo
 
@@ -64,3 +64,5 @@ Firma (usuario de GitHub y fecha): `@Stivenn-lgtm` · `2026-11-27`
 - [ ] Hice commits propios en al menos 2 días distintos entre la publicación de la guía (sábado 21 de noviembre de 2026) y la entrega *(Planificado: Día 1 = 2026-11-27, Día 2 = 2026-11-28 antes de 6:00 a. m.)*.
 - [x] No subí el marco documental del instructor, plantillas sin diligenciar ni archivos de otras personas.
 - [ ] Hice `push` y comprobé en GitHub que la carpeta está publicada.
+
+

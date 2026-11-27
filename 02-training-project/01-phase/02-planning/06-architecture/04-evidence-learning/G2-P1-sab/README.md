@@ -1,4 +1,4 @@
-# README de entrega · Guía 2 · Producto 1: Artefactos de diseño (SAB)
+﻿# README de entrega · Guía 2 · Producto 1: Artefactos de diseño (SAB)
 
 ## 1. Datos de la entrega
 
@@ -54,7 +54,7 @@
 
 | Día | Qué avancé (mensaje del commit) |
 |---|---|
-| `2026-11-27` (Día 1) | `[pendiente de push aprobado: estructura base A1–A6 y diagramas de diseño SAB]` |
+| `2026-11-27` (Día 1) | `[96b6843](https://github.com/Stivenn-lgtm/ADSO-3413974/commit/96b68435b7955ebe749ac7bbc1649ac8dd816e54) — A1–A7 completos: plataforma, clases + Strategy/Facade, 3 capas, componentes y despliegue SAB` |
 | `2026-11-28` (Día 2, antes 6:00 a. m.) | `[pendiente de push aprobado: ajustes tras lista de chequeo B7, matriz A7 y enlaces finales]` |
 
 ## 6. Uso de inteligencia artificial (declaración obligatoria)
@@ -74,3 +74,4 @@
 Declaro que los artefactos de esta carpeta son de mi autoría, que lo que reutilicé de mi trabajo del año o de otras fuentes está indicado en la sección 3, que no entregué como propio material del instructor ni de otros aprendices, y que puedo explicar cada artefacto en la verificación oral.
 
 Usuario de GitHub: `@Stivenn-lgtm`  Fecha: `2026-11-27`
+

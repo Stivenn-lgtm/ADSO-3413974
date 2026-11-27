@@ -1,4 +1,4 @@
-# README de entrega · Guía 2 · Producto 2: Modelo de datos y verificación (SAB)
+﻿# README de entrega · Guía 2 · Producto 2: Modelo de datos y verificación (SAB)
 
 ## 1. Datos de la entrega
 
@@ -53,7 +53,7 @@
 
 | Día | Qué avancé (mensaje del commit) |
 |---|---|
-| `2026-11-27` (Día 1) | `[pendiente de push aprobado: modelo lógico B1–B5, script SQL ejecutado y políticas B6]` |
+| `2026-11-27` (Día 1) | `[53456db](https://github.com/Stivenn-lgtm/ADSO-3413974/commit/53456dbe574c49b0b4ca57a7c8ada1b5c12a3a80) — B1–B7 completos: modelo 3FN, normalización, diccionario, SQL validado en SQLite, seguridad CIA y checklist` |
 | `2026-11-28` (Día 2, antes 6:00 a. m.) | `[pendiente de push aprobado: aplicación lista de chequeo B7, 4 hallazgos corregidos y enlaces finales]` |
 
 ## 6. Uso de inteligencia artificial (declaración obligatoria)
@@ -73,3 +73,4 @@
 Declaro que los artefactos de esta carpeta son de mi autoría, que lo que reutilicé de mi trabajo del año o de otras fuentes está indicado en la sección 3, que no entregué como propio material del instructor ni de otros aprendices, y que puedo explicar cada artefacto en la verificación oral.
 
 Usuario de GitHub: `@Stivenn-lgtm`  Fecha: `2026-11-27`
+

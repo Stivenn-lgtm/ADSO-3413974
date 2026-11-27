@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 940" width="1280" height="940" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="openArrowTeal" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#006B5E" stroke-width="1.8"/>
+    </marker>
+    <marker id="openArrowAmber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#B45309" stroke-width="1.8"/>
+    </marker>
+    <marker id="genArrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <polygon points="1,1 11,6 1,11" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    </marker>
+    <g id="actorPrimary">
+      <circle cx="0" cy="-24" r="10" fill="#E8F5E9" stroke="#226D00" stroke-width="2"/>
+      <line x1="0" y1="-14" x2="0" y2="12" stroke="#226D00" stroke-width="2"/>
+      <line x1="-15" y1="-5" x2="15" y2="-5" stroke="#226D00" stroke-width="2"/>
+      <line x1="0" y1="12" x2="-13" y2="30" stroke="#226D00" stroke-width="2"/>
+      <line x1="0" y1="12" x2="13" y2="30" stroke="#226D00" stroke-width="2"/>
+    </g>
+    <g id="actorSecondary">
+      <circle cx="0" cy="-24" r="10" fill="#E0F2F1" stroke="#006B5E" stroke-width="2"/>
+      <line x1="0" y1="-14" x2="0" y2="12" stroke="#006B5E" stroke-width="2"/>
+      <line x1="-15" y1="-5" x2="15" y2="-5" stroke="#006B5E" stroke-width="2"/>
+      <line x1="0" y1="12" x2="-13" y2="30" stroke="#006B5E" stroke-width="2"/>
+      <line x1="0" y1="12" x2="13" y2="30" stroke="#006B5E" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="940" fill="#FFFFFF"/>
+
+  <!-- System Boundary -->
+  <rect x="260" y="25" width="760" height="885" rx="12" fill="#F7F9FF" stroke="#226D00" stroke-width="2.2"/>
+  <text x="640" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#185200">Sistema de Asistencia Biométrica (SAB) — Diagrama de Casos de Uso (UML 2.5)</text>
+
+  <!-- Primary Actors (Left) -->
+  <g transform="translate(135,100)">
+    <use href="#actorPrimary"/>
+    <text x="0" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#181C20">Usuario autenticado</text>
+  </g>
+  <g transform="translate(135,290)">
+    <use href="#actorPrimary"/>
+    <text x="0" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#181C20">Aprendiz</text>
+  </g>
+  <g transform="translate(135,540)">
+    <use href="#actorPrimary"/>
+    <text x="0" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#181C20">Instructor líder</text>
+  </g>
+  <g transform="translate(135,710)">
+    <use href="#actorPrimary"/>
+    <text x="0" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#181C20">Coordinador</text>
+  </g>
+  <g transform="translate(135,830)">
+    <use href="#actorPrimary"/>
+    <text x="0" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#181C20">Administrador</text>
+  </g>
+
+  <!-- Secondary Actor (Right) -->
+  <g transform="translate(1150,455)">
+    <use href="#actorSecondary"/>
+    <text x="0" y="47" text-anchor="middle" font-size="11" font-style="italic" fill="#006B5E">«actor secundario»</text>
+    <text x="0" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#004D40">Servicio biométrico</text>
+  </g>
+
+  <!-- Actor Generalization Lines -->
+  <path d="M118,290 L68,290 L68,100 L115,100" fill="none" stroke="#226D00" stroke-width="1.5" marker-end="url(#genArrow)"/>
+  <path d="M118,540 L52,540 L52,100 L115,100" fill="none" stroke="#226D00" stroke-width="1.5" marker-end="url(#genArrow)"/>
+  <path d="M118,710 L36,710 L36,100 L115,100" fill="none" stroke="#226D00" stroke-width="1.5" marker-end="url(#genArrow)"/>
+  <path d="M118,830 L20,830 L20,100 L115,100" fill="none" stroke="#226D00" stroke-width="1.5" marker-end="url(#genArrow)"/>
+
+  <!-- Associations Primary Actors -> Use Cases -->
+  <g stroke="#4B5563" stroke-width="1.3">
+    <line x1="152" y1="100" x2="310" y2="105"/>
+    <!-- Aprendiz -->
+    <line x1="152" y1="282" x2="310" y2="185"/>
+    <line x1="152" y1="290" x2="305" y2="290" stroke-width="1.8"/>
+    <line x1="152" y1="298" x2="310" y2="395"/>
+    <line x1="152" y1="305" x2="310" y2="742" stroke-dasharray="2,3" stroke="#6B7280"/>
+    <!-- Instructor -->
+    <line x1="152" y1="525" x2="310" y2="190" stroke="#9CA3AF"/>
+    <line x1="152" y1="532" x2="310" y2="405"/>
+    <line x1="152" y1="538" x2="310" y2="482"/>
+    <line x1="152" y1="544" x2="305" y2="572" stroke-width="1.8"/>
+    <line x1="152" y1="550" x2="310" y2="660"/>
+    <line x1="152" y1="556" x2="310" y2="735"/>
+    <!-- Coordinador -->
+    <line x1="152" y1="712" x2="310" y2="742" stroke-width="1.8"/>
+    <!-- Administrador -->
+    <line x1="152" y1="820" x2="310" y2="752"/>
+    <line x1="152" y1="832" x2="310" y2="835" stroke-width="1.8"/>
+    <path d="M152,845 Q430,895 720,762" fill="none"/>
+    <path d="M152,852 Q430,910 720,842" fill="none"/>
+  </g>
+
+  <!-- Secondary Actor Associations -->
+  <g stroke="#006B5E" stroke-width="1.4">
+    <path d="M545,180 Q850,110 1132,438" fill="none"/>
+    <line x1="970" y1="215" x2="1132" y2="445"/>
+    <line x1="970" y1="835" x2="1132" y2="470"/>
+  </g>
+
+  <!-- <<include>> Arrows (Base -> Included) -->
+  <line x1="555" y1="275" x2="718" y2="220" stroke="#006B5E" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#openArrowTeal)"/>
+  <text x="635" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#006B5E">«include»</text>
+
+  <line x1="555" y1="295" x2="718" y2="308" stroke="#006B5E" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#openArrowTeal)"/>
+  <text x="638" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#006B5E">«include»</text>
+
+  <!-- <<extend>> Arrows (Extending -> Base) -->
+  <line x1="720" y1="412" x2="554" y2="312" stroke="#B45309" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#openArrowAmber)"/>
+  <text x="652" y="382" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">«extend»</text>
+  <text x="652" y="396" text-anchor="middle" font-size="10" fill="#92400E">[&gt; 3 intentos fallidos]</text>
+
+  <line x1="718" y1="572" x2="558" y2="572" stroke="#B45309" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#openArrowAmber)"/>
+  <text x="638" y="557" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">«extend»</text>
+  <text x="638" y="589" text-anchor="middle" font-size="10" fill="#92400E">[fallo red/energía/lector]</text>
+
+  <!-- Use Cases Col 1 -->
+  <g text-anchor="middle" font-size="12" fill="#181C20">
+    <ellipse cx="430" cy="105" rx="120" ry="26" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    <text x="430" y="109">CU-01 Iniciar y cerrar sesión</text>
+
+    <ellipse cx="430" cy="185" rx="120" ry="26" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    <text x="430" y="189">CU-05 Enrolar huella biométrica</text>
+
+    <ellipse cx="430" cy="290" rx="126" ry="33" fill="#E8F5E9" stroke="#226D00" stroke-width="2.2"/>
+    <text x="430" y="286" font-weight="700">CU-07 Registrar asistencia</text>
+    <text x="430" y="303" font-weight="700">biométrica y QR</text>
+
+    <ellipse cx="430" cy="395" rx="120" ry="26" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    <text x="430" y="399">CU-13 Gestionar excusas y soportes</text>
+
+    <ellipse cx="430" cy="482" rx="120" ry="26" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    <text x="430" y="486">CU-04 Inscribir aprendiz en ficha</text>
+
+    <ellipse cx="430" cy="572" rx="126" ry="31" fill="#E8F5E9" stroke="#226D00" stroke-width="2.2"/>
+    <text x="430" y="568" font-weight="700">CU-06 Abrir y gestionar sesión</text>
+    <text x="430" y="585" font-weight="700">con QR rotativo</text>
+
+    <ellipse cx="430" cy="660" rx="120" ry="28" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    <text x="430" y="657">CU-12 Cerrar sesión y exportar</text>
+    <text x="430" y="672">reporte (PDF / XLSX)</text>
+
+    <ellipse cx="430" cy="744" rx="120" ry="28" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    <text x="430" y="741">CU-14 Consultar reportes,</text>
+    <text x="430" y="756">historial y auditoría</text>
+
+    <ellipse cx="430" cy="835" rx="120" ry="28" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    <text x="430" y="832">CU-02 Gestionar sedes, fichas</text>
+    <text x="430" y="847">y usuarios</text>
+  </g>
+
+  <!-- Use Cases Col 2 -->
+  <g text-anchor="middle" font-size="12" fill="#181C20">
+    <ellipse cx="845" cy="215" rx="125" ry="27" fill="#E0F2F1" stroke="#006B5E" stroke-width="1.8"/>
+    <text x="845" y="219" font-weight="600">CU-08 Verificar huella digital</text>
+
+    <ellipse cx="845" cy="308" rx="125" ry="27" fill="#E0F2F1" stroke="#006B5E" stroke-width="1.8"/>
+    <text x="845" y="312" font-weight="600">CU-09 Validar código QR temporal</text>
+
+    <ellipse cx="845" cy="415" rx="125" ry="30" fill="#FFF3E0" stroke="#B45309" stroke-width="1.8"/>
+    <text x="845" y="411" font-weight="600">CU-10 Escalar incidencia por</text>
+    <text x="845" y="427" font-weight="600">intentos fallidos</text>
+
+    <ellipse cx="845" cy="572" rx="126" ry="30" fill="#FFF3E0" stroke="#B45309" stroke-width="1.8"/>
+    <text x="845" y="568" font-weight="600">CU-11 Registrar asistencia manual</text>
+    <text x="845" y="584" font-weight="600">o cancelar sesión</text>
+
+    <ellipse cx="845" cy="744" rx="125" ry="27" fill="#FFFFFF" stroke="#226D00" stroke-width="1.6"/>
+    <text x="845" y="748">CU-03 Reasignar líder de ficha</text>
+
+    <ellipse cx="845" cy="835" rx="125" ry="29" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.6"/>
+    <text x="845" y="831">CU-15 Ejecutar baja biométrica</text>
+    <text x="845" y="847">al egreso (Ley 1581)</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="1040" y="725" width="220" height="170" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="1150" y="747" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Convenciones UML</text>
+  <line x1="1055" y1="768" x2="1105" y2="768" stroke="#006B5E" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#openArrowTeal)"/>
+  <text x="1115" y="772" font-size="11" fill="#334155">«include» (obligatorio)</text>
+  <line x1="1055" y1="796" x2="1105" y2="796" stroke="#B45309" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#openArrowAmber)"/>
+  <text x="1115" y="800" font-size="11" fill="#334155">«extend» (condicional)</text>
+  <line x1="1055" y1="824" x2="1105" y2="824" stroke="#226D00" stroke-width="1.5" marker-end="url(#genArrow)"/>
+  <text x="1115" y="828" font-size="11" fill="#334155">Generalización actor</text>
+  <rect x="1055" y="844" width="22" height="14" rx="7" fill="#E8F5E9" stroke="#226D00" stroke-width="1.8"/>
+  <text x="1087" y="855" font-size="11" fill="#334155">Caso de uso crítico base</text>
+  <text x="1150" y="882" text-anchor="middle" font-size="10" fill="#64748B">Autor: @Stivenn-lgtm · Ficha 3413974</text>
+</svg>

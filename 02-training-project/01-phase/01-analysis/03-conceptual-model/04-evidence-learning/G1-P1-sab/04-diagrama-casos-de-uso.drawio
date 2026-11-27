@@ -1,0 +1,134 @@
+<mxfile host="app.diagrams.net" modified="2026-11-27T15:40:00.000Z" agent="Antigravity" version="24.7.17">
+  <diagram id="g1-p1-casos-uso-sab" name="Diagrama de Casos de Uso - SAB">
+    <mxGraphModel dx="1420" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="940" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Frontera del sistema -->
+        <mxCell id="sys_boundary" value="Sistema de Asistencia Biométrica (SAB)" style="shape=rect;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fontSize=15;fillColor=#F7F9FF;strokeColor=#226D00;strokeWidth=2;rounded=1;arcSize=3;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="260" y="30" width="760" height="870" as="geometry" />
+        </mxCell>
+
+        <!-- Actores Primarios -->
+        <mxCell id="act_user" value="Usuario autenticado" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E8F5E9;strokeColor=#226D00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="60" width="36" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="act_aprendiz" value="Aprendiz" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E8F5E9;strokeColor=#226D00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="255" width="36" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="act_instructor" value="Instructor líder" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E8F5E9;strokeColor=#226D00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="510" width="36" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="act_coord" value="Coordinador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E8F5E9;strokeColor=#226D00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="685" width="36" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="act_admin" value="Administrador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E8F5E9;strokeColor=#226D00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="800" width="36" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Actor Secundario -->
+        <mxCell id="act_bio" value="&lt;&lt;actor secundario&gt;&gt;&#xa;Servicio biométrico" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E0F2F1;strokeColor=#006B5E;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1125" y="420" width="36" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Casos de Uso Columna 1 -->
+        <mxCell id="cu01" value="CU-01 Iniciar y cerrar sesión" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#226D00;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="75" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cu05" value="CU-05 Enrolar huella biométrica" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#226D00;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="155" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cu07" value="CU-07 Registrar asistencia&#xa;biométrica y QR" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#226D00;strokeWidth=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="315" y="255" width="240" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="cu13" value="CU-13 Gestionar excusas y soportes" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#226D00;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="365" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cu04" value="CU-04 Inscribir aprendiz en ficha" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#226D00;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="455" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cu06" value="CU-06 Abrir y gestionar sesión&#xa;con QR" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#226D00;strokeWidth=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="315" y="545" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cu12" value="CU-12 Cerrar sesión y exportar&#xa;reporte (PDF/XLSX)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#226D00;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="635" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="cu14" value="CU-14 Consultar reportes,&#xa;historial y auditoría" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#226D00;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="715" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="cu02" value="CU-02 Gestionar sedes, fichas&#xa;y usuarios" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#226D00;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="805" width="230" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- Casos de Uso Columna 2 (incluidos, extendidos y administrativos críticos) -->
+        <mxCell id="cu08" value="CU-08 Verificar huella digital" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E0F2F1;strokeColor=#006B5E;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="185" width="240" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="cu09" value="CU-09 Validar código QR temporal" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E0F2F1;strokeColor=#006B5E;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="280" width="240" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="cu10" value="CU-10 Escalar incidencia por&#xa;intentos fallidos" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#B45309;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="385" width="240" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cu11" value="CU-11 Registrar asistencia manual&#xa;o cancelar sesión" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#B45309;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="545" width="245" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cu03" value="CU-03 Reasignar líder de ficha" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#226D00;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="720" width="240" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cu15" value="CU-15 Ejecutar baja biométrica&#xa;al egreso" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#AD1457;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="805" width="240" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- Generalización de Actores -->
+        <mxCell id="gen_apr" style="endArrow=block;endFill=0;strokeColor=#226D00;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="act_aprendiz" target="act_user">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="55" y="287" /><mxPoint x="55" y="92" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="gen_ins" style="endArrow=block;endFill=0;strokeColor=#226D00;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="act_instructor" target="act_user">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="42" y="542" /><mxPoint x="42" y="92" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="gen_coo" style="endArrow=block;endFill=0;strokeColor=#226D00;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="act_coord" target="act_user">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="30" y="717" /><mxPoint x="30" y="92" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="gen_adm" style="endArrow=block;endFill=0;strokeColor=#226D00;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="act_admin" target="act_user">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="18" y="832" /><mxPoint x="18" y="92" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- Asociaciones Actores Primarios -> CU -->
+        <mxCell id="a_u_01" style="endArrow=none;strokeColor=#374151;strokeWidth=1.3;" edge="1" parent="1" source="act_user" target="cu01"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ap_05" style="endArrow=none;strokeColor=#374151;strokeWidth=1.3;" edge="1" parent="1" source="act_aprendiz" target="cu05"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ap_07" style="endArrow=none;strokeColor=#374151;strokeWidth=1.5;" edge="1" parent="1" source="act_aprendiz" target="cu07"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ap_13" style="endArrow=none;strokeColor=#374151;strokeWidth=1.3;" edge="1" parent="1" source="act_aprendiz" target="cu13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ap_14" style="endArrow=none;strokeColor=#374151;strokeWidth=1.1;dashed=0;" edge="1" parent="1" source="act_aprendiz" target="cu14"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="a_in_04" style="endArrow=none;strokeColor=#374151;strokeWidth=1.3;" edge="1" parent="1" source="act_instructor" target="cu04"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_in_05" style="endArrow=none;strokeColor=#374151;strokeWidth=1.1;" edge="1" parent="1" source="act_instructor" target="cu05"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_in_06" style="endArrow=none;strokeColor=#374151;strokeWidth=1.5;" edge="1" parent="1" source="act_instructor" target="cu06"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_in_12" style="endArrow=none;strokeColor=#374151;strokeWidth=1.3;" edge="1" parent="1" source="act_instructor" target="cu12"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_in_13" style="endArrow=none;strokeColor=#374151;strokeWidth=1.3;" edge="1" parent="1" source="act_instructor" target="cu13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_in_14" style="endArrow=none;strokeColor=#374151;strokeWidth=1.3;" edge="1" parent="1" source="act_instructor" target="cu14"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="a_co_14" style="endArrow=none;strokeColor=#374151;strokeWidth=1.5;" edge="1" parent="1" source="act_coord" target="cu14"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="a_ad_02" style="endArrow=none;strokeColor=#374151;strokeWidth=1.5;" edge="1" parent="1" source="act_admin" target="cu02"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ad_03" style="endArrow=none;strokeColor=#374151;strokeWidth=1.3;" edge="1" parent="1" source="act_admin" target="cu03"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ad_14" style="endArrow=none;strokeColor=#374151;strokeWidth=1.3;" edge="1" parent="1" source="act_admin" target="cu14"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_ad_15" style="endArrow=none;strokeColor=#374151;strokeWidth=1.3;" edge="1" parent="1" source="act_admin" target="cu15"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Relaciones <<include>> (Base -> Incluido) -->
+        <mxCell id="inc_07_08" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;strokeColor=#006B5E;strokeWidth=1.6;fontStyle=1;fontColor=#006B5E;" edge="1" parent="1" source="cu07" target="cu08"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="inc_07_09" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;strokeColor=#006B5E;strokeWidth=1.6;fontStyle=1;fontColor=#006B5E;" edge="1" parent="1" source="cu07" target="cu09"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Relaciones <<extend>> (Extensor -> Base) -->
+        <mxCell id="ext_10_07" value="&lt;&lt;extend&gt;&gt;&#xa;[&gt; 3 intentos fallidos]" style="endArrow=open;dashed=1;strokeColor=#B45309;strokeWidth=1.6;fontStyle=1;fontColor=#B45309;" edge="1" parent="1" source="cu10" target="cu07"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ext_11_06" value="&lt;&lt;extend&gt;&gt;&#xa;[fallo red / energía / lector]" style="endArrow=open;dashed=1;strokeColor=#B45309;strokeWidth=1.6;fontStyle=1;fontColor=#B45309;" edge="1" parent="1" source="cu11" target="cu06"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Asociaciones Actor Secundario -->
+        <mxCell id="a_bio_05" style="endArrow=none;strokeColor=#006B5E;strokeWidth=1.3;" edge="1" parent="1" source="cu05" target="act_bio"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_bio_08" style="endArrow=none;strokeColor=#006B5E;strokeWidth=1.5;" edge="1" parent="1" source="cu08" target="act_bio"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a_bio_15" style="endArrow=none;strokeColor=#006B5E;strokeWidth=1.3;" edge="1" parent="1" source="cu15" target="act_bio"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

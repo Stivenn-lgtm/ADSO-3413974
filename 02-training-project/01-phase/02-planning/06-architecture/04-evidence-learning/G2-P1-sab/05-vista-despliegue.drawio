@@ -1,0 +1,25 @@
+<mxfile host="app.diagrams.net" modified="2026-11-27T16:14:00.000Z" agent="Antigravity" version="24.7.17">
+  <diagram id="g2-p1-despliegue-sab" name="Vista de Despliegue - SAB">
+    <mxGraphModel dx="1220" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="&lt;&lt;device&gt;&gt;&#xa;Nodo Cliente (Escritorio / Móvil)&#xa;---&#xa;Artefacto: WebAppSAB (SPA HTML/JS)&#xa;Cámara web (escaneo QR)" style="shape=cube;size=14;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#226D00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="130" width="235" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="&lt;&lt;device&gt;&gt;&#xa;Nodo Estación Biométrica (Ambiente SENA)&#xa;---&#xa;Artefacto: Agente SDK Biométrico Local&#xa;Hardware: Lector de huella compatible USB" style="shape=cube;size=14;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#AD1457;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="375" width="250" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="&lt;&lt;executionEnvironment&gt;&gt;&#xa;Nodo Servidor de Aplicación (Linux / Docker)&#xa;---&#xa;• Reverse Proxy Nginx (TLS 1.3)&#xa;• API SAB (Python 3.12 / FastAPI / Uvicorn)&#xa;• Motor Reportes PDF/XLSX&#xa;• Cliente NTP (Sincronización reloj QR)" style="shape=cube;size=14;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="190" width="305" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="&lt;&lt;executionEnvironment&gt;&gt;&#xa;Nodo Servidor de Datos (Red Privada)&#xa;---&#xa;• PostgreSQL 16 (13 tablas 3FN + TLS)&#xa;• Volumen cifrado de soportes/excusas&#xa;• Respaldos diarios automáticos (pg_dump)" style="shape=cube;size=14;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#006B5E;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="865" y="190" width="280" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="HTTPS / TLS 1.3 (Puerto 443)" style="endArrow=classic;startArrow=classic;strokeColor=#226D00;strokeWidth=2;fontStyle=1;" edge="1" parent="1" source="n1" target="n3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c2" value="mTLS / HTTPS (Puerto 8443)" style="endArrow=classic;startArrow=classic;strokeColor=#AD1457;strokeWidth=2;fontStyle=1;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c3" value="TCP + TLS (Puerto 5432 · Red Privada)" style="endArrow=classic;startArrow=classic;strokeColor=#006B5E;strokeWidth=2;fontStyle=1;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

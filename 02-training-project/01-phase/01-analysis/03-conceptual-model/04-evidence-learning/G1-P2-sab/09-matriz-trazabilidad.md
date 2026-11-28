@@ -1,62 +1,14 @@
-# Matriz de Trazabilidad Requisito → Artefactos de Análisis (Anexo C)
-## Producto G1-P2 · Sistema de Asistencia Biométrica (SAB)
+# Matriz de Trazabilidad Completa del Análisis — SAB (v2.3)
 
-**Autor:** `@Stivenn-lgtm`  
-**Cobertura funcional verificada:** **54 / 54 RF (100 %)** trazados hasta Caso de Uso, Diagrama/Plantilla, Clase de Dominio, Entidad del MER y Pantalla del prototipo (en los casos críticos).
+**Producto:** G1-P2 · **Cobertura:** `100 / 100 RF` (`100 %`) trazados desde Objetivos de Negocio (`ON-001..008`) → Requisitos (`RF-SAB-001..100`) → Casos de Uso (`CU-01..30`) → Dominio/MER → Prototipo → Casos de Prueba (`CP-001..100`).
 
-| Requisito | Caso de uso | Diagrama de actividades | Plantilla extendida | Clase de dominio | Entidad del MER | Pantalla del prototipo |
+| Módulo | Objetivos (`ON`) | Rango RF (Cantidad) | Casos de Uso | Clases de Dominio / Entidades MER | Pantalla Prototipo | Casos de Prueba SRS |
 |---|---|---|---|---|---|---|
-| `RF-BIO-001` | `CU-01` | N/A (flujo auxiliar) | N/A (críticos priorizados) | `Usuario` | `USUARIO` | N/A (base S17 Login) |
-| `RF-BIO-002` | `CU-01` | N/A | N/A | `Usuario` | `USUARIO` | N/A |
-| `RF-BIO-003` | `CU-01` | `01b` (verif. rol ficha) | `CU-06`, `CU-11`, `CU-13` | `Usuario`, `Ficha` | `USUARIO`, `FICHA_INSTRUCTOR` | Pantallas 1, 3, 4 |
-| `RF-BIO-004` | `CU-01` | N/A | N/A | `Usuario` | `USUARIO` | N/A |
-| `RF-BIO-005` | `CU-01` | N/A | N/A | `Usuario`, `EventoAuditoria` | `USUARIO`, `AUDITORIA` | N/A |
-| `RF-BIO-006` | `CU-02` | N/A | N/A | `Sede`, `Administrador` | `SEDE` | N/A |
-| `RF-BIO-007` | `CU-02` | N/A | N/A | `Ficha`, `Sede` | `FICHA`, `SEDE` | N/A |
-| `RF-BIO-008` | `CU-02` | N/A | N/A | `Instructor`, `Coordinador` | `USUARIO` | N/A |
-| `RF-BIO-009` | `CU-03` | N/A | N/A | `AsignacionLiderazgo`, `EventoAuditoria` | `FICHA_INSTRUCTOR`, `AUDITORIA` | N/A |
-| `RF-BIO-010` | `CU-02` | `01a`, `01b` (parámetros) | `CU-06`, `CU-07` | `SesionFormacion`, `TokenQR` | `PARAMETRO_SISTEMA` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-011` | `CU-14` | N/A | N/A | `Sede`, `Ficha`, `SesionFormacion` | `SEDE`, `FICHA`, `SESION` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-012` | `CU-04` | N/A | N/A | `Instructor`, `Aprendiz`, `Ficha` | `USUARIO`, `APRENDIZ`, `FICHA` | N/A |
-| `RF-BIO-013` | `CU-04` | N/A | N/A | `Usuario`, `Aprendiz` | `USUARIO`, `APRENDIZ` | N/A |
-| `RF-BIO-014` | `CU-04` | N/A | N/A | `Usuario`, `Aprendiz` | `USUARIO`, `APRENDIZ` | N/A |
-| `RF-BIO-015` | `CU-04` | N/A | N/A | `Aprendiz`, `Ficha` | `APRENDIZ`, `FICHA` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-016` | `CU-02` / `CU-04` | N/A | N/A | `Aprendiz`, `EventoAuditoria` | `APRENDIZ`, `AUDITORIA` | N/A |
-| `RF-BIO-017` | `CU-05` | `01a` (precondición) | `CU-07` (precondición) | `Aprendiz`, `RegistroBiometrico` | `APRENDIZ`, `REGISTRO_BIOMETRICO` | Pantalla 2 (`CU-07`) |
-| `RF-BIO-018` | `CU-06` | `01b-actividad-sesion` | `CU-06` | `SesionFormacion`, `Ficha`, `Instructor` | `SESION`, `FICHA` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-019` | `CU-06` | `01b-actividad-sesion` | `CU-06` (Exc. 2a) | `SesionFormacion`, `Ficha` | `SESION` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-020` | `CU-06` | `01b-actividad-sesion` | `CU-06` | `SesionFormacion`, `TokenQR` | `SESION`, `TOKEN_QR` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-021` | `CU-06` | `01b-actividad-sesion` | `CU-06` | `TokenQR` | `TOKEN_QR`, `PARAMETRO_SISTEMA` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-022` | `CU-12` | `01b-actividad-sesion` | `CU-06` (cierre) | `SesionFormacion`, `Asistencia` | `SESION`, `ASISTENCIA` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-023` | `CU-06` / `CU-14` | `01b-actividad-sesion` | `CU-06` | `SesionFormacion`, `Instructor` | `SESION`, `FICHA` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-024` | `CU-08` (en `CU-07`) | `01a-actividad-asistencia` | `CU-07` | `Aprendiz`, `RegistroBiometrico` | `REGISTRO_BIOMETRICO` | Pantalla 2 (`CU-07`) |
-| `RF-BIO-025` | `CU-07` | `01a-actividad-asistencia` | `CU-07` | `Aprendiz`, `TokenQR`, `Asistencia` | `REGISTRO_BIOMETRICO`, `TOKEN_QR` | Pantalla 2 (`CU-07`) |
-| `RF-BIO-026` | `CU-09` (en `CU-07`) | `01a-actividad-asistencia` | `CU-07` | `TokenQR`, `SesionFormacion` | `TOKEN_QR`, `SESION` | Pantalla 2 (`CU-07`) |
-| `RF-BIO-027` | `CU-09` (en `CU-07`) | `01a-actividad-asistencia` | `CU-07` (Alt. 7a) | `TokenQR` | `TOKEN_QR`, `PARAMETRO_SISTEMA` | Pantalla 2 (`CU-07`) |
-| `RF-BIO-028` | `CU-10` (ext. `CU-07`) | `01a-actividad-asistencia` | `CU-07` (Exc. 4b/7b) | `Incidencia`, `Aprendiz`, `SesionFormacion` | `INCIDENCIA`, `PARAMETRO_SISTEMA` | Pantallas 2 y 3 |
-| `RF-BIO-029` | `CU-07` | `01a-actividad-asistencia` | `CU-07` (Exc. 7c) | `Asistencia`, `SesionFormacion`, `Aprendiz` | `ASISTENCIA` (`UK1`) | Pantalla 2 (`CU-07`) |
-| `RF-BIO-030` | `CU-07` | `01a-actividad-asistencia` | `CU-07` | `Asistencia`, `Incidencia` | `ASISTENCIA`, `INCIDENCIA` | Pantalla 2 (`CU-07`) |
-| `RF-BIO-031` | `CU-10` | `01a-actividad-asistencia` | `CU-07` (Exc. 4b/7b) | `Incidencia`, `SesionFormacion`, `Aprendiz` | `INCIDENCIA` | Pantalla 3 (`CU-11/10`) |
-| `RF-BIO-032` | `CU-10` | `01a-actividad-asistencia` | `CU-06`, `CU-07` | `Incidencia`, `Instructor` | `INCIDENCIA`, `SESION` | Pantallas 1 y 3 |
-| `RF-BIO-033` | `CU-10` | `01b-actividad-sesion` | `CU-06` (Alt. 6a) | `Incidencia`, `EventoAuditoria` | `INCIDENCIA`, `AUDITORIA` | Pantalla 3 (`CU-11/10`) |
-| `RF-BIO-034` | `CU-11` | `01b-actividad-sesion` | `CU-11` | `SesionFormacion`, `Incidencia` | `INCIDENCIA`, `SESION` | Pantalla 3 (`CU-11/10`) |
-| `RF-BIO-035` | `CU-10` | `01b-actividad-sesion` | `CU-06` (Alt. 6a) | `Incidencia`, `Asistencia` | `INCIDENCIA`, `ASISTENCIA` | Pantalla 3 (`CU-11/10`) |
-| `RF-BIO-036` | `CU-11` | `01b-actividad-sesion` | `CU-11` | `Asistencia`, `SesionFormacion`, `Instructor` | `ASISTENCIA`, `SESION` | Pantalla 3 (`CU-11/10`) |
-| `RF-BIO-037` | `CU-11` / `CU-12` | `01b-actividad-sesion` | `CU-11` | `Asistencia` (`origenRegistro`) | `ASISTENCIA` (`origen`) | Pantallas 1 y 3 |
-| `RF-BIO-038` | `CU-11` | `01b-actividad-sesion` | `CU-11` (Alt. 3a) | `SesionFormacion` (`motivoCancelacion`) | `SESION` | Pantalla 3 (`CU-11/10`) |
-| `RF-BIO-039` | `CU-11` | `01b-actividad-sesion` | `CU-11` (Exc. 5a) | `Asistencia`, `EventoAuditoria` | `ASISTENCIA`, `AUDITORIA` | Pantalla 3 (`CU-11/10`) |
-| `RF-BIO-040` | `CU-13` | N/A | `CU-13` | `Excusa`, `Aprendiz`, `SesionFormacion` | `EXCUSA` | Pantalla 4 (`CU-13`) |
-| `RF-BIO-041` | `CU-13` | N/A | `CU-13` (Exc. 4a) | `Excusa` (`soporteAdjunto`) | `EXCUSA` (`ruta_soporte`) | Pantalla 4 (`CU-13`) |
-| `RF-BIO-042` | `CU-13` | N/A | `CU-13` | `Excusa`, `Instructor` | `EXCUSA`, `AUDITORIA` | Pantalla 4 (`CU-13`) |
-| `RF-BIO-043` | `CU-13` | N/A | `CU-13` | `Excusa`, `Aprendiz` | `EXCUSA` | Pantalla 4 (`CU-13`) |
-| `RF-BIO-044` | `CU-12` | `01b-actividad-sesion` | `CU-06` | `SesionFormacion`, `Asistencia`, `Incidencia` | `SESION`, `ASISTENCIA`, `INCIDENCIA` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-045` | `CU-12` | `01b-actividad-sesion` | `CU-06` (cierre) | `SesionFormacion`, `Asistencia` | `SESION`, `ASISTENCIA` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-046` | `CU-12` | `01b-actividad-sesion` | `CU-06` (cierre) | `SesionFormacion`, `Asistencia` | `SESION`, `ASISTENCIA` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-047` | `CU-14` | N/A | N/A | `Sede`, `Ficha`, `Instructor`, `Asistencia` | `SEDE`, `FICHA`, `SESION`, `ASISTENCIA` | N/A (base S17 Reportes) |
-| `RF-BIO-048` | `CU-14` | N/A | N/A | `Coordinador`, `Sede`, `Ficha` | `USUARIO`, `SEDE`, `FICHA` | N/A |
-| `RF-BIO-049` | `CU-14` | N/A | `CU-06` | `Instructor`, `Ficha`, `SesionFormacion` | `FICHA_INSTRUCTOR`, `SESION` | Pantalla 1 (`CU-06`) |
-| `RF-BIO-050` | `CU-03`, `11`, `12`, `14` | `01a`, `01b` (auditoría) | `CU-07`, `CU-11`, `CU-13` | `EventoAuditoria`, `Usuario` | `AUDITORIA` | Pantallas 2, 3, 4 |
-| `RF-BIO-051` | `CU-05` | `01a` (precondición) | `CU-07` (precondición) | `Aprendiz` (`consentimientoBiometrico`) | `APRENDIZ` (`consentimiento_ley1581`) | Pantalla 2 (`CU-07`) |
-| `RF-BIO-052` | `CU-15` | N/A | N/A | `RegistroBiometrico`, `Aprendiz`, `EventoAuditoria` | `REGISTRO_BIOMETRICO`, `AUDITORIA` | N/A |
-| `RF-BIO-053` | `CU-12`, `14`, `15` | `01a` (sin huella en log) | `CU-07` | `RegistroBiometrico`, `EventoAuditoria` | `REGISTRO_BIOMETRICO`, `AUDITORIA` | Pantalla 3 (`CU-11/10`) |
-| `RF-BIO-054` | `CU-14` | N/A | N/A | `EventoAuditoria`, `Administrador` | `AUDITORIA`, `USUARIO` | N/A |
+| **M1. Acceso y cuenta** | `ON-004`, `ON-007`, `ON-008` | `RF-SAB-001..005`, `012..017`, `051`, `061`, `069`, `077`, `095..097` (**18 RF**) | `CU-01`, `CU-03`, `CU-04`, `CU-30` | `USUARIO`, `APRENDIZ`, `FICHA`, `CONSENTIMIENTO_BIOMETRICO`, `CREDENCIAL_IDENTIDAD` | `pantalla-01` | `CP-001..005`, `012..017`, `051`, `061`, `069`, `077`, `095..097` |
+| **M2. Asistencia (QR/Código + Identidad)** | `ON-001`, `ON-002`, `ON-003`, `ON-006`, `ON-008` | `RF-SAB-024..030`, `056..059`, `062`, `064`, `070`, `079`, `080`, `098..100` (**19 RF**) | `CU-06`, `CU-07`, `CU-08` | `SESION`, `CODIGO_TEMPORAL`, `CREDENCIAL_IDENTIDAD`, `ASISTENCIA`, `INCIDENCIA` | `pantalla-02` | `CP-024..030`, `056..059`, `062`, `064`, `070`, `079`, `080`, `098..100` |
+| **M3. Consulta del aprendiz y excusas** | `ON-004`, `ON-005`, `ON-006` | `RF-SAB-040`, `041`, `043`, `060`, `081..084`, `094` (**9 RF**) | `CU-13`, `CU-19`, `CU-21`, `CU-22`, `CU-23` | `ASISTENCIA`, `COMPETENCIA`, `EXCUSA`, `NOVEDAD_INSTITUCIONAL`, `NOTIFICACION` | `pantalla-02` | `CP-040`, `041`, `043`, `060`, `081..084`, `094` |
+| **M4. Sesiones, contingencia y exportación** | `ON-001`, `ON-003`, `ON-005`, `ON-007` | `RF-SAB-018..023`, `034`, `036..039`, `044..046`, `055`, `063`, `071`, `078` (**18 RF**) | `CU-05`, `CU-10`, `CU-11`, `CU-12`, `CU-20` | `SESION`, `CODIGO_TEMPORAL`, `ASISTENCIA`, `INCIDENCIA`, `AUDITORIA` | `pantalla-03` | `CP-018..023`, `034`, `036..039`, `044..046`, `055`, `063`, `071`, `078` |
+| **M5. Seguimiento académico y reportes** | `ON-004`, `ON-005`, `ON-007` | `RF-SAB-031..033`, `035`, `042`, `047..049`, `072..076`, `093` (**14 RF**) | `CU-09`, `CU-14`, `CU-15`, `CU-27`, `CU-28` | `INCIDENCIA`, `EXCUSA`, `ASISTENCIA`, `CREDENCIAL_IDENTIDAD`, `NOTIFICACION` | `pantalla-03` | `CP-031..033`, `035`, `042`, `047..049`, `072..076`, `093` |
+| **M6. Administración y horarios sin cruces** | `ON-004`, `ON-007` | `RF-SAB-006..010`, `065..068`, `085..088` (**13 RF**) | `CU-02`, `CU-16`, `CU-24`, `CU-25` | `SEDE`, `PROGRAMA_FORMACION`, `AMBIENTE`, `JORNADA`, `FICHA`, `FICHA_INSTRUCTOR`, `HORARIO`, `PARAMETRO_SISTEMA` | `pantalla-04` | `CP-006..010`, `065..068`, `085..088` |
+| **M7. Control institucional y auditoría** | `ON-005`, `ON-007`, `ON-008` | `RF-SAB-011`, `050`, `052..054`, `089..092` (**9 RF**) | `CU-17`, `CU-18`, `CU-26`, `CU-29` | `NOVEDAD_INSTITUCIONAL`, `AUDITORIA`, `CREDENCIAL_IDENTIDAD`, `CONSENTIMIENTO_BIOMETRICO` | `pantalla-04` | `CP-011`, `050`, `052..054`, `089..092` |
+| **TOTAL VERIFICADO** | **8 ON** | **`100 / 100 RF` (100 %)** | **`30 CU`** | **`20` clases dominio / `21` entidades MER** | **4 pantallas** | **`100 CP` + `40 CQ`** |

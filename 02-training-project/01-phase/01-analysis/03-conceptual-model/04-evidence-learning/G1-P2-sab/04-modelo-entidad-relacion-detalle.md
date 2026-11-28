@@ -1,31 +1,42 @@
-# Especificación del Modelo Entidad-Relación (MER — G1-P2)
-## Sistema de Asistencia Biométrica (SAB)
+# Modelo Entidad-Relación (MER) — Especificación SAB (v2.3)
 
-**Autor:** `@Stivenn-lgtm`  
-**Notación declarada:** **Pata de gallo (Crow's Foot / Information Engineering)**  
-**Diagramas:** [04-modelo-entidad-relacion.drawio](./04-modelo-entidad-relacion.drawio) · [04-modelo-entidad-relacion.svg](./04-modelo-entidad-relacion.svg)
+**Producto:** G1-P2 · **Notación:** Pata de gallo (*Crow's Foot*) · **Diagrama:** [04-modelo-entidad-relacion.svg](./04-modelo-entidad-relacion.svg) · **Fuente editable:** [04-modelo-entidad-relacion.drawio](./04-modelo-entidad-relacion.drawio)
 
 ---
 
-## 1. Cumplimiento de Requisitos Estructurales de la Rúbrica (C4)
-- **Cantidad de entidades:** **13 entidades** (`SEDE`, `FICHA`, `FICHA_INSTRUCTOR`, `USUARIO`, `APRENDIZ`, `REGISTRO_BIOMETRICO`, `SESION`, `TOKEN_QR`, `ASISTENCIA`, `INCIDENCIA`, `EXCUSA`, `AUDITORIA`, `PARAMETRO_SISTEMA`) — supera el mínimo de 6.
-- **Relación N:M resuelta con entidad asociativa con atributos propios:** Un instructor puede liderar o atender varias fichas y una ficha puede tener varios instructores (y cambios históricos de líder según `RN-02` y `RF-BIO-009`). Se resuelve mediante **`FICHA_INSTRUCTOR`**, que incorpora los atributos propios `es_lider`, `fecha_asignacion`, `fecha_fin` y `estado`.
-- **Entidad débil:** **`TOKEN_QR`** es una entidad débil con relación identificadora respecto a **`SESION`** (`PK = (id_sesion, secuencia_qr)`), pues ningún código QR temporal tiene existencia ni validez fuera de su sesión activa (`RF-BIO-020`, `RF-BIO-021`).
-- **Restricción de unicidad clave (`RN-06`):** En **`ASISTENCIA`** existe la clave única compuesta `(id_sesion, id_aprendiz)` que impide dos registros de asistencia válidos para el mismo aprendiz en la misma sesión (`RF-BIO-029`).
+## 1. Entidades Persistentes (`21` Entidades Alineadas a `SRS-SAB-001` v2.3)
 
-## 2. Tabla de Cardinalidades y Participación
-| Relación | Entidad A | Cardinalidad / Participación | Entidad B | Requisito que respalda |
+A diferencia del modelo de dominio, el MER representa los **datos que el sistema persiste**, con sus identificadores primarios (`PK`), cardinalidad, participación (obligatoria `|` / opcional `○`), la resolución de relaciones `N:M` (`FICHA_INSTRUCTOR`) y la **entidad débil** `CODIGO_TEMPORAL`:
+
+| # | Entidad | Tipo | Identificador (`PK`) | Atributos principales |
 |---|---|---|---|---|
-| Contiene | `SEDE` | `(1,1)` Total — `(0,N)` Parcial | `FICHA` | `RF-BIO-006`, `RF-BIO-007` |
-| Asigna liderazgo (N:M) | `FICHA` | `(1,1)` Total — `(1,N)` Total | `FICHA_INSTRUCTOR` | `RF-BIO-009`, `RN-01`, `RN-02` |
-| Ejerce liderazgo (N:M) | `USUARIO` | `(1,1)` Total — `(0,N)` Parcial | `FICHA_INSTRUCTOR` | `RF-BIO-008`, `RF-BIO-009` |
-| Perfila aprendiz | `USUARIO` | `(1,1)` Total — `(0,1)` Parcial | `APRENDIZ` | `RF-BIO-012`, `RF-BIO-013` |
-| Enrola biometría | `APRENDIZ` | `(1,1)` Total — `(0,1)` Parcial | `REGISTRO_BIOMETRICO` | `RF-BIO-017`, `RF-BIO-051`, `RF-BIO-052` |
-| Programa sesión | `FICHA` | `(1,1)` Total — `(0,N)` Parcial | `SESION` | `RF-BIO-018`, `RF-BIO-019` |
-| Emite QR (identificadora) | `SESION` | `(1,1)` Total — `(1,N)` Total | `TOKEN_QR` (débil) | `RF-BIO-020`, `RF-BIO-021`, `RF-BIO-026` |
-| Registra asistencia | `SESION` | `(1,1)` Total — `(0,N)` Parcial | `ASISTENCIA` | `RF-BIO-022`, `RF-BIO-029`, `RF-BIO-036` |
-| Marca asistencia | `APRENDIZ` | `(1,1)` Total — `(0,N)` Parcial | `ASISTENCIA` | `RF-BIO-025`, `RF-BIO-029` |
-| Genera incidencia | `SESION` | `(1,1)` Total — `(0,N)` Parcial | `INCIDENCIA` | `RF-BIO-028`, `RF-BIO-031`, `RF-BIO-033` |
-| Presenta excusa | `APRENDIZ` | `(1,1)` Total — `(0,N)` Parcial | `EXCUSA` | `RF-BIO-040`, `RF-BIO-041`, `RF-BIO-043` |
-| Recibe excusa | `SESION` | `(1,1)` Total — `(0,N)` Parcial | `EXCUSA` | `RF-BIO-040`, `RF-BIO-042` |
-| Origina evento | `USUARIO` | `(1,1)` Total — `(0,N)` Parcial | `AUDITORIA` | `RF-BIO-050`, `RF-BIO-054`, `RN-12` |
+| 1 | `SEDE` | Fuerte | `id_sede` | `codigo_sede` (único), `nombre`, `direccion`, `activa` |
+| 2 | `PROGRAMA_FORMACION` | Fuerte | `id_programa` | `codigo_programa` (único), `nombre`, `nivel`, `activo` |
+| 3 | `AMBIENTE` | Fuerte | `id_ambiente` | `codigo_ambiente`, `nombre`, `capacidad`, `activo` |
+| 4 | `JORNADA` | Fuerte | `id_jornada` | `nombre`, `hora_inicio`, `hora_fin`, `activa` |
+| 5 | `USUARIO` | Fuerte | `id_usuario` | `documento` (único), `nombre_completo`, `apellido`, `correo` (único), `password_hash`, `rol` (`APRENDIZ`/`INSTRUCTOR`/`SUPERADMIN`), `estado`, `intentos_login`, `bloqueado_hasta` |
+| 6 | `FICHA` | Fuerte | `id_ficha` | `numero_ficha` (único), `fecha_inicio`, `fecha_fin`, `estado` |
+| 7 | `FICHA_INSTRUCTOR` | Asociativa (`N:M`) | `(id_ficha, id_usuario)` | `es_lider`, `materias`, `fecha_asignacion`, `activa` |
+| 8 | `APRENDIZ` | Fuerte (1:1 con `USUARIO`) | `id_aprendiz` | `estado_academico`, `usa_alternativa_manual`, `motivo_desvinculacion` |
+| 9 | `COMPETENCIA` | Fuerte | `id_competencia` | `codigo`, `nombre`, `resultado_aprendizaje`, `activa` |
+| 10 | `HORARIO` | Fuerte | `id_horario` | `dia_semana`, `hora_inicio`, `hora_fin`, `materia`, `activo` |
+| 11 | `SESION` | Fuerte | `id_sesion` | `fecha_apertura`, `fecha_cierre`, `limite_retardo_min`, `estado`, `motivo_cancelacion`, `soporte_cancelacion` |
+| 12 | `CODIGO_TEMPORAL` | **Débil** (depende de `SESION`) | `(id_sesion, id_codigo)` | `tipo_codigo` (`QR`/`MANUAL`), `token_hash`, `creado_en`, `vence_en`, `activo` |
+| 13 | `CONSENTIMIENTO_BIOMETRICO` | Fuerte | `id_consentimiento` | `version_aviso`, `fundamento`, `autorizado`, `fecha_decision`, `fecha_retiro` |
+| 14 | `CREDENCIAL_IDENTIDAD` | Fuerte | `id_credencial` | `modalidad` (`FACIAL`/`WEBAUTHN`), `referencia_cifrada`, `estado`, `creada_en`, `revocada_en` |
+| 15 | `ASISTENCIA` | Fuerte | `id_asistencia` | `fecha_hora_servidor`, `estado_puntualidad`, `origen_registro`, `motivo_manual`, `valor_anterior`, `clave_idempotencia` — restricción única `(id_sesion, id_aprendiz)` |
+| 16 | `INCIDENCIA` | Fuerte | `id_incidencia` | `tipo`, `descripcion`, `intentos_fallidos`, `estado`, `decision`, `motivo_resolucion`, `fecha_resolucion` |
+| 17 | `EXCUSA` | Fuerte | `id_excusa` | `fecha_inasistencia`, `motivo_texto`, `ruta_soporte`, `mime_type`, `tamano_bytes`, `estado`, `motivo_resolucion` |
+| 18 | `NOVEDAD_INSTITUCIONAL` | Fuerte | `id_novedad` | `titulo`, `contenido`, `destinatario_rol`, `estado`, `fijada`, `fecha_publicacion` |
+| 19 | `NOTIFICACION` | Fuerte | `id_notificacion` | `tipo`, `mensaje`, `leida`, `creada_en` |
+| 20 | `AUDITORIA` | Fuerte | `id_auditoria` | `fecha_hora`, `accion`, `recurso`, `resultado`, `valor_anterior`, `valor_nuevo`, `correlacion_id` |
+| 21 | `PARAMETRO_SISTEMA` | Fuerte | `clave_parametro` | `valor`, `version`, `actualizado_en` |
+
+## 2. Cardinalidades y Participación Principales
+- `SEDE (1,1)` — contiene — `(0,N) AMBIENTE` y `(0,N) FICHA`.
+- `PROGRAMA_FORMACION (1,1)` — estructura — `(0,N) FICHA` y `(1,N) COMPETENCIA`.
+- `FICHA (1,N)` — asigna — `(1,N) USUARIO (Instructor)` → resuelta en `FICHA_INSTRUCTOR`.
+- `FICHA (1,1)` — agrupa — `(0,N) APRENDIZ` (cada aprendiz debe referenciar el ID interno de una ficha existente, `RF-SAB-096`).
+- `HORARIO` referencia obligatoriamente `(1,1)` a `FICHA`, `USUARIO (Instructor)`, `AMBIENTE` y `JORNADA`, validando ausencia de cruces (`RN-027`).
+- `SESION (1,1)` — emite — `(0,N) CODIGO_TEMPORAL` (**relación identificadora de entidad débil:** si se elimina la sesión, desaparecen sus códigos).
+- `SESION (1,1)` — registra — `(0,N) ASISTENCIA` — corresponde a — `(1,1) APRENDIZ`, con unicidad estricta `(id_sesion, id_aprendiz)` (`RN-006`).

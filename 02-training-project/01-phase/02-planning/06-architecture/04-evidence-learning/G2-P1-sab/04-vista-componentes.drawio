@@ -1,48 +1,21 @@
-<mxfile host="app.diagrams.net" modified="2026-11-27T16:12:00.000Z" agent="Antigravity" version="24.7.17">
-  <diagram id="g2-p1-comp-sab" name="Vista de Componentes - SAB">
-    <mxGraphModel dx="1280" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="760" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="cmp_web" value="&lt;&lt;component&gt;&gt;&#xa;WebAppSAB&#xa;Provee: UI Responsiva&#xa;Requiere: IAuthAPI, ISesionAPI,&#xa;IAsistenciaAPI, IReporteAPI" style="shape=component;align=center;spacingLeft=18;fillColor=#E8F5E9;strokeColor=#226D00;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="40" y="250" width="235" height="115" as="geometry" />
-        </mxCell>
-        <mxCell id="cmp_auth" value="&lt;&lt;component&gt;&gt;&#xa;CompAutenticacionRBAC&#xa;Provee: IAuthAPI, IAutorizacion&#xa;Requiere: IRepositorioDatos, IAuditoria" style="shape=component;align=center;spacingLeft=18;fillColor=#EDE9FE;strokeColor=#6D28D9;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="370" y="50" width="265" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="cmp_acad" value="&lt;&lt;component&gt;&gt;&#xa;CompGestionAcademica&#xa;Provee: IAcademicoAPI&#xa;Requiere: IAutorizacion, IRepositorioDatos, IAuditoria" style="shape=component;align=center;spacingLeft=18;fillColor=#FFFFFF;strokeColor=#226D00;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="370" y="185" width="265" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="cmp_ses" value="&lt;&lt;component&gt;&gt;&#xa;CompSesionesYQR&#xa;Provee: ISesionAPI, IValidadorQR&#xa;Requiere: IAutorizacion, IRepositorioDatos, IAuditoria" style="shape=component;align=center;spacingLeft=18;fillColor=#FFFFFF;strokeColor=#226D00;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="370" y="320" width="265" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="cmp_asi" value="&lt;&lt;component&gt;&gt;&#xa;CompAsistenciaYContingencia&#xa;Provee: IAsistenciaAPI&#xa;Requiere: IAutorizacion, IValidadorQR,&#xa;IProveedorBiometrico, IRepositorioDatos, IAuditoria" style="shape=component;align=center;spacingLeft=18;fillColor=#FEF3C7;strokeColor=#B45309;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="370" y="455" width="280" height="115" as="geometry" />
-        </mxCell>
-        <mxCell id="cmp_rep" value="&lt;&lt;component&gt;&gt;&#xa;CompReportesYExcusas&#xa;Provee: IReporteAPI, IExcusaAPI&#xa;Requiere: IAutorizacion, IRepositorioDatos, IAuditoria" style="shape=component;align=center;spacingLeft=18;fillColor=#FFFFFF;strokeColor=#226D00;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="370" y="605" width="265" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="cmp_bio" value="&lt;&lt;component&gt;&gt;&#xa;CompAdaptadorBiometrico&#xa;Provee: IProveedorBiometrico&#xa;Requiere: SDK Lector Certificado" style="shape=component;align=center;spacingLeft=18;fillColor=#FCE4EC;strokeColor=#AD1457;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="785" y="455" width="250" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="cmp_aud" value="&lt;&lt;component&gt;&gt;&#xa;CompAuditoriaYPrivacidad&#xa;Provee: IAuditoria, IBajaBiometrica&#xa;Requiere: IRepositorioDatos, IProveedorBiometrico" style="shape=component;align=center;spacingLeft=18;fillColor=#E2E8F0;strokeColor=#334155;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="785" y="255" width="265" height="105" as="geometry" />
-        </mxCell>
-        <mxCell id="cmp_db" value="&lt;&lt;component&gt;&gt;&#xa;RepositorioDatosSAB&#xa;(PostgreSQL 16 + Storage Cifrado)&#xa;Provee: IRepositorioDatos" style="shape=component;align=center;spacingLeft=18;fillColor=#CCFBF1;strokeColor=#006B5E;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="785" y="60" width="265" height="105" as="geometry" />
-        </mxCell>
-
-        <mxCell id="d1" value="IAuthAPI" style="endArrow=open;dashed=1;" edge="1" parent="1" source="cmp_web" target="cmp_auth"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="d2" value="IAcademicoAPI" style="endArrow=open;dashed=1;" edge="1" parent="1" source="cmp_web" target="cmp_acad"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="d3" value="ISesionAPI" style="endArrow=open;dashed=1;" edge="1" parent="1" source="cmp_web" target="cmp_ses"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="d4" value="IAsistenciaAPI" style="endArrow=open;dashed=1;" edge="1" parent="1" source="cmp_web" target="cmp_asi"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="d5" value="IReporteAPI" style="endArrow=open;dashed=1;" edge="1" parent="1" source="cmp_web" target="cmp_rep"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="d6" value="IProveedorBiometrico" style="endArrow=open;dashed=1;strokeColor=#AD1457;" edge="1" parent="1" source="cmp_asi" target="cmp_bio"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="d7" value="IValidadorQR" style="endArrow=open;dashed=1;" edge="1" parent="1" source="cmp_asi" target="cmp_ses"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="d8" value="IAuditoria" style="endArrow=open;dashed=1;" edge="1" parent="1" source="cmp_asi" target="cmp_aud"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="d9" value="IRepositorioDatos" style="endArrow=open;dashed=1;strokeColor=#006B5E;" edge="1" parent="1" source="cmp_auth" target="cmp_db"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="d10" value="IRepositorioDatos" style="endArrow=open;dashed=1;strokeColor=#006B5E;" edge="1" parent="1" source="cmp_aud" target="cmp_db"><mxGeometry relative="1" as="geometry" /></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-</mxfile>
+<?xml version="1.0" encoding="UTF-8"?><mxfile host="app.diagrams.net"><diagram name="Vista de Componentes e Interfaces — SAB v2.3 (9 Componentes Modulares + Datos)"><mxGraphModel dx="1120" dy="680" grid="1" gridSize="10"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="2" value="«componente» CompWebAppSAB (React/TS)
+Requiere: IAPI_REST_SAB (/api/v1), MediaDevices, WebAuthn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="360" y="80" width="400" height="65" as="geometry"/></mxCell><mxCell id="3" value="CompAuthRBAC
+Provee: IAutenticacion,
+IAutorizacionRBAC
+(3 roles, Argon2id, ficha)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="40" y="195" width="230" height="80" as="geometry"/></mxCell><mxCell id="4" value="CompCatalogosHorarios
+Provee: IGestionAcademica,
+IValidadorHorarios (RN-027)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="305" y="195" width="240" height="80" as="geometry"/></mxCell><mxCell id="5" value="CompSesionesCodigos
+Provee: IGestionSesiones,
+IEmisorCodigos (QR 15s / 60s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="580" y="195" width="240" height="80" as="geometry"/></mxCell><mxCell id="6" value="CompAsistenciaVerificacion
+Provee: IRegistroAsistencia,
+IEstrategiaVerificacion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="855" y="195" width="230" height="80" as="geometry"/></mxCell><mxCell id="7" value="CompIncidenciasExcusas
+Provee: IGestionIncidencias,
+IGestionExcusas (&lt;=10MB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#ef6c00;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="40" y="340" width="230" height="80" as="geometry"/></mxCell><mxCell id="8" value="CompNovedadesNotificaciones
+Provee: IGestionNovedades,
+IServicioNotificaciones" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#ef6c00;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="305" y="340" width="240" height="80" as="geometry"/></mxCell><mxCell id="9" value="CompReportesAuditoria
+Provee: IGeneradorReporte,
+IServicioAuditoria, /health" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#6a1b9a;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="580" y="340" width="240" height="80" as="geometry"/></mxCell><mxCell id="10" value="CompAdaptadorIdentidad
+Provee: IAdaptadorFacial,
+IAdaptadorWebAuthn (RF-070)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4ec;strokeColor=#ad1457;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="855" y="340" width="230" height="80" as="geometry"/></mxCell><mxCell id="11" value="«componente» CompDatosYAlmacen (PostgreSQL 16 + Volumen Privado Cifrado)
+Provee: IRepoUsuarios, IRepoAcademico, IRepoSesiones, IRepoAsistencia, IRepoAuditoria, IAlmacenPrivado
+21 tablas en 3FN · Backups diarios cifrados · Sin acceso desde Presentacion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eceff1;strokeColor=#455a64;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="240" y="490" width="640" height="90" as="geometry"/></mxCell><mxCell id="12" value="HTTPS" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="460" y="145" as="sourcePoint"/><mxPoint x="160" y="195" as="targetPoint"/></mxGeometry></mxCell><mxCell id="13" value="HTTPS" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="520" y="145" as="sourcePoint"/><mxPoint x="425" y="195" as="targetPoint"/></mxGeometry></mxCell><mxCell id="14" value="HTTPS" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="600" y="145" as="sourcePoint"/><mxPoint x="700" y="195" as="targetPoint"/></mxGeometry></mxCell><mxCell id="15" value="HTTPS" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="680" y="145" as="sourcePoint"/><mxPoint x="960" y="195" as="targetPoint"/></mxGeometry></mxCell><mxCell id="16" value="IAdaptador*" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="970" y="275" as="sourcePoint"/><mxPoint x="970" y="340" as="targetPoint"/></mxGeometry></mxCell><mxCell id="17" value="IRepo*" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="155" y="420" as="sourcePoint"/><mxPoint x="350" y="490" as="targetPoint"/></mxGeometry></mxCell><mxCell id="18" value="IRepo*" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="425" y="420" as="sourcePoint"/><mxPoint x="480" y="490" as="targetPoint"/></mxGeometry></mxCell><mxCell id="19" value="IRepo*" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="700" y="420" as="sourcePoint"/><mxPoint x="680" y="490" as="targetPoint"/></mxGeometry></mxCell></root></mxGraphModel></diagram></mxfile>

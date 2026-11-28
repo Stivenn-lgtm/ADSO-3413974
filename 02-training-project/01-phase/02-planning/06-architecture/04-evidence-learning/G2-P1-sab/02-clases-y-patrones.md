@@ -1,53 +1,29 @@
-# A2 y A3 · Diseño Orientado a Objetos y Patrones de Diseño GoF
-## Producto G2-P1 · Sistema de Asistencia Biométrica (SAB)
+# A2 y A3 · Diagrama de Clases y Patrones de Diseño GoF — SAB (v2.3)
 
-**Autor:** `@Stivenn-lgtm`  
-**Diagrama de clases:** [02-diagrama-clases.drawio](./02-diagrama-clases.drawio) · [02-diagrama-clases.svg](./02-diagrama-clases.svg)
+**Producto:** G2-P1 · **Diagrama:** [02-diagrama-clases.svg](./02-diagrama-clases.svg) · **Fuente editable:** [02-diagrama-clases.drawio](./02-diagrama-clases.drawio)
 
 ---
 
-## 1. Principios de Diseño Orientado a Objetos Aplicados
-- **Alta cohesión (Regla 5 de `Rubricas_G2.md`):** Ninguna clase mezcla interfaz de usuario, lógica de negocio, persistencia, notificaciones ni reportes. Las entidades del dominio (`Usuario`, `Aprendiz`, `Instructor`, `Sede`, `Ficha`, `SesionFormacion`, `TokenQR`, `Asistencia`, `Incidencia`, `Excusa`, `RegistroBiometrico`) encapsulan estado e invariantes de negocio; la coordinación vive en `FachadaAsistenciaSAB`; la validación en estrategias `IEstrategiaVerificacion`; la exportación en estrategias `IGeneradorReporte`; y la auditoría en `ServicioAuditoria`.
-- **Bajo acoplamiento y polimorfismo:** `ServicioAsistencia` depende únicamente de la abstracción `IEstrategiaVerificacion` (no de implementaciones concretas de huella o contingencia manual), y `ServicioReportes` depende de `IGeneradorReporte` (PDF o XLSX).
-- **Relaciones UML con criterio:**
-  - **Herencia («es un»):** `Aprendiz`, `Instructor`, `Coordinador` y `Administrador` heredan de la clase abstracta `Usuario`.
-  - **Composición («es parte inseparable de»):** `SesionFormacion` compone (`1` → `1..*`) a `TokenQR`; al cerrarse o eliminarse la sesión, sus tokens QR dejan de tener sentido.
-  - **Agregación («agrupa con ciclo de vida propio»):** `Sede` agrega (`1` → `0..*`) a `Ficha`; una ficha puede reasignarse o mantenerse históricamente aunque cambie el estado de la sede.
-  - **Realización de interfaces (polimorfismo):** 2 interfaces (`IEstrategiaVerificacion` e `IGeneradorReporte`), cada una con **2 implementaciones concretas**.
+## 1. Diseño Orientado a Objetos (`20` Clases y `2` Interfaces)
+
+El diagrama de clases transforma las entidades conceptuales de G1-P2 en clases de diseño con **atributos tipados, visibilidad (`-` privado, `+` público, `#` protegido), métodos concretos, alta cohesión y bajo acoplamiento**:
+
+- **Herencia y polimorfismo (`es un`):** `Aprendiz`, `Instructor` y `Superadmin` heredan de la clase abstracta `Usuario` (`+autenticar()`, `+cambiarContrasena()`, `+obtenerAlcance()`). Cada subclase sobreescribe `+obtenerAlcance()` según sus permisos reales.
+- **Composición (rombo relleno ◆):** `SesionFormacion` compone a `CodigoTemporal` (`1` ◆— `0..*`): si se elimina una sesión, sus códigos QR/manuales dejan de existir.
+- **Agregación (rombo vacío ◇):** `Sede` agrega `Ambiente` y `Ficha`; `ProgramaFormacion` agrega `Competencia`. Las partes pueden reasignarse o gestionarse de manera independiente.
+- **Asociaciones clave y servicios cohesivos:**
+  - `ValidadorCrucesHorario`: clase de dominio dedicada exclusivamente a comprobar `hora_inicio < hora_fin` (`RN-026`) y bloquear solapamientos por ficha, instructor o ambiente (`RN-027`).
+  - `ServicioAsistencia`: coordina validación de código temporal (`QR`/`Manual`), ventana de `60 s`, conteo de fallos (sin contar errores técnicos, `RF-SAB-062`), idempotencia (`RF-SAB-079`) y puntualidad con hora del servidor (`RF-SAB-059`).
+  - `ServicioExcusas`, `ServicioNovedades`, `ServicioAuditoria`: responsabilidades separadas con alta cohesión (`RNF-SAB-016`).
 
 ---
 
-## 2. Patrones de Diseño GoF Aplicados en el Diagrama (A3 — 3 Patrones, ninguno es Singleton)
+## 2. Patrones de Diseño GoF Aplicados (`3` Patrones — Ninguno es Singleton)
 
-| Patrón GoF | Problema concreto del caso SAB | Por qué este patrón | Clases e interfaces que lo implementan | Qué mejora en mantenibilidad |
+| # | Patrón GoF | Categoría | Participantes en SAB | Problema real que resuelve en `SRS-SAB-001` v2.3 |
 |---|---|---|---|---|
-| **1. Strategy (Verificación de asistencia)** | SAB exige validar la asistencia ordinaria mediante doble factor **Huella + QR** (`RN-03`, `RF-BIO-024..029`), pero ante fallos de energía, red o lector debe permitir **registro manual de emergencia** con causa (`RN-07`, `RF-BIO-036`), sin llenar `ServicioAsistencia` de condicionales `if/else` acoplados al hardware. | Encapsula cada algoritmo de verificación detrás de una interfaz común polimórfica intercambiable en tiempo de ejecución según el modo de la sesión. | `IEstrategiaVerificacion` (`«interface»`), `VerificacionBiometricaQR`, `VerificacionManualContingencia` y el contexto `ServicioAsistencia`. | Permite añadir futuros métodos (p. ej. otro SDK certificado en `RNF-BIO-022` o biometría institucional) creando una nueva clase sin modificar `ServicioAsistencia` ni `SesionFormacion` (Principio Abierto/Cerrado). |
-| **2. Strategy (Exportación de reportes)** | Al cerrar una sesión (`RN-10`), el instructor puede descargar el consolidado de asistencias, ausencias e incidencias en **PDF** (`RF-BIO-045`) o en **XLSX** (`RF-BIO-046`), sin exponer datos biométricos (`RF-BIO-053`). | Desacopla la lógica de consolidación de datos del formato específico de salida, permitiendo seleccionar el generador de forma polimórfica. | `IGeneradorReporte` (`«interface»`), `GeneradorReportePDF`, `GeneradorReporteXLSX` y `ServicioReportes`. | Si coordinación solicita en el futuro exportar en CSV o JSON firmado, se añade una nueva implementación de `IGeneradorReporte` sin alterar `SesionFormacion` ni las reglas de consolidación. |
-| **3. Facade (Orquestación de asistencia y sesión)** | Registrar una asistencia o cerrar una sesión involucra coordinar múltiples subsistemas: sesiones/QR, validación biométrica, límite de 3 intentos e incidencias (`RN-05`), persistencia de asistencia y bitácora de auditoría (`RN-12`). Exponer esa complejidad a los controladores REST generaría alto acoplamiento. | Ofrece una interfaz simplificada de alto nivel (`FachadaAsistenciaSAB`) que orquesta los servicios internos manteniendo cada subsistema cohesivo y probado por separado (`RNF-BIO-016`, `018`). | `FachadaAsistenciaSAB` coordinando `ServicioAsistencia`, `ServicioReportes` y `ServicioAuditoria`. | Reduce drásticamente el acoplamiento entre la capa API REST y los módulos internos: cambios en el flujo de incidencias o auditoría no rompen los controladores web. |
+| **1** | **Strategy #1** (`IEstrategiaVerificacionIdentidad`) | Comportamental | Interfaz `IEstrategiaVerificacionIdentidad` (`+verificar(tx, datos): ResultadoVerificacion`) con 3 implementaciones concretas: **`VerificacionFacial`**, **`VerificacionWebAuthn`** y **`VerificacionManualSupervisada`**. | `SRS v2.3` permite cambiar entre reconocimiento facial (cámara), WebAuthn (credencial del dispositivo) o alternativa supervisada sin biometría (`RF-SAB-057`, `058`, `070`, `RN-015`). Usar Strategy elimina cadenas rígidas de `if/else` en `ServicioAsistencia` y permite desactivar el proveedor facial si aún no está aprobado sin romper el resto del sistema. |
+| **2** | **Strategy #2** (`IGeneradorReporte`) | Comportamental | Interfaz `IGeneradorReporte` (`+exportar(sesion, registros): ArchivoExportado`) con 2 implementaciones: **`GeneradorReportePDF`** y **`GeneradorReporteXLSX`**. | Cumple `RF-SAB-045`, `046` y `075` separando la lógica de consulta de asistencias del formato de exportación, y asegurando que todos los exportadores depuren cualquier secreto o dato biométrico (`RF-SAB-053`). |
+| **3** | **Facade** (`FachadaAsistenciaSAB`) | Estructural | Clase `FachadaAsistenciaSAB` con operaciones simples (`+registrarAsistencia()`, `+abrirSesion()`, `+cerrarYExportar()`, `+asignarHorarioSinCruce()`) que orquesta `ServicioAsistencia`, `ValidadorCrucesHorario`, `ServicioIncidencias`, `ServicioAuditoria` y `ServicioNotificaciones`. | Evita que los controladores REST (`/api/v1`) conozcan ni dupliquen la coordinación de múltiples servicios internos; reduce el acoplamiento entre la capa de presentación/API y la lógica de negocio. |
 
----
-
-## 3. Catálogo de Clases y Trazabilidad Directa a Requisitos
-
-| Clase / Interfaz | Responsabilidad única (cohesión) | Requisitos SRS que atiende |
-|---|---|---|
-| `Usuario` *(abstracta)* | Identidad institucional, autenticación segura y control de estado de cuenta | `RF-BIO-001` a `005`, `RNF-BIO-003` |
-| `Aprendiz` *(hereda de Usuario)* | Estado de vinculación a ficha, consentimiento Ley 1581 y solicitud de excusas | `RF-BIO-012` a `016`, `040`, `043`, `051` |
-| `Instructor` *(hereda de Usuario)* | Gestión de sesiones en fichas asignadas, confirmación de excusas y contingencia | `RF-BIO-008`, `009`, `012`, `018`, `036`, `042` |
-| `Coordinador` *(hereda de Usuario)* | Supervisión y consulta transversal por sede, ficha e instructor | `RF-BIO-008`, `011`, `047`, `048` |
-| `Administrador` *(hereda de Usuario)* | Administración institucional, reasignación de líderes, parámetros y baja biométrica | `RF-BIO-006` a `010`, `052`, `054` |
-| `Sede` | Agrupación física/institucional de fichas (Comercio e Industria Neiva) | `RF-BIO-006`, `007`, `047` |
-| `Ficha` | Grupo de formación con código único, aprendices y asignaciones de liderazgo | `RF-BIO-007`, `009`, `015`, `018` |
-| `RegistroBiometrico` | Referencia cifrada de plantilla biométrica y ciclo de vida (enrolamiento y supresión) | `RF-BIO-017`, `024`, `052`, `053`, `RNF-BIO-004` |
-| `SesionFormacion` | Ciclo de vida de sesión (apertura, control de superposición, cierre y cancelación) | `RF-BIO-018` a `023`, `038`, `044` |
-| `TokenQR` | Código temporal firmado y rotativo cada 15 s perteneciente a una sesión | `RF-BIO-020`, `021`, `026`, `027`, `RNF-BIO-011` |
-| `Asistencia` | Registro único de asistencia por sesión–aprendiz con estado y origen (`biometrica_qr`/`manual`) | `RF-BIO-025`, `029`, `030`, `036`, `037`, `039` |
-| `Incidencia` | Registro y resolución auditada de fallos reiterados (≥ 3 intentos) o anomalías | `RF-BIO-028`, `031` a `035` |
-| `Excusa` | Justificación de ausencia con soporte validado y estado de recepción | `RF-BIO-040` a `043` |
-| `IEstrategiaVerificacion` + 2 impl. | Contrato polimórfico para validación Huella+QR vs contingencia manual | `RF-BIO-024` a `029`, `036`, `037` |
-| `IGeneradorReporte` + 2 impl. | Contrato polimórfico para exportación PDF y XLSX sin biometría | `RF-BIO-044` a `046`, `053` |
-| `FachadaAsistenciaSAB` | Punto de entrada unificado que orquesta asistencia, cierre de sesión y auditoría | `RF-BIO-022`, `025`, `029`, `036`, `050`, `RNF-BIO-016` |
-| `ServicioAuditoria` | Registro inmutable y consulta filtrada de eventos críticos en bitácora | `RF-BIO-009`, `039`, `050`, `053`, `054`, `RNF-BIO-005` |
-
-
-> **Extensibilidad frente al prototipo web `SAB 2.3`:** Gracias al patrón **Strategy (`IEstrategiaVerificacion`)**, aunque la línea base oficial del SRS v1.1 implementa `VerificacionBiometricaQR` (huella + QR) y `VerificacionManualContingencia`, la arquitectura permite añadir una tercera estrategia concreta (`VerificacionFacialQR`) si en una fase futura el equipo y la institución aprobaran incorporar validación facial como en la demo web `SAB 2.3`, sin modificar `ServicioAsistencia` ni `FachadaAsistenciaSAB`.
+> **Por qué NO usamos Singleton para estado de usuario o sesión:** En una aplicación web concurrente (`100–200` usuarios simultáneos), usar un Singleton con estado para sesiones o verificaciones mezclaría datos entre aprendices. La configuración se carga por inyección de dependencias en FastAPI.

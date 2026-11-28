@@ -1,31 +1,28 @@
-# A4 · Arquitectura del Software y Tabla de Decisiones frente a RNF
-## Producto G2-P1 · Sistema de Asistencia Biométrica (SAB)
+# A4 · Arquitectura del Sistema y Decisiones frente a RNF — SAB (v2.3)
 
-**Autor:** `@Stivenn-lgtm`  
-**Diagrama arquitectónico:** [03-arquitectura.drawio](./03-arquitectura.drawio) · [03-arquitectura.svg](./03-arquitectura.svg)
+**Producto:** G2-P1 · **Diagrama:** [03-arquitectura-capas.svg](./03-arquitectura-capas.svg) · **Fuente editable:** [03-arquitectura-capas.drawio](./03-arquitectura-capas.drawio)
 
 ---
 
 ## 1. Estilo Arquitectónico Seleccionado
 
-**Estilo:** **Arquitectura Cliente-Servidor en 3 Capas con API REST Modular** (sin saltos de capa):
-1. **Capa de Presentación (Cliente Web Responsivo — SPA):** Interfaces diferenciadas por rol (Aprendiz, Instructor líder, Coordinador, Administrador) y cámara móvil para escaneo QR. **Nunca accede directamente a la base de datos ni al SDK del lector biométrico.**
-2. **Capa de Lógica de Negocio (Backend API REST — Python/FastAPI):** Expone contratos REST/JSON versionados (`/api/v1/...`), ejecuta la validación RBAC en servidor, coordina la rotación y verificación de `TokenQR`, invoca el adaptador del servicio biométrico, gestiona incidencias/contingencia/excusas y registra la bitácora.
-3. **Capa de Datos e Integraciones Externas:** Motor relacional **PostgreSQL 16** en red privada (datos académicos, sesiones, asistencias, auditoría y referencias cifradas), almacenamiento privado de soportes de excusas y **Adaptador de Servicio Biométrico** aislado por contrato.
+SAB adopta una **arquitectura cliente-servidor modular en 3 capas lógicas + API REST (`/api/v1`)** desplegada mediante **Docker Compose** (`RNF-SAB-031`), sin saltos de capa:
 
-**Estilo de comunicación entre componentes:**
-- Cliente ↔ API Backend: **HTTPS (TLS 1.3) + REST/JSON** con tokens de sesión revocables (`RF-BIO-002`, `RNF-BIO-002`, `RNF-BIO-024`).
-- Backend ↔ Base de Datos: **TCP cifrado con TLS (puerto 5432)** en red interna no expuesta a Internet.
-- Backend ↔ Servicio Biométrico: **Contrato local/mTLS (HTTP/JSON o gRPC local)** que solo devuelve resultado booleano y referencia protegida, sin exponer imágenes crudas de huella.
+1. **Capa de Presentación (`WebAppSAB` en React + TypeScript):** Interfaz responsiva (`320 / 768 / 1280 px`, `WCAG 2.1 AA`), formulario de acceso/registro por rol, captura de cámara guiada (solo apellido), consumo de `WebAuthn` del navegador y tableros para `Aprendiz`, `Instructor` y `Superadmin`. **Nunca** consulta la base de datos directamente; consume exclusivamente `/api/v1` sobre HTTPS.
+2. **Capa de Lógica de Negocio (`API FastAPI` + `FachadaAsistenciaSAB`):** Controladores REST con contrato **OpenAPI** (`RNF-SAB-024`), validación de permisos RBAC y alcance de ficha/sede en el servidor (`RNF-SAB-001`), estrategias de verificación (`Facial` / `WebAuthn` / `Manual`), validación de cruces de horario (`RN-027`), control de puntualidad por reloj NTP, idempotencia (`RF-SAB-079`) y auditoría.
+3. **Capa de Acceso a Datos (`Repositorios` + `PostgreSQL 16` + `Almacenamiento Privado`):** Persistencia transaccional ACID de las `21` tablas en 3FN, archivos privados de soportes (`≤ 10 MB`) accesibles solo previa autorización (`RF-SAB-081`) y copias diarias cifradas.
+
+*Por qué monolito modular en 3 capas y no microservicios:* Para un equipo de 3 aprendices y una carga piloto de `100` concurrentes (`30` pico en Variante B), microservicios añadirían latencia de red, transacciones distribuidas y sobrecosto operativo innecesario. La separación interna por módulos (`RNF-SAB-016`) permite probar cada dominio de forma independiente.
 
 ---
 
-## 2. Tabla de Decisiones Arquitectónicas frente a RNF (5 decisiones ≥ 3 exigidas)
+## 2. Decisiones Arquitectónicas Trazadas a Requisitos No Funcionales (`6` Decisiones)
 
-| RNF del SRS | Decisión arquitectónica adoptada | Alternativa descartada | Razón concreta del descarte |
+| ID | RNF de `SRS-SAB-001` v2.3 | Decisión arquitectónica concreta | Cómo se verifica |
 |---|---|---|---|
-| **Estilo global (3 capas + REST modular)** (`RNF-BIO-016`) | Separar Presentación, Lógica (6 módulos internos desacoplados con `FachadaAsistenciaSAB`) y Datos, prohibiendo accesos directos desde UI a BD. | Monolito acoplado de 2 capas o microservicios distribuidos (9 servicios) desde el piloto. | 2 capas viola seguridad/cohesión; 9 microservicios introducen latencia de red, complejidad operativa y sobrecarga inviable para un equipo piloto de 3 aprendices y 100 usuarios concurrentes. |
-| **`RNF-BIO-001`, `002`, `003`, `004` (Seguridad y biometría)** | Validación RBAC centralizada en middleware de la API, HTTPS obligatorio, contraseñas con **Argon2id + sal individual** y plantillas biométricas cifradas en reposo (AES-256) separadas de reportes/logs. | Validar permisos solo ocultando botones en el frontend y usar SHA-256 simple para contraseñas. | Ocultar botones se evade llamando directamente a la API (`RNF-BIO-001`), y SHA-256 simple es vulnerable a ataques de fuerza bruta por GPU (`RNF-BIO-003`). |
-| **`RNF-BIO-007`, `008` (Rendimiento p95 ≤ 3 s y 100 concurrentes)** | FastAPI asíncrono + pool de conexiones a PostgreSQL + índices compuestos sobre `(id_sesion, id_aprendiz)` y `(id_ficha, fecha_apertura)` + generación asíncrona de reportes. | Consultas síncronas bloqueantes sin índices ni pool de conexiones. | En picos de entrada a clase (30–100 aprendices escaneando QR al mismo minuto), las consultas bloqueantes superarían los 3 s y harían vencer la ventana de 10 s (`RN-04`). |
-| **`RNF-BIO-009`, `010` (Disponibilidad ≥ 99 % y recuperación)** | Contenedores con reinicio automático, respaldos diarios automatizados de PostgreSQL con copia cifrada externa y prueba mensual documentada de restauración. | Base de datos local en un solo computador de aula sin copias automatizadas. | Un fallo de disco o corte eléctrico en el ambiente perdería el historial oficial de asistencias y auditoría. |
-| **`RNF-BIO-011` y `RNF-BIO-022` (Reloj QR y compatibilidad lector)** | Sincronización horaria **NTP** única en el servidor backend para emitir/expirar `TokenQR` firmados con HMAC y desacoplamiento del lector biométrico mediante interfaz/adaptador certificable. | Validar expiración del QR con el reloj del celular del aprendiz y acoplar el código a un único lector USB. | El reloj del móvil puede estar desfasado o manipulado; acoplarse a un SDK sin adaptador bloquearía el proyecto ante el riesgo `R-01` del SRS. |
+| **DA-01** | `RNF-SAB-001`, `002`, `003`, `004` (Seguridad) | `Nginx` termina **TLS 1.3** (HTTPS obligatorio para cámara y WebAuthn); middleware RBAC valida rol y ficha en servidor en el 100 % de las rutas; contraseñas con **Argon2id + sal**; expiración de sesión a los `30 min` de inactividad. | Pruebas de acceso cruzado (`CQ-001`), escaneo TLS (`CQ-002`) y reloj controlado (`CQ-004`). |
+| **DA-02** | `RNF-SAB-007`, `008`, `025`, `037` (Rendimiento y unicidad) | Backend asíncrono `FastAPI` con pool de conexiones PostgreSQL, índices en `(id_sesion, id_aprendiz)` y `(id_ficha, dia_semana, hora_inicio, hora_fin)`, restricción `UNIQUE` en asistencia y columna `clave_idempotencia`. | Prueba de concurrencia con `100` envíos simultáneos = `0` duplicados (`CQ-025`) y carga `p95 ≤ 3 s` (`CQ-007`). |
+| **DA-03** | `RNF-SAB-011`, `019` (Reloj y configuración) | Sincronización `NTP` en el servidor (`≤ 2 s` de desviación) como única fuente para puntualidad y vencimiento de códigos (`15 s` / `60 s`); tabla `parametro_sistema` versionada para cambiar tiempos sin recompilar. | Comparación horaria (`CQ-011`) y prueba de cambio en caliente (`CQ-019`). |
+| **DA-04** | `RNF-SAB-005`, `030`, `033`, `034` (Biometría y contingencia) | Adaptador aislado (`VerificacionFacial`) que no almacena imágenes faciales ni las escribe en logs; interruptor de configuración para deshabilitar el proveedor si no está aprobado (`RF-SAB-070`), ofreciendo siempre ruta supervisada (`100 %` fallos de cámara). | Inspección de logs (`CQ-030`) y pruebas de contingencia (`CQ-034`). |
+| **DA-05** | `RNF-SAB-009`, `010`, `028`, `029` (Disponibilidad y respaldo) | Endpoint `/api/v1/health` (`RF-SAB-078`) monitoreado externamente, copia cifrada diaria de PostgreSQL + almacenamiento externo y acta de prueba de restauración periódica. | Monitoreo mensual (`CQ-009`) y restauración verificada (`CQ-010`/`028`). |
+| **DA-06** | `RNF-SAB-016`, `017`, `024`, `031` (Mantenibilidad) | Empaquetado reproducible en `Docker Compose`, especificación OpenAPI generada por FastAPI, suites de pruebas independientes por módulo y `correlacion_id` en logs de error `5xx` sin secretos. | Despliegue limpio (`CQ-031`), validación OpenAPI (`CQ-024`) e inspección de logs (`CQ-017`). |

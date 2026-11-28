@@ -1,38 +1,27 @@
-# Plan de Actividades de Análisis y Cronograma (Scrum)
-## Producto G1-P1 · Sistema de Asistencia Biométrica (SAB)
+# Plan de Actividades de Análisis — SAB (v2.3)
 
-**Autor:** `@Stivenn-lgtm`  
-**Base reutilizada y ajustada:** `03-execute/17-week/02-optional-activity/Hoja_de_Ruta_Sistema_Toma_de_Asistencias (2).md` (Fases 1 y 2 reestructuradas en un plan iterativo Scrum con prioridades, responsables, fechas reales y entregables medibles).
+**Producto:** G1-P1 · **Metodología seleccionada:** Scrum (con modelado UML y trazabilidad contra `SRS-SAB-001` v2.3)
 
 ---
 
-## 1. Organización Iterativa del Análisis bajo Scrum
+## 1. Actividades Priorizadas de la Fase de Análisis
 
-Para mantener total coherencia con **Scrum**, las actividades de análisis no se plantean como una entrega monolítica al final, sino en **dos iteraciones cortas (Sprints de análisis)** dentro de la ventana de trabajo de la Guía 1 (21 al 28 de noviembre de 2026), con validación incremental, backlog priorizado y *Definición de Terminado (DoD)* por entregable:
+El plan organiza **8 actividades concretas**, ordenadas por dependencia y prioridad de negocio (`Alta / Must` primero), cubriendo los `7` módulos, `100 RF`, `40 RNF` y `29 RN` del proyecto real SAB:
 
-- **Sprint de Análisis 1 (21 al 24 de noviembre de 2026):** Descubrimiento, caracterización, selección de metodología, interpretación del SRS, matriz RF → CU y modelado funcional de alto nivel (Diagrama de Casos de Uso).
-- **Sprint de Análisis 2 (25 al 27 de noviembre de 2026):** Detalle conductual y estructural (diagramas de actividades, plantillas extendidas, modelo de dominio, MER y prototipo ajustado), verificación con lista de chequeo, corrección de hallazgos, segunda verificación e informe final de análisis.
-
----
-
-## 2. Cronograma y Plan de Actividades de Análisis (8 Actividades Priorizadas)
-
-| ID | Sprint | Prioridad | Actividad de análisis | Responsable | Fecha inicio | Fecha fin | Entregable verificable |
-|---|---|---|---|---|---|---|---|
-| **ACT-01** | Sprint 1 | Alta (P1) | Revisión de línea base del proyecto SAB (`SRS-SAB-001` v1.1), inventariado de avances reutilizables (`03-execute/16-week` y `17-week`) y caracterización de la solución en los 4 aspectos. | `@Stivenn-lgtm` (Analista / Product Backlog) | 2026-11-21 | 2026-11-22 | `00-insumo-srs-sab.md` y sección 1 de `01-caracterizacion-y-metodologia.md` |
-| **ACT-02** | Sprint 1 | Alta (P1) | Comparación de metodologías (RUP, Scrum, XP y RAD) contra las características de SAB, selección justificada y definición del plan iterativo de análisis. | `@Stivenn-lgtm` (Analista) | 2026-11-22 | 2026-11-23 | `01-caracterizacion-y-metodologia.md` y `02-plan-actividades-analisis.md` |
-| **ACT-03** | Sprint 1 | Alta (P1) | Interpretación y clasificación de los 54 RF y 24 RNF del SRS, diferenciando requisitos funcionales de atributos de calidad, y elaboración de la matriz de cobertura RF → CU. | `@Stivenn-lgtm` (Analista) | 2026-11-23 | 2026-11-24 | `03-matriz-requisito-caso-de-uso.md` (cobertura 100 % RF) |
-| **ACT-04** | Sprint 1 | Alta (P1) | Modelado y ajuste del Diagrama de Casos de Uso UML (15 CU, 4 actores primarios, 1 secundario, relaciones `«include»`, `«extend»` y generalización con justificación). *Sprint 1 Review.* | `@Stivenn-lgtm` (Modelador UML) | 2026-11-24 | 2026-11-25 | `04-diagrama-casos-de-uso.drawio`, `.svg` y `04-especificacion-relaciones-cu.md` |
-| **ACT-05** | Sprint 2 | Alta (P1) | Elaboración de 3 Diagramas de Actividades UML con calles y guardas completas y 4 Plantillas Extendidas de Casos de Uso críticos (`CU-06`, `CU-07`, `CU-11`, `CU-13`) sin detalles de implementación. | `@Stivenn-lgtm` (Modelador UML) | 2026-11-25 | 2026-11-26 | `01-diagramas-actividades.*` y `02-plantillas-casos-uso.md` (en G1-P2) |
-| **ACT-06** | Sprint 2 | Alta (P1) | Construcción del Modelo de Dominio (12 clases conceptuales sin métodos ni FK) y del Modelo Entidad-Relación en notación pata de gallo (11 entidades, N:M resuelta y entidad débil). | `@Stivenn-lgtm` (Modelador Datos) | 2026-11-26 | 2026-11-26 | `03-modelo-dominio.*` y `04-modelo-entidad-relacion.*` (en G1-P2) |
-| **ACT-07** | Sprint 2 | Media (P2) | Reutilización y ajuste del prototipo inicial (4 pantallas adaptadas desde `sena_asistencia` semana 17 eliminando GPS, incorporando huella+QR y rotulando cada pantalla con su CU). | `@Stivenn-lgtm` (Diseñador UI) | 2026-11-26 | 2026-11-27 | `05-prototipo-inicial/` (4 pantallas HTML/SVG rotuladas en G1-P2) |
-| **ACT-08** | Sprint 2 | Alta (P1) | Diseño y aplicación de la Lista de Chequeo (18 criterios verificables), registro y corrección de hallazgos (≥ 6 ajustes), segunda verificación, Informe de Análisis y Matriz de Trazabilidad completa. *Sprint 2 Review y cierre.* | `@Stivenn-lgtm` (Verificador QA) | 2026-11-27 | 2026-11-28 (antes 6:00 a. m.) | `06-lista-chequeo-verificacion.md`, `07-registro-ajustes.md`, `08-informe-analisis.md`, `09-matriz-trazabilidad.md` y `README.md` |
+| ID | Actividad de análisis | Prioridad | Dependencia | Duración estimada | Entregable concreto | Criterio de cierre |
+|---|---|---|---|---:|---|---|
+| **ACT-01** | Consolidar línea base de requisitos (`SRS-SAB-001` v2.3), roles reales (`Aprendiz`, `Instructor`, `Superadmin`) y exclusiones (sin GPS ni SOFIA Plus). | Alta | — | 2 días | `00-insumo-srs-sab.md` y lista de puntos abiertos por aprobar | 100 % de los `100 RF`, `40 RNF` y `29 RN` inventariados sin contradicciones. |
+| **ACT-02** | Caracterizar el proyecto y justificar la metodología de trabajo frente a alternativas. | Alta | ACT-01 | 1 día | `01-caracterizacion-y-metodologia.md` | 4 aspectos evaluados y comparación sustentada de 4 metodologías. |
+| **ACT-03** | Clasificar los `100 RF` por módulo y mapearlos a los `30` casos de uso (`CU-01..30`), separando los `40 RNF`. | Alta | ACT-01 | 2 días | `03-matriz-requisito-caso-de-uso.md` | Cobertura 100 % (`100/100 RF` trazados y `40 RNF` separados). |
+| **ACT-04** | Elaborar el diagrama general UML de casos de uso con actores primarios, secundarios y relaciones `«include»`, `«extend»` y generalización. | Alta | ACT-03 | 2 días | `04-diagrama-casos-de-uso.drawio` / `.svg` y `04-especificacion-relaciones-cu.md` | Actores fuera de frontera, sin ciclos ni CRUD fragmentado sin motivo. |
+| **ACT-05** | Modelar diagramas de actividades UML de los flujos críticos (asistencia con QR/código + facial/WebAuthn/alternativa; horarios sin cruces y ciclo de sesión). | Alta | ACT-04 | 2 días | `01a-actividad-registrar-asistencia.*` y `01b-actividad-horarios-y-sesion.*` | Carriles por actor, guardas excluyentes en decisiones y flujos de fallo técnico vs. fallo de identidad. |
+| **ACT-06** | Redactar plantillas extendidas de los casos de uso clave del negocio sin detalles técnicos de implementación. | Alta | ACT-04 | 2 días | `02-plantillas-casos-de-uso.md` (4 plantillas detalladas) | Precondiciones reales, flujo ≥ 6 pasos, flujos alternos, excepciones y postcondiciones sin mencionar SQL ni frameworks. |
+| **ACT-07** | Construir el modelo de dominio conceptual y el Modelo Entidad-Relación (MER) alineados con todos los módulos (incluidos horarios, ambientes, competencias y novedades). | Alta | ACT-05, ACT-06 | 3 días | `03-modelo-dominio.*` y `04-modelo-entidad-relacion.*` | Dominio sin métodos ni FK; MER en pata de gallo con PK, cardinalidades, participación y entidad débil `CODIGO_TEMPORAL`. |
+| **ACT-08** | Ajustar el prototipo visual inicial al mockup BioSENA / `SRS v2.3` y ejecutar verificación cruzada con lista de chequeo, registro de ajustes e informe final. | Media | ACT-07 | 2 días | `05-prototipo-inicial/`, `06-lista-chequeo-verificacion.md`, `07-registro-ajustes.md`, `08-informe-analisis.md`, `09-matriz-trazabilidad.md` | 0 hallazgos críticos abiertos y trazabilidad 100 % consistente entre todos los artefactos. |
 
 ---
 
-## 3. Definición de Terminado (Definition of Done — DoD) del Análisis
-Un entregable de análisis se considera **terminado** cuando cumple todas estas condiciones:
-1. Traza explícitamente a los identificadores `RF-BIO-NNN` y `RNF-BIO-NNN` de `SRS-SAB-001` v1.1.
-2. Cumple los estándares UML 2.5.1 y la notación declarada (pata de gallo en el MER), sin detalles de implementación tecnológica en análisis.
-3. Incluye fuente editable (`.drawio`) e imagen exportada legible (`.svg`) para cada diagrama.
-4. Supera la lista de chequeo verificable (100 % de criterios en *Sí* tras la segunda verificación) y queda versionado en Git con trazabilidad de cambios en al menos dos días distintos.
+## 2. Distribución en Iteraciones Cortas (Enfoque Scrum)
+
+- **Iteración de Análisis 1 (Semana 1 — `ACT-01` a `ACT-04`):** Línea base `SRS v2.3`, caracterización, matriz `100 RF ↔ 30 CU` y diagrama UML de casos de uso. *Revisión con contraparte:* validar que los 3 roles y los 7 módulos coinciden con el flujo real del centro.
+- **Iteración de Análisis 2 (Semana 2 — `ACT-05` a `ACT-08`):** Actividades, plantillas extendidas, modelo de dominio, MER, prototipo ajustado y verificación de calidad. *Revisión de cierre:* aprobar artefactos listos para pasar a la fase de diseño (G2).

@@ -1,25 +1,31 @@
-<mxfile host="app.diagrams.net" modified="2026-11-27T16:14:00.000Z" agent="Antigravity" version="24.7.17">
-  <diagram id="g2-p1-despliegue-sab" name="Vista de Despliegue - SAB">
-    <mxGraphModel dx="1220" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="620" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="n1" value="&lt;&lt;device&gt;&gt;&#xa;Nodo Cliente (Escritorio / Móvil)&#xa;---&#xa;Artefacto: WebAppSAB (SPA HTML/JS)&#xa;Cámara web (escaneo QR)" style="shape=cube;size=14;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#226D00;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="35" y="130" width="235" height="150" as="geometry" />
-        </mxCell>
-        <mxCell id="n2" value="&lt;&lt;device&gt;&gt;&#xa;Nodo Estación Biométrica (Ambiente SENA)&#xa;---&#xa;Artefacto: Agente SDK Biométrico Local&#xa;Hardware: Lector de huella compatible USB" style="shape=cube;size=14;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#AD1457;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="35" y="375" width="250" height="155" as="geometry" />
-        </mxCell>
-        <mxCell id="n3" value="&lt;&lt;executionEnvironment&gt;&gt;&#xa;Nodo Servidor de Aplicación (Linux / Docker)&#xa;---&#xa;• Reverse Proxy Nginx (TLS 1.3)&#xa;• API SAB (Python 3.12 / FastAPI / Uvicorn)&#xa;• Motor Reportes PDF/XLSX&#xa;• Cliente NTP (Sincronización reloj QR)" style="shape=cube;size=14;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="430" y="190" width="305" height="215" as="geometry" />
-        </mxCell>
-        <mxCell id="n4" value="&lt;&lt;executionEnvironment&gt;&gt;&#xa;Nodo Servidor de Datos (Red Privada)&#xa;---&#xa;• PostgreSQL 16 (13 tablas 3FN + TLS)&#xa;• Volumen cifrado de soportes/excusas&#xa;• Respaldos diarios automáticos (pg_dump)" style="shape=cube;size=14;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#006B5E;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="865" y="190" width="280" height="215" as="geometry" />
-        </mxCell>
-        <mxCell id="c1" value="HTTPS / TLS 1.3 (Puerto 443)" style="endArrow=classic;startArrow=classic;strokeColor=#226D00;strokeWidth=2;fontStyle=1;" edge="1" parent="1" source="n1" target="n3"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="c2" value="mTLS / HTTPS (Puerto 8443)" style="endArrow=classic;startArrow=classic;strokeColor=#AD1457;strokeWidth=2;fontStyle=1;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="c3" value="TCP + TLS (Puerto 5432 · Red Privada)" style="endArrow=classic;startArrow=classic;strokeColor=#006B5E;strokeWidth=2;fontStyle=1;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry" /></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-</mxfile>
+<?xml version="1.0" encoding="UTF-8"?><mxfile host="app.diagrams.net"><diagram name="Vista de Despliegue Ajustada a la Propuesta Tecnica — SAB v2.3 (Variante B)"><mxGraphModel dx="1120" dy="680" grid="1" gridSize="10"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="2" value="NODO 1A · CLIENTE MOVIL (BYOD)
+Navegador Chrome/Safari (&gt;=320px)
+Artefactos: WebAppSAB SPA,
+Camara QR + WebAuthn dispositivo
+(Excluido de compra — BYOD)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="40" y="110" width="270" height="190" as="geometry"/></mxCell><mxCell id="3" value="NODO 1B · ESTACION AULA (x2 SEDES)
+Sede Comercio + Sede Industria Neiva
+2 Estaciones (4c/8GB/256SSD)
+4 Camaras Full HD USB UVC (2+2 resp.)
+Proyeccion QR 15s / Codigo 60s
+Rubro B2: $6.320.000 (Hardware)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="40" y="350" width="270" height="210" as="geometry"/></mxCell><mxCell id="4" value="NODO 2 · SERVIDOR APLICACION
+VPS Cloud DigitalOcean (Ubuntu LTS)
+4 vCPU / 8 GB RAM / 160 GB NVMe
+(Docker Compose — RNF-SAB-031)
+------------------------------------
+Contenedores:
+• Nginx Proxy Inverso (TLS 1.3 :443)
+• API FastAPI /api/v1 + OpenAPI
+• Cliente NTP (UDP :123, &lt;=2 s)
+Rubro B2: VPS $3,07M/a + Dev $26,64M" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#1b5e20;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="400" y="150" width="310" height="290" as="geometry"/></mxCell><mxCell id="5" value="NODO 3 · DATOS Y RESPALDOS
+Red Privada (TCP+TLS :5432)
+Artefactos:
+• PostgreSQL 16 (21 tablas 3FN)
+• Storage privado soportes (&lt;=10MB)
+• Backups cifrados (v1.0: 24h | v1.1: 12h)
+Rubro B2: Spaces + Soporte ANS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#ef6c00;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="790" y="110" width="290" height="205" as="geometry"/></mxCell><mxCell id="6" value="NODO 4 · SERVICIOS EXTERNOS
+Contrato transmision Dec. 1074/2015
+• Servicio API Cotejo Facial 1:1
+  (HTTPS :443 · desactivable RF-070)
+• Servidor SMTP (STARTTLS :587)
+  recuperacion clave 15 min
+Rubro B2: API Facial $720k/a + SMTP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4ec;strokeColor=#ad1457;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="790" y="365" width="290" height="195" as="geometry"/></mxCell><mxCell id="7" value="HTTPS 443" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="310" y="200" as="sourcePoint"/><mxPoint x="400" y="240" as="targetPoint"/></mxGeometry></mxCell><mxCell id="8" value="HTTPS 443" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="310" y="430" as="sourcePoint"/><mxPoint x="400" y="340" as="targetPoint"/></mxGeometry></mxCell><mxCell id="9" value="TLS 5432 (Privado)" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="710" y="240" as="sourcePoint"/><mxPoint x="790" y="215" as="targetPoint"/></mxGeometry></mxCell><mxCell id="10" value="HTTPS 443 / SMTP 587" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="710" y="360" as="sourcePoint"/><mxPoint x="790" y="435" as="targetPoint"/></mxGeometry></mxCell></root></mxGraphModel></diagram></mxfile>

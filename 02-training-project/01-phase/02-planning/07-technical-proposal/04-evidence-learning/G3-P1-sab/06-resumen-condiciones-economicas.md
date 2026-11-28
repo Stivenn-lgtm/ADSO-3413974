@@ -1,36 +1,31 @@
-# A6 · Resumen de Condiciones Económicas Preliminares (12 y 36 Meses)
-## Producto G3-P1 · Sistema de Asistencia Biométrica (SAB) · Variante B
+# A6 · Resumen de Estimación Preliminar de Condiciones Económicas — SAB (v2.3 · Variante B)
 
-**Autor:** `@Stivenn-lgtm`  
-**Hoja de cálculo con fórmulas vivas:** [06-estimacion-economica-preliminar.xlsx](./06-estimacion-economica-preliminar.xlsx) *(2 pestañas: `Esfuerzo_Modulos` y `Resumen_12_36m`, 100 % formuladas sin valores pegados)*
+**Producto:** G3-P1 · **Libro Excel con fórmulas vivas:** [06-estimacion-economica-preliminar.xlsx](./06-estimacion-economica-preliminar.xlsx) *(2 pestañas: `Esfuerzo_Modulos` y `Resumen_12_36m`)*
 
 ---
 
-## 1. Método de Estimación Declarado
-- **Método:** **Horas por módulo + Estimación de tres puntos (PERT)**: $E = \frac{O + 4M + P}{6}$ sobre **10 ítems de esfuerzo** derivados directamente de la Hoja de Ruta de semana 17 y los 10 módulos del `SRS-SAB-001` v1.1 (tarifa técnica base: `COP $45.000/hora`).
-- **Rango de incertidumbre preliminar:** `-15 %` (escenario optimista) a `+20 %` (escenario pesimista), propio de la fase de planeación técnica.
-- **Convenciones:** Valores en **COP sin IVA**; IVA del **19 %** aplicado al final sobre subtotal + contingencia; TRM de referencia **`$4.000 COP/USD`** (Anexo D de `Rubricas_G3.md`).
+## 1. Método de Estimación y Rango de Error
+- **Método declarado:** Estimación ascendente de **horas por módulo** (`10` ítems cubriendo los `7` módulos de `SRS-SAB-001` v2.3, pruebas `CP-001..100` y despliegue Docker) refinada con **tres puntos PERT**: `(Optimista + 4 × Probable + Pesimista) / 6` = **`592` horas** × `$45.000 COP/hora` = **`$26.640.000 COP`**.
+- **Rango de incertidumbre preliminar:** **`−15 % / +20 %`** (propio de la fase de especificaciones antes de cotizar proveedores en G3-P2).
+- **Supuestos:** Valores en COP sin IVA; TRM de referencia **`$4.000 COP/USD`**; IVA **`19 %`** aplicado al final sobre costo con contingencia (sin margen comercial aún, el cual se añade en el presupuesto de venta `G3-P2 B2`); tope Variante B Año 1 = **`$70.000.000 COP`**.
+- **Exclusiones:** Teléfonos móviles personales de aprendices (BYOD), proyectores existentes en aula, obras civiles e integración con SOFIA Plus.
 
-## 2. Resumen de Costos a 12 y 36 Meses (Coherente con A2, A4 y G3-P2 B2)
+---
 
-| Rubro | Clasificación | Periodicidad | 12 Meses (COP) | 36 Meses (COP) |
+## 2. Síntesis Preliminar a 12 y 36 Meses (Coherente con Excel `Resumen_12_36m`)
+
+| Rubro | Clasificación | Periodicidad | Total 12 Meses (COP) | Total 36 Meses (COP) |
 |---|---|---|---:|---:|
-| Talento humano desarrollo (10 módulos · `568 h` PERT) | Directo | Único | `$25.560.000` | `$25.560.000` |
-| Licencias SaaS (Figma, GitHub Team, Dominio/SLA · `A4`) | Directo | Recurrente | `$1.536.000` | `$4.608.000` |
-| Hardware (`4` lectores huella + `2` estaciones aula · `A2`) | Directo | Único | `$7.120.000` | `$7.120.000` |
-| Nube y operación (VPS 4 vCPU/8 GB/160 GB + backups) | Directo | Recurrente | `$3.072.000` | `$9.216.000` |
-| Capacitación presencial en 2 sedes (`16 h`) | Directo | Único | `$1.920.000` | `$1.920.000` |
-| Soporte técnico y pruebas mensuales de restauración | Directo | Recurrente | `$5.400.000` | `$16.200.000` |
-| Costos indirectos prorrateados (servicios/administración) | Indirecto | Recurrente | `$2.160.000` | `$6.480.000` |
-| **Subtotal sin contingencia ni IVA** | — | — | **`$46.768.000`** | **`$71.104.000`** |
-| Reserva de contingencia (`7,40 %` · riesgos R1–R5) | Directo | Único | `$3.460.000` | `$3.460.000` |
-| **Total costo con contingencia (sin IVA)** | — | — | **`$50.228.000`** | **`$74.564.000`** |
-| IVA (`19 %` sobre costo + contingencia) | Impuesto | — | `$9.543.320` | `$14.167.160` |
-| **Total estimado costo + IVA (sin margen comercial)** | — | — | **`$59.771.320`** | **`$88.731.160`** |
-| **Tope Variante B (Primer año)** | — | — | **`$70.000.000`** | *(Holgura `$10.228.680`)* |
-
-*(En el Producto 2 `B2` se incorpora el margen comercial del `12 %` sobre el precio, obteniendo un precio de venta final con IVA de **`$67.921.955 COP`**, igualmente por debajo del tope de `$70.000.000 COP`.)*
-
-## 3. Supuestos y Exclusiones
-- **Supuestos:** TRM estable alrededor de `$4.000/USD`; el SENA dispone de conectividad a Internet y video beam/pantalla en las 2 sedes de Neiva; los aprendices escanean el QR con sus propios teléfonos móviles (BYOD); la póliza institucional cubre hurto físico en aulas.
-- **Exclusiones:** No incluye desarrollo de app móvil nativa (se entrega SPA responsiva), integración con Sofía Plus/Zajuna, geolocalización GPS, reconocimiento facial productivo ni renovación de proyectores/cableado estructurado de las sedes.
+| Talento humano desarrollo (`10` módulos, `592` h PERT) | Directo | Único | `$26.640.000` | `$26.640.000` |
+| Licencias SaaS y API de cotejo facial (`A4`) | Directo | Recurrente | `$2.256.000` | `$6.768.000` |
+| Hardware aulas (`4` cámaras Full HD USB + `2` estaciones) | Directo | Único | `$6.320.000` | `$6.320.000` |
+| Nube y operación (VPS `4 vCPU/8 GB/160 GB NVMe` + Backups) | Directo | Recurrente | `$3.072.000` | `$9.216.000` |
+| Capacitación presencial 2 sedes (`16` horas) | Directo | Único | `$1.920.000` | `$1.920.000` |
+| Soporte técnico mensual y pruebas de restauración | Directo | Recurrente | `$5.400.000` | `$16.200.000` |
+| Costos indirectos prorrateados (servicios/gestión) | Indirecto | Recurrente | `$2.160.000` | `$6.480.000` |
+| **Subtotal Directos + Indirectos (sin contingencia ni IVA)** | — | — | **`$47.768.000`** | **`$73.544.000`** |
+| Reserva de contingencia preliminar (`Σ R1..R5 = 7,03 %`) | Directo | Único | `$3.360.000` | `$3.360.000` |
+| **Total Costo con Contingencia (sin IVA)** | — | — | **`$51.128.000`** | **`$76.904.000`** |
+| IVA estimado (`19 %` sobre costo con contingencia) | Impuesto | Único/Rec | `$9.714.320` | `$14.611.760` |
+| **Total Estimado Preliminar (Costo + IVA, sin margen comercial)** | — | — | **`$60.842.320`** | **`$91.515.760`** |
+| **Holgura preliminar frente a Tope Variante B (`$70.000.000`)** | — | — | **`$9.157.680`** | *(Rango −15 %: `$51.715.972` · +20 %: `$73.010.784`)* |

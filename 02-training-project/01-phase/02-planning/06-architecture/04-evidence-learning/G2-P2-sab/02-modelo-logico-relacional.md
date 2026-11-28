@@ -1,39 +1,25 @@
-# B2 · Modelo Lógico Relacional y Cuadro de Reglas de Transformación
-## Producto G2-P2 · Sistema de Asistencia Biométrica (SAB)
+# B2 · Modelo Lógico Relacional (21 Tablas en 3FN) — SAB (v2.3)
 
-**Autor:** `@Stivenn-lgtm`  
-**Diagrama lógico relacional:** [02-modelo-logico-relacional.drawio](./02-modelo-logico-relacional.drawio) · [02-modelo-logico-relacional.svg](./02-modelo-logico-relacional.svg)
+**Producto:** G2-P2 · **Diagrama lógico:** [02-modelo-logico-relacional.svg](./02-modelo-logico-relacional.svg) · **Fuente editable:** [02-modelo-logico-relacional.drawio](./02-modelo-logico-relacional.drawio)
 
 ---
 
-## 1. Esquema Relacional Final (14 Tablas ≥ 8 exigidas · 100 % en 3FN)
+## 1. Reglas de Transformación MER → Modelo Lógico Aplicadas (`8` Reglas)
 
-1. `sede(id_sede PK, codigo_sede UK, nombre, ciudad, estado)`
-2. `programa_formacion(id_programa PK, codigo_programa UK, nombre_programa, nivel_formacion)`
-3. `usuario(id_usuario PK, documento UK, nombre_institucional, rol, hash_contrasena, sal_contrasena, estado, intentos_login, ultimo_acceso)`
-4. `ficha(id_ficha PK, id_sede FK, id_programa FK, codigo_ficha UK, jornada, estado)`
-5. `ficha_instructor(id_asignacion PK, id_ficha FK, id_usuario_instructor FK, es_lider, fecha_asignacion, fecha_fin, estado)`
-6. `aprendiz(id_aprendiz PK, id_usuario FK UK, id_ficha FK, consentimiento_ley1581, fecha_consentimiento, estado_vinculacion)`
-7. `registro_biometrico(id_biometria PK, id_aprendiz FK UK, referencia_cifrada, estado, fecha_enrolamiento, fecha_baja)`
-8. `sesion(id_sesion PK, id_ficha FK, id_usuario_instructor FK, fecha_apertura, fecha_cierre, estado, motivo_cancelacion, ruta_soporte_cancelacion)`
-9. `token_qr(id_sesion PK FK, secuencia_qr PK, firma_aleatoria UK, fecha_emision, fecha_expiracion)`
-10. `asistencia(id_asistencia PK, id_sesion FK UK1, id_aprendiz FK UK1, estado, origen, marca_tiempo, motivo_manual, id_usuario_registro FK)`
-11. `incidencia(id_incidencia PK, id_sesion FK, id_aprendiz FK, tipo_incidencia, intentos_fallidos, estado, decision_instructor, id_usuario_resuelve FK, fecha_resolucion)`
-12. `excusa(id_excusa PK, id_aprendiz FK, id_sesion FK, tipo_excusa, descripcion, ruta_soporte, estado, id_usuario_confirma FK, fecha_recepcion)`
-13. `auditoria(id_auditoria PK, id_usuario_actor FK, operacion, recurso, valor_anterior, valor_nuevo, fecha_evento, resultado)`
-14. `parametro_sistema(id_parametro PK, clave UK, valor, descripcion, id_usuario_actualiza FK, fecha_actualizacion)`
-
----
-
-## 2. Cuadro de Reglas de Transformación Aplicadas (Conceptual → Lógico Relacional)
-
-| Regla de transformación | Caso específico en SAB | Resultado exacto en el modelo lógico |
+| # | Regla de transformación | Aplicación concreta en SAB v2.3 |
 |---|---|---|
-| **Entidad fuerte → Tabla con PK** | `SEDE`, `PROGRAMA_FORMACION`, `USUARIO`, `FICHA`, `SESION`, `ASISTENCIA`, `INCIDENCIA`, `EXCUSA`, `AUDITORIA`, `PARAMETRO_SISTEMA` | Cada entidad se transforma en una tabla en singular `snake_case` con llave primaria `id_<tabla>` y restricciones `UNIQUE`/`CHECK`. |
-| **Relación N:M → Tabla intermedia con atributos propios** | Un instructor atiende o lidera varias fichas y una ficha puede tener varios instructores e histórico de liderazgo (`RN-01`, `RN-02`, `RF-BIO-009`). | Tabla intermedia `ficha_instructor(id_asignacion PK, id_ficha FK, id_usuario_instructor FK, es_lider, fecha_asignacion, fecha_fin, estado)`. |
-| **Relación 1:N → FK en el lado «muchos»** | `SEDE → FICHA`, `PROGRAMA_FORMACION → FICHA`, `FICHA → APRENDIZ`, `FICHA → SESION`, `SESION → ASISTENCIA`, `SESION → INCIDENCIA`, `SESION → EXCUSA`, `USUARIO → AUDITORIA`. | La PK del lado `1` migra como columna `FK NOT NULL` en la tabla del lado `N` con acción `ON DELETE RESTRICT` para proteger el historial. |
-| **Relación 1:1 → FK con restricción `UNIQUE`** | Un `USUARIO` de rol aprendiz tiene exactamente un perfil `APRENDIZ`; un `APRENDIZ` posee a lo sumo un `REGISTRO_BIOMETRICO` activo. | `aprendiz.id_usuario FK UNIQUE` y `registro_biometrico.id_aprendiz FK UNIQUE`. |
-| **Entidad débil → PK compuesta (FK padre + discriminador) + `ON DELETE CASCADE`** | `TOKEN_QR` depende existencialmente de `SESION` (`RF-BIO-020`, `021`). | `token_qr(id_sesion FK, secuencia_qr)` con `PRIMARY KEY (id_sesion, secuencia_qr)` y `ON DELETE CASCADE`. |
-| **Generalización (`Usuario` → roles) → Tabla única con discriminador + subtabla para atributos exclusivos** | Los 4 roles (`aprendiz`, `instructor`, `coordinador`, `administrador`) comparten credenciales y estado, pero solo `aprendiz` agrega consentimiento Ley 1581 y vinculación a ficha. | Tabla `usuario` con columna discriminadora `rol` (`CHECK`) + tabla especializada `aprendiz` (1:1 con `usuario`), evitando decenas de columnas `NULL` y simplificando el RBAC. |
-| **Atributo multivaluado (normalización 1FN) → Tabla aparte** | Si un usuario requiriera múltiples roles/asignaciones de ficha en una misma celda (como en la tabla bruta 0FN de B3), se separa en filas atómicas. | Resuelto estructuralmente en `ficha_instructor` (una fila por asignación) y `usuario.rol` atómico. |
-| **Restricción de unicidad de negocio (`RN-06`)** | Un aprendiz no puede registrar dos asistencias válidas en la misma sesión (`RF-BIO-029`). | Restricción compuesta `UNIQUE (id_sesion, id_aprendiz)` en `asistencia`. |
+| 1 | **Entidad fuerte → Tabla con PK surrogate/natural** | `sede`, `programa_formacion`, `ambiente`, `jornada`, `usuario`, `ficha`, `competencia`, `horario`, `sesion`, `asistencia`, `incidencia`, `excusa`, `novedad_institucional`, `notificacion`, `auditoria`, `parametro_sistema`. |
+| 2 | **Relación `1:N` → FK en el lado «muchos»** | `ambiente.id_sede → sede`, `ficha.id_sede → sede`, `ficha.id_programa → programa_formacion`, `aprendiz.id_ficha → ficha`, `competencia.id_programa → programa_formacion`, `sesion.id_ficha → ficha`, `asistencia.id_sesion → sesion`, `asistencia.id_aprendiz → aprendiz`. |
+| 3 | **Relación `N:M` → Tabla intermedia con PK compuesta** | `FICHA` ↔ `USUARIO (Instructor)` se transforma en `ficha_instructor(id_ficha, id_usuario, es_lider, materias, fecha_asignacion, activa)`. |
+| 4 | **Relación `1:1` de especialización → FK con restricción `UNIQUE`** | `aprendiz.id_usuario` referencia `usuario(id_usuario)` con `UNIQUE` y `NOT NULL`, garantizando que una cuenta de usuario corresponde a lo sumo a un perfil de aprendiz. |
+| 5 | **Entidad débil → Tabla con FK identificadora + `ON DELETE CASCADE`** | `codigo_temporal` referencia `sesion(id_sesion) ON DELETE CASCADE` (no existe un QR ni código manual sin su sesión). |
+| 6 | **Regla de unicidad compuesta (`RN-006`) → `UNIQUE`** | `asistencia` define `UNIQUE (id_sesion, id_aprendiz)` y `UNIQUE (clave_idempotencia)` para evitar duplicados bajo concurrencia (`RNF-SAB-025`). |
+| 7 | **Restricciones de dominio y negocio → `CHECK`** | `usuario.rol IN ('APRENDIZ','INSTRUCTOR','SUPERADMIN')`, `jornada` y `horario` con `hora_inicio < hora_fin` (`RN-026`), `asistencia` exige `motivo_manual IS NOT NULL` cuando `origen_registro = 'MANUAL'` (`RN-007`), `excusa.tamano_bytes <= 10485760` (`RF-SAB-041`), `sesion` exige motivo y soporte al cancelar (`RN-008`). |
+| 8 | **Protección de historial académico y auditoría → `ON DELETE RESTRICT`** | Las claves foráneas hacia `sede`, `programa_formacion`, `ficha`, `usuario`, `aprendiz` y `sesion` usan `ON DELETE RESTRICT` para impedir borrados que destruyan asistencias o bitácoras (`RF-SAB-016`, `RN-012`). |
+
+---
+
+## 2. Estándar de Nombrado Declarado
+- Tablas y columnas en `snake_case` singular en español (`ficha_instructor`, `fecha_hora_servidor`, `clave_idempotencia`).
+- Llaves primarias: `id_<entidad>` (excepto `clave_parametro` en `parametro_sistema` y PK compuesta en `ficha_instructor`).
+- Llaves foráneas: mismo nombre de la PK referenciada o prefijo semántico claro (`id_instructor`, `id_responsable`, `id_autor`).

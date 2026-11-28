@@ -1,71 +1,59 @@
-﻿================================================================================
-EVIDENCIA DE EJECUCIÓN REAL DEL SCRIPT SQL — B5 (GUÍA 2 · PRODUCTO 2)
-Proyecto: Sistema de Asistencia Biométrica (SAB) · Ficha 3413974
-Autor: @Stivenn-lgtm
-Fecha de ejecución: 2026-11-27 11:08:33 -05:00
-Motor SQL ejecutado: SQLite 3.54.1 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76 (64-bit) (PRAGMA foreign_keys = ON)
-Script fuente: 05-script-creacion-sab.sql
-Resultado de creación de las 14 tablas e índices: EXITOSO (0 errores)
-================================================================================
+==============================================================================
+EVIDENCIA REAL DE EJECUCION SQL — SAB (SRS-SAB-001 v2.3)
+Motor ejecutado: SQLite 3.54.1 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76 (64-bit)
+Fecha ejecucion: 2026-11-28 00:42:20 -05:00
+Script ejecutado: 05-script-creacion-sab.sql
+==============================================================================
 
-                info
--------------------------------------
-=== TABLAS CREADAS (14 esperadas) ===
-total_tablas
-------------
-          14
-       tabla
--------------------
-aprendiz
-asistencia
-auditoria
-excusa
-ficha
-ficha_instructor
-incidencia
-parametro_sistema
-programa_formacion
-registro_biometrico
-sede
-sesion
-token_qr
-usuario
-         info
------------------------
-=== INDICES CREADOS ===
-         indice              tabla
--------------------------  ----------
-idx_asistencia_aprendiz    asistencia
-idx_auditoria_fecha_actor  auditoria
-idx_excusa_aprendiz_est    excusa
-idx_ficha_sede             ficha
-idx_incidencia_sesion_est  incidencia
-idx_sesion_ficha_apertura  sesion
-                    info
----------------------------------------------
-=== VERIFICACION DE DATOS DEMO INSERTADOS ===
-codigo_ficha  estado_sesion  estado_asistencia     origen         marca_tiempo
-------------  -------------  -----------------  -------------  -------------------
-3413974       activa         presente           biometrica_qr  2026-11-27 07:00:09
-integrity_check
----------------
-ok
+1. CREACION DE ESQUEMA Y DATOS SEMILLA:
+   Resultado: EXITOSO (0 errores) 
 
-================================================================================
-PRUEBAS NEGATIVAS DE REGLAS DE NEGOCIO Y RESTRICCIONES (ERRORES ESPERADOS)
-================================================================================
-[Prueba 1 - RN-06 Unicidad asistencia (id_sesion, id_aprendiz) duplicada]:
-  Esperado: Error UNIQUE constraint failed
-  Obtenido: Error in 2nd command line argument: UNIQUE constraint failed: asistencia.id_sesion, asistencia.id_aprendiz
+2. TABLAS CREADAS (21 tablas en 3FN):
+   - ambiente
+   - aprendiz
+   - asistencia
+   - auditoria
+   - codigo_temporal
+   - competencia
+   - consentimiento_biometrico
+   - credencial_identidad
+   - excusa
+   - ficha
+   - ficha_instructor
+   - horario
+   - incidencia
+   - jornada
+   - notificacion
+   - novedad_institucional
+   - parametro_sistema
+   - programa_formacion
+   - sede
+   - sesion
+   - usuario
 
-[Prueba 2 - RN-07 Asistencia manual sin motivo_manual (CHECK ck_asistencia_manual)]:
-  Esperado: Error CHECK constraint failed
-  Obtenido: Error in 2nd command line argument: CHECK constraint failed: ck_asistencia_manual
+3. INDICES CREADOS (8 indices de rendimiento y cruces):
+   - idx_asistencia_sesion_aprendiz
+   - idx_auditoria_fecha_actor
+   - idx_codigo_temporal_sesion
+   - idx_excusa_aprendiz_estado
+   - idx_horario_ambiente_dia
+   - idx_horario_ficha_dia
+   - idx_horario_instructor_dia
+   - idx_incidencia_sesion_estado
 
-[Prueba 3 - Integridad referencial ON DELETE RESTRICT al intentar borrar sede con ficha]:
-  Esperado: Error FOREIGN KEY constraint failed
-  Obtenido: Error in 2nd command line argument: FOREIGN KEY constraint failed
-================================================================================
-CONCLUSIÓN: Las 14 tablas, 6 índices, llaves PK/FK/UK y restricciones CHECK
-ejecutaron sin errores y validaron correctamente las reglas de negocio de SAB.
-================================================================================
+4. VERIFICACION DE INTEGRIDAD DEL MOTOR:
+   - PRAGMA integrity_check: ok
+   - PRAGMA foreign_key_check: OK (0 violaciones)
+
+5. PRUEBAS NEGATIVAS DE REGLAS DE NEGOCIO (DEBEN SER RECHAZADAS POR EL MOTOR):
+   [Prueba 1 - RN-006 UNIQUE (id_sesion, id_aprendiz) asistencia duplicada]
+   -> Error in 2nd command line argument: UNIQUE constraint failed: asistencia.id_sesion, asistencia.id_aprendiz
+
+   [Prueba 2 - RN-007 CHECK asistencia manual sin motivo ni responsable]
+   -> Error in 2nd command line argument: CHECK constraint failed: origen_registro <> 'MANUAL' OR (motivo_manual IS NOT NULL AND id_responsable IS NOT NULL)
+
+   [Prueba 3 - RN-026 CHECK horario con hora_inicio >= hora_fin]
+   -> Error in 2nd command line argument: CHECK constraint failed: hora_inicio < hora_fin
+
+   [Prueba 4 - ON DELETE RESTRICT borrado de sede con fichas/ambientes dependientes]
+   -> Error in 2nd command line argument: FOREIGN KEY constraint failed

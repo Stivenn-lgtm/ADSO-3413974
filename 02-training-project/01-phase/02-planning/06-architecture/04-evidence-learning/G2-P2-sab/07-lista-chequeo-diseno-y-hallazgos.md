@@ -1,47 +1,46 @@
-# B7 · Lista de Chequeo de Verificación del Diseño (P1 y P2) y Registro de Hallazgos
-## Producto G2-P2 · Sistema de Asistencia Biométrica (SAB)
+# B7 · Lista de Chequeo del Diseño y Registro de Hallazgos — SAB (v2.3)
 
-**Autor:** `@Stivenn-lgtm`  
-**Total de criterios medibles:** **24 criterios** (mínimo exigido: 20), agrupados en los 8 bloques exigidos (`Clases`, `Patrones`, `Arquitectura`, `Componentes`, `Despliegue`, `Modelo de datos`, `Diccionario y SQL`, `Seguridad`), con severidad (`Crítico`, `Mayor`, `Menor`) y aplicados sobre los artefactos de **G2-P1** y **G2-P2**.
+**Producto:** G2-P2 · **Cobertura:** `24` criterios medibles con severidad aplicados sobre **G2-P1** y **G2-P2** tras alinear el diseño al `SRS-SAB-001` v2.3.
 
 ---
 
-## 1. Lista de Chequeo Diligenciada sobre P1 y P2
+## 1. Lista de Chequeo Diligenciada (`24` Criterios)
 
-| ID | Artefacto | Criterio de aceptación medible | Severidad | 1.ª Rev. | 2.ª Rev. | Evidencia concreta en P1 / P2 |
-|---|---|---|---|---|---|---|
-| `LC-01` | Plataforma (A1) | La ficha A1 incluye ≥ 8 RF y ≥ 3 RNF con su ID literal del SRS y justifica lenguaje OO y tipo de BD con ≥ 3 condiciones del caso. | Mayor | Sí | Sí | `G2-P1-sab/01-ficha-interpretacion-y-plataforma.md`: 16 RF, 6 RNF, 4 condiciones para Python/FastAPI y 4 para PostgreSQL 16. |
-| `LC-02` | Clases (A2) | Existen ≥ 8 clases con atributos tipados, visibilidad (`-`,`+`) y métodos parametrizados con tipo de retorno. | Crítico | Sí | Sí | `G2-P1-sab/02-diagrama-clases.svg`: 18 clases + 2 interfaces tipadas y con visibilidad. |
-| `LC-03` | Clases (A2) | Todas las asociaciones presentan multiplicidad en ambos extremos e incluyen ≥ 1 composición/agregación y ≥ 1 herencia o interfaz (con ≥ 2 implementaciones). | Mayor | Sí | Sí | `02-diagrama-clases.svg`: agregación `Sede–Ficha (1..0..*)`, composición `Sesion–TokenQR (1..1..*)`, herencia `Usuario`, 2 interfaces con 2 impl. c/u. |
-| `LC-04` | Clases (A2) | Ninguna clase mezcla responsabilidades de áreas distintas (UI, lógica, persistencia, notificaciones, reportes — regla 5). | Mayor | Sí | Sí | Revisión de `02-clases-y-patrones.md`: entidades, `FachadaAsistenciaSAB`, `ServicioAsistencia`, `IGeneradorReporte` y `ServicioAuditoria` separados. |
-| `LC-05` | Clases (A2/A7) | El 100 % de las clases del diagrama traza a ≥ 1 requisito funcional del SRS (0 clases huérfanas). | Mayor | Sí | Sí | `G2-P1-sab/06-matriz-trazabilidad-diseno.md` verifica 18/18 clases y 2/2 interfaces mapeadas. |
-| `LC-06` | Patrones (A3) | Se aplican ≥ 2 patrones GoF distintos (al menos uno diferente de Singleton) reflejados en el diagrama de clases con problema concreto y mejora en mantenibilidad. | Mayor | Sí | Sí | `02-clases-y-patrones.md` y `02-diagrama-clases.svg`: Strategy (verificación), Strategy (reportes) y Facade (0 Singleton). |
-| `LC-07` | Arquitectura (A4) | El estilo arquitectónico cuenta con diagrama sin capas saltadas (la capa de presentación nunca llama directamente a la base de datos ni al SDK). | Crítico | **No** | **Sí** | `G2-P1-sab/03-arquitectura.svg` — ver hallazgo **`H-01`** corregido. |
-| `LC-08` | Arquitectura (A4) | La tabla de decisiones cubre ≥ 3 RNF del SRS, declara estilo de comunicación y justifica ≥ 1 alternativa descartada por cada decisión. | Mayor | Sí | Sí | `03-arquitectura-decisiones.md`: 5 decisiones con alternativa descartada y comunicación HTTPS/TLS + REST/JSON. |
-| `LC-09` | Componentes (A5) | Existen ≥ 5 componentes con interfaces provistas y requeridas nombradas, dependencias direccionadas y mapeo a clases y requisitos. | Mayor | Sí | Sí | `04-vista-componentes.svg` y `.md`: 8 componentes + `RepositorioDatosSAB` con interfaces `I...` y tabla completa. |
-| `LC-10` | Despliegue (A6) | Existen ≥ 3 nodos con artefactos alojados, protocolo y puerto explícito en cada enlace y ≥ 1 decisión ligada a un RNF. | Mayor | Sí | Sí | `05-vista-despliegue.svg` y `.md`: 4 nodos, puertos `443`, `8443`, `5432`, `UDP 123` y trazabilidad a 7 RNF. |
-| `LC-11` | Trazabilidad (A7) | Cada diagrama de P1 y P2 incluye fuente editable (`.drawio`) e imagen legible (`.svg`) y el `README.md` sirve de índice completo. | Menor | Sí | Sí | Pares `.drawio`/`.svg` comprobados en `G2-P1-sab/` (4 diagramas) y `G2-P2-sab/` (1 diagrama lógico + enlace MER G1). |
-| `LC-12` | Modelo datos (B1) | El modelo conceptual ajustado tiene ≥ 6 entidades con atributos, identificadores, cardinalidades mín/máx, verbos, ≥ 1 N:M y ≥ 1 1:N. | Crítico | Sí | Sí | `01-modelo-conceptual-ajustado.md`: 14 entidades, N:M `FICHA_INSTRUCTOR`, 1:N y trazabilidad a RF. |
-| `LC-13` | Modelo datos (B2) | El modelo lógico tiene ≥ 8 tablas con PK/FK, tabla intermedia para cada N:M y cuadro de reglas de transformación aplicadas. | Crítico | Sí | Sí | `02-modelo-logico-relacional.md` y `.svg`: 14 tablas, `ficha_instructor` intermedia y cuadro con 8 reglas. |
-| `LC-14` | Modelo datos (B3) | Existen ≥ 2 tablas propias normalizadas paso a paso de 0FN a 3FN con DF escritas: una con llave compuesta (2FN) y otra con dependencia transitiva (3FN). | Crítico | **No** | **Sí** | `03-normalizacion-0fn-a-3fn.md` — ver hallazgo **`H-02`** corregido (extracción de `programa_formacion`). |
-| `LC-15` | Modelo datos (B2/B5) | El modelo lógico y SQL impiden dos asistencias válidas para el mismo aprendiz y sesión (`RN-06`). | Crítico | Sí | Sí | `uk_asistencia_sesion_aprendiz UNIQUE (id_sesion, id_aprendiz)` en `05-script-creacion-sab.sql`. |
-| `LC-16` | Diccionario (B4) | El 100 % de las tablas y columnas tiene nombre (estándar declarado), tipo, tamaño, restricciones y dominio. | Mayor | Sí | Sí | `04-diccionario-de-datos.md`: 14 tablas completas en estándar `snake_case` singular. |
-| `LC-17` | Diccionario y SQL (B4/B5) | Nombres de tablas, columnas y tipos de datos en `05-script-creacion-sab.sql` coinciden 100 % con `04-diccionario-de-datos.md` y `02-modelo-logico-relacional.md`. | Crítico | Sí | Sí | Verificación columna a columna de las 14 tablas sin discrepancias. |
-| `LC-18` | SQL (B5) | El script SQL declara `PK`, `FK`, `NOT NULL`, `UNIQUE`, ≥ 3 `CHECK` y acción referencial `ON DELETE` en ≥ 3 FK. | Crítico | **No** | **Sí** | `05-script-creacion-sab.sql`: 14 PK, 22 FK con `ON DELETE`, 15+ `CHECK` — ver hallazgo **`H-03`** corregido. |
-| `LC-19` | SQL (B5) | Existe evidencia real de ejecución del script SQL sin errores en un motor relacional real. | Crítico | Sí | Sí | `05-evidencia-ejecucion-sql.txt`: log de ejecución real en SQLite 3 con `PRAGMA foreign_keys = ON` y 0 errores. |
-| `LC-20` | Seguridad (B6) | Se definen ≥ 6 políticas concretas (≥ 2 integridad, ≥ 2 confidencialidad, ≥ 2 disponibilidad) vinculadas a tablas y columnas reales de SAB. | Crítico | Sí | Sí | `06-politicas-seguridad-y-roles.md`: 9 políticas (3 por principio CIA). |
-| `LC-21` | Seguridad (B6) | Las contraseñas se almacenan con **hash robusto y sal individual** (no «cifradas» ni SHA-256 simple) y todo el tráfico usa TLS. | Crítico | **No** | **Sí** | `06-politicas-seguridad-y-roles.md` (`POL-CON-01`, `POL-CON-02`) — ver hallazgo **`H-04`** corregido. |
-| `LC-22` | Seguridad (B6) | Existe matriz de permisos de ≥ 3 roles contra las tablas y se detalla tratamiento de datos personales (finalidad, autorización y supresión biométrica Ley 1581). | Mayor | Sí | Sí | `06-politicas-seguridad-y-roles.md` secciones 2 y 3: 4 roles × 14 tablas + Ley 1581. |
-| `LC-23` | Seguridad (B6) | Existe política de respaldo automático con frecuencia y prueba periódica de restauración documentada. | Mayor | Sí | Sí | `POL-DIS-01` (diario 02:00 a. m. + copia externa) y `POL-DIS-02` (prueba mensual con acta, RPO ≤ 24 h / RTO ≤ 2 h). |
-| `LC-24` | Privacidad y autoría | Ningún archivo de G2-P1 o G2-P2 expone datos personales reales ni copia material del instructor (`design-software`, semana 20 `ejemplo/`). | Crítico | Sí | Sí | Autor firmado como `@Stivenn-lgtm`; datos de prueba ficticios (`Demo`). |
-
----
-
-## 2. Registro de Hallazgos Detectados y Corregidos (4 hallazgos ≥ 3 exigidos)
-
-| ID | Artefacto | Descripción del hallazgo (1.ª revisión) | Requisito afectado | Severidad | Corrección aplicada (verificada en 2.ª revisión) |
+| ID | Artefacto | Criterio medible | Severidad | Estado final | Evidencia verificada |
 |---|---|---|---|---|---|
-| **H-01** | Arquitectura (`A4`) y Componentes (`A5`) | En el primer borrador, `WebAppSAB` mostraba una flecha directa hacia `CompAdaptadorBiometrico` para iniciar la lectura de huella, saltando la capa de lógica/autorización (`RNF-BIO-001`). | `RNF-BIO-001`, `RNF-BIO-016` | **Crítico** | Se eliminó el salto de capa: `WebAppSAB` invoca únicamente a `CompAsistenciaYContingencia` (`IAsistenciaAPI`) vía HTTPS/443 y es el backend autenticado quien invoca `IProveedorBiometrico` por mTLS/8443. |
-| **H-02** | Modelo de datos (`B1`, `B2`, `B3`, `B4`, `B5`) | Al heredar el MER de G1-P2, la tabla `ficha` incluía directamente `nombre_programa` y `nivel_formacion`, generando dependencia transitiva (`id_ficha → codigo_programa → nombre_programa`) que violaba 3FN. | `RF-BIO-007`, 3FN | **Crítico** | Se extrajo la tabla `programa_formacion(id_programa PK, codigo_programa UK, nombre_programa, nivel_formacion)`, se agregó `FK id_programa` en `ficha`, se documentó la normalización en B3 y se propagó a B2, B4 y B5. |
-| **H-03** | Script SQL (`B5`) y Diccionario (`B4`) | Las primeras definiciones de `FOREIGN KEY` omitían las acciones referenciales `ON DELETE` y `token_qr` usaba `RESTRICT` pese a ser entidad débil dependiente de `sesion`. | `RF-BIO-020`, `RNF-BIO-005` | **Mayor** | Se declararon acciones `ON DELETE` en las 22 llaves foráneas: `ON DELETE CASCADE` en la entidad débil `token_qr`, `ON DELETE SET NULL` en referencias opcionales de resolución/confirmación (`incidencia`, `excusa`) y `ON DELETE RESTRICT` en todas las tablas históricas y de auditoría. |
-| **H-04** | Políticas de seguridad (`B6`) y Esquema (`B4/B5`) | El borrador inicial describía las contraseñas como «cifradas en base de datos» y tenía una sola columna `password`, contradiciendo las buenas prácticas y la rúbrica (`RNF-BIO-003`). | `RNF-BIO-003` | **Crítico** | Se corrigió la política (`POL-CON-01`) especificando derivación irreversible con **Argon2id + sal individual** (no cifrado reversible ni SHA-256) y se estandarizaron las columnas `hash_contrasena` y `sal_contrasena` en `usuario` (B2, B4 y B5). |
+| **D-01** | Plataforma (A1) | Justifica lenguaje, framework, frontend y BD con ≥ 4 condiciones del caso y aclara qué decisiones siguen pendientes de aprobación según SRS v2.3. | Mayor | **Cumple** | `G2-P1/01-ficha-interpretacion-y-plataforma.md` |
+| **D-02** | Clases (A2) | Todas las clases tienen atributos tipados, visibilidad y métodos concretos. | Mayor | **Cumple** | `G2-P1/02-diagrama-clases.svg` y `.drawio` |
+| **D-03** | Clases (A2) | La jerarquía `Usuario` refleja exactamente los 3 roles reales (`Aprendiz`, `Instructor`, `Superadmin`) con polimorfismo válido (`es un`). | Crítico | **Cumple** | `G2-P1/02-clases-y-patrones.md` |
+| **D-04** | Clases (A2) | Diferencia composición (`SesionFormacion ◆— CodigoTemporal`) y agregación (`Sede ◇— Ambiente/Ficha`). | Mayor | **Cumple** | `G2-P1/02-diagrama-clases.drawio` |
+| **D-05** | Patrones (A3) | Aplica ≥ 2 patrones GoF distintos de Singleton resolviendo problemas reales del proyecto. | Crítico | **Cumple** | 3 patrones: `Strategy #1` (Facial/WebAuthn/Manual), `Strategy #2` (PDF/XLSX) y `Facade` |
+| **D-06** | Arquitectura (A4) | Arquitectura en 3 capas + REST sin saltos de capa (la presentación nunca consulta la BD directamente). | Crítico | **Cumple** | `G2-P1/03-arquitectura-capas.svg` |
+| **D-07** | Arquitectura (A4) | ≥ 5 decisiones arquitectónicas ligadas directamente a RNF del SRS v2.3. | Mayor | **Cumple** | 6 decisiones (`DA-01` a `DA-06`) |
+| **D-08** | Componentes (A5) | Muestra ≥ 6 componentes con interfaces provistas y requeridas en dirección correcta. | Mayor | **Cumple** | 9 componentes + persistencia en `04-vista-componentes.svg` |
+| **D-09** | Despliegue (A6) | Nodos, artefactos, puertos y protocolos coinciden 100 % con v2.3 (sin lector USB ficticio). | Crítico | **Cumple** | 4 nodos reales en `05-vista-despliegue.svg` |
+| **D-10** | Trazabilidad (A7) | 100 % de los `100 RF` y `40 RNF` trazados; 0 clases huérfanas. | Crítico | **Cumple** | `G2-P1/06-matriz-trazabilidad-diseno.md` |
+| **D-11** | Conceptual (B1) | ≥ 6 entidades trazadas a requisitos y justificación del motor relacional. | Mayor | **Cumple** | 21 entidades en `01-modelo-conceptual-ajustado.md` |
+| **D-12** | Lógico (B2) | Cuadro de reglas MER → Relacional completo (`1:N`, `N:M`, `1:1`, entidad débil) y diagrama lógico editable. | Crítico | **Cumple** | 8 reglas + `02-modelo-logico-relacional.svg`/`.drawio` |
+| **D-13** | Normalización (B3) | Evidencia `0FN → 1FN → 2FN → 3FN` en ≥ 2 tablas propias (llave compuesta + transitivas) con DF escritas. | Crítico | **Cumple** | `asistencia_sesion_raw` y `programacion_horario_raw` |
+| **D-14** | Normalización (B3) | Ninguna tabla del modelo final mantiene dependencias parciales ni transitivas. | Crítico | **Cumple** | Verificación de las 21 tablas |
+| **D-15** | Diccionario (B4) | 100 % de tablas y columnas documentadas con estándar `snake_case`, tipo, tamaño, restricciones y dominio. | Mayor | **Cumple** | `04-diccionario-de-datos.md` |
+| **D-16** | Diccionario vs SQL | Nombres de tablas, columnas, tipos y `CHECK` son 100 % idénticos entre B4 y B5. | Crítico | **Cumple** | Revisión cruzada exacta B4 ↔ `05-script-creacion-sab.sql` |
+| **D-17** | Script SQL (B5) | Ejecuta con 0 errores en un motor real con `PRAGMA foreign_keys = ON`. | Crítico | **Cumple** | Salida real en `05-evidencia-ejecucion-sql.txt` (SQLite 3.54.1) |
+| **D-18** | Script SQL (B5) | Incluye `PK`, `FK` (`ON DELETE CASCADE`/`RESTRICT` en ≥ 3), `NOT NULL`, `UNIQUE` y ≥ 3 `CHECK` probados negativamente. | Crítico | **Cumple** | 4 pruebas negativas reales verificadas en `05-evidencia-ejecucion-sql.txt` |
+| **D-19** | Seguridad (B6) | ≥ 2 políticas por principio CIA (`≥ 6`), vinculadas a tablas reales de SAB. | Crítico | **Cumple** | 9 políticas (`SEC-C1..D3`) |
+| **D-20** | Seguridad (B6) | Contraseñas con hash+sal (Argon2id), tráfico TLS, sin imágenes en logs y protección Ley 1581. | Crítico | **Cumple** | `06-politicas-seguridad-y-roles.md` |
+| **D-21** | Seguridad (B6) | Matriz de permisos para los 3 roles reales contra todas las tablas (auditoría solo lectura). | Mayor | **Cumple** | 3 roles × 21 tablas |
+| **D-22** | Respaldos (B6) | Política de copias diarias cifradas y prueba periódica de restauración definida. | Mayor | **Cumple** | `SEC-D1` |
+| **D-23** | Editables | Todos los diagramas de G2-P1 y G2-P2 tienen `.drawio` + `.svg` válidos. | Menor | **Cumple** | 5 pares `.drawio`/`.svg` en G2 |
+| **D-24** | Privacidad/README | Cero datos personales reales; autoría e IA declaradas en `README.md`. | Mayor | **Cumple** | `README.md` de G2-P1 y G2-P2 |
+
+---
+
+## 2. Registro de Hallazgos Corregidos (Migración del Diseño Base v1.1 → v2.3)
+
+| ID | Artefacto afectado | Descripción del hallazgo detectado | Severidad | Corrección aplicada |
+|---|---|---|---|---|
+| **DG-01** | Despliegue y Clases (G2-P1) | El diseño anterior dependía de un lector USB de huella y un `Agente SDK Local` no contemplados en `SRS-SAB-001` v2.3. | **Crítico** | Se eliminó el nodo de lector USB y se rediseñó `IEstrategiaVerificacionIdentidad` con `VerificacionFacial`, `VerificacionWebAuthn` y `VerificacionManualSupervisada` + nodo Cliente Web sobre HTTPS. |
+| **DG-02** | Roles y Seguridad (G2-P1/P2) | La matriz de permisos y el `CHECK` de `usuario.rol` incluían el rol inexistente `COORDINADOR` y llamaban `ADMINISTRADOR` al `SUPERADMIN`. | **Crítico** | Se corrigió `usuario.rol IN ('APRENDIZ','INSTRUCTOR','SUPERADMIN')` en el diagrama de clases, diccionario, SQL y matriz de permisos. |
+| **DG-03** | Modelo Lógico y SQL (G2-P2) | Faltaban 7 tablas indispensables para cubrir los `100 RF` de v2.3 (`ambiente`, `jornada`, `competencia`, `horario`, `novedad_institucional`, `notificacion`, `consentimiento_biometrico`). | **Crítico** | Se amplió el esquema a **21 tablas en 3FN**, se agregaron índices para detección de cruces de horario (`RN-027`) y se ejecutó en SQLite `3.54.1` con pruebas negativas. |
+| **DG-04** | Integridad de asistencia y cancelación (G2-P2) | Faltaban los campos `clave_idempotencia` (`RF-SAB-079`), `valor_anterior` (`RN-020`), `apellido` (`RF-SAB-098`) y el `CHECK` de cancelación con soporte (`RN-008`). | **Mayor** | Se incorporaron esas columnas y restricciones `UNIQUE`/`CHECK` tanto en el diccionario como en el DDL ejecutado. |
+| **DG-05** | Privacidad de logs (G2-P2) | La tabla `auditoria` no tenía `correlacion_id` (`RNF-SAB-017`) ni la prohibición explícita de almacenar imágenes faciales (`RN-022`). | **Menor** | Se agregó `correlacion_id` obligatorio y la política `SEC-C3`. |

@@ -1,67 +1,40 @@
-<mxfile host="app.diagrams.net" modified="2026-11-27T16:18:00.000Z" agent="Antigravity" version="24.7.17">
-  <diagram id="g2-p2-logico-sab" name="Modelo Lógico Relacional 3FN (14 Tablas) - SAB">
-    <mxGraphModel dx="1420" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="960" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="t_sede" value="sede&#xa;---&#xa;PK id_sede : INTEGER&#xa;UK codigo_sede : VARCHAR(20)&#xa;nombre : VARCHAR(100)&#xa;ciudad : VARCHAR(60)&#xa;estado : VARCHAR(15)" style="swimlane;fontStyle=1;startSize=24;fillColor=#E2E8F0;strokeColor=#334155;" vertex="1" parent="1">
-          <mxGeometry x="30" y="45" width="215" height="128" as="geometry" />
-        </mxCell>
-        <mxCell id="t_prog" value="programa_formacion&#xa;---&#xa;PK id_programa : INTEGER&#xa;UK codigo_programa : VARCHAR(20)&#xa;nombre_programa : VARCHAR(120)&#xa;nivel_formacion : VARCHAR(30)" style="swimlane;fontStyle=1;startSize=24;fillColor=#E2E8F0;strokeColor=#334155;" vertex="1" parent="1">
-          <mxGeometry x="30" y="195" width="230" height="115" as="geometry" />
-        </mxCell>
-        <mxCell id="t_ficha" value="ficha&#xa;---&#xa;PK id_ficha : INTEGER&#xa;FK id_sede : INTEGER&#xa;FK id_programa : INTEGER&#xa;UK codigo_ficha : VARCHAR(20)&#xa;jornada : VARCHAR(20)&#xa;estado : VARCHAR(15)" style="swimlane;fontStyle=1;startSize=24;fillColor=#E8F5E9;strokeColor=#226D00;" vertex="1" parent="1">
-          <mxGeometry x="330" y="65" width="220" height="150" as="geometry" />
-        </mxCell>
-        <mxCell id="t_fi" value="ficha_instructor (N:M)&#xa;---&#xa;PK id_asignacion : INTEGER&#xa;FK id_ficha : INTEGER&#xa;FK id_usuario_instructor : INTEGER&#xa;es_lider : SMALLINT&#xa;fecha_asignacion : DATE&#xa;fecha_fin : DATE&#xa;estado : VARCHAR(15)" style="swimlane;fontStyle=1;startSize=24;fillColor=#FEF3C7;strokeColor=#B45309;" vertex="1" parent="1">
-          <mxGeometry x="635" y="45" width="245" height="165" as="geometry" />
-        </mxCell>
-        <mxCell id="t_usr" value="usuario&#xa;---&#xa;PK id_usuario : INTEGER&#xa;UK documento : VARCHAR(20)&#xa;nombre_institucional : VARCHAR(120)&#xa;rol : VARCHAR(20)&#xa;hash_contrasena : VARCHAR(255)&#xa;sal_contrasena : VARCHAR(64)&#xa;estado : VARCHAR(15)&#xa;intentos_login : INTEGER&#xa;ultimo_acceso : TIMESTAMP" style="swimlane;fontStyle=1;startSize=24;fillColor=#E8F5E9;strokeColor=#226D00;" vertex="1" parent="1">
-          <mxGeometry x="980" y="45" width="255" height="190" as="geometry" />
-        </mxCell>
-        <mxCell id="t_apr" value="aprendiz&#xa;---&#xa;PK id_aprendiz : INTEGER&#xa;FK,UK id_usuario : INTEGER&#xa;FK id_ficha : INTEGER&#xa;consentimiento_ley1581 : SMALLINT&#xa;fecha_consentimiento : TIMESTAMP&#xa;estado_vinculacion : VARCHAR(20)" style="swimlane;fontStyle=1;startSize=24;fillColor=#E8F5E9;strokeColor=#226D00;" vertex="1" parent="1">
-          <mxGeometry x="980" y="295" width="255" height="150" as="geometry" />
-        </mxCell>
-        <mxCell id="t_bio" value="registro_biometrico&#xa;---&#xa;PK id_biometria : INTEGER&#xa;FK,UK id_aprendiz : INTEGER&#xa;referencia_cifrada : VARCHAR(512)&#xa;estado : VARCHAR(20)&#xa;fecha_enrolamiento : TIMESTAMP&#xa;fecha_baja : TIMESTAMP" style="swimlane;fontStyle=1;startSize=24;fillColor=#FCE4EC;strokeColor=#AD1457;" vertex="1" parent="1">
-          <mxGeometry x="980" y="515" width="255" height="145" as="geometry" />
-        </mxCell>
-        <mxCell id="t_qr" value="token_qr (Entidad débil)&#xa;---&#xa;PK,FK id_sesion : INTEGER&#xa;PK secuencia_qr : INTEGER&#xa;UK firma_aleatoria : VARCHAR(128)&#xa;fecha_emision : TIMESTAMP&#xa;fecha_expiracion : TIMESTAMP" style="swimlane;fontStyle=1;startSize=24;fillColor=#CCFBF1;strokeColor=#006B5E;" vertex="1" parent="1">
-          <mxGeometry x="30" y="375" width="230" height="135" as="geometry" />
-        </mxCell>
-        <mxCell id="t_ses" value="sesion&#xa;---&#xa;PK id_sesion : INTEGER&#xa;FK id_ficha : INTEGER&#xa;FK id_usuario_instructor : INTEGER&#xa;fecha_apertura : TIMESTAMP&#xa;fecha_cierre : TIMESTAMP&#xa;estado : VARCHAR(15)&#xa;motivo_cancelacion : VARCHAR(255)&#xa;ruta_soporte_cancelacion : VARCHAR(255)" style="swimlane;fontStyle=1;startSize=24;fillColor=#E8F5E9;strokeColor=#226D00;" vertex="1" parent="1">
-          <mxGeometry x="330" y="340" width="255" height="175" as="geometry" />
-        </mxCell>
-        <mxCell id="t_asi" value="asistencia&#xa;---&#xa;PK id_asistencia : INTEGER&#xa;FK,UK1 id_sesion : INTEGER&#xa;FK,UK1 id_aprendiz : INTEGER&#xa;estado : VARCHAR(15)&#xa;origen : VARCHAR(25)&#xa;marca_tiempo : TIMESTAMP&#xa;motivo_manual : VARCHAR(255)&#xa;FK id_usuario_registro : INTEGER" style="swimlane;fontStyle=1;startSize=24;fillColor=#E8F5E9;strokeColor=#226D00;" vertex="1" parent="1">
-          <mxGeometry x="650" y="340" width="245" height="175" as="geometry" />
-        </mxCell>
-        <mxCell id="t_inc" value="incidencia&#xa;---&#xa;PK id_incidencia : INTEGER&#xa;FK id_sesion : INTEGER&#xa;FK id_aprendiz : INTEGER&#xa;tipo_incidencia : VARCHAR(40)&#xa;intentos_fallidos : INTEGER&#xa;estado : VARCHAR(20)&#xa;decision_instructor : VARCHAR(255)&#xa;FK id_usuario_resuelve : INTEGER&#xa;fecha_resolucion : TIMESTAMP" style="swimlane;fontStyle=1;startSize=24;fillColor=#FEF3C7;strokeColor=#B45309;" vertex="1" parent="1">
-          <mxGeometry x="330" y="575" width="255" height="190" as="geometry" />
-        </mxCell>
-        <mxCell id="t_exc" value="excusa&#xa;---&#xa;PK id_excusa : INTEGER&#xa;FK id_aprendiz : INTEGER&#xa;FK id_sesion : INTEGER&#xa;tipo_excusa : VARCHAR(40)&#xa;descripcion : VARCHAR(500)&#xa;ruta_soporte : VARCHAR(255)&#xa;estado : VARCHAR(20)&#xa;FK id_usuario_confirma : INTEGER&#xa;fecha_recepcion : TIMESTAMP" style="swimlane;fontStyle=1;startSize=24;fillColor=#FFFFFF;strokeColor=#334155;" vertex="1" parent="1">
-          <mxGeometry x="650" y="575" width="245" height="190" as="geometry" />
-        </mxCell>
-        <mxCell id="t_aud" value="auditoria&#xa;---&#xa;PK id_auditoria : INTEGER&#xa;FK id_usuario_actor : INTEGER&#xa;operacion : VARCHAR(60)&#xa;recurso : VARCHAR(80)&#xa;valor_anterior : VARCHAR(500)&#xa;valor_nuevo : VARCHAR(500)&#xa;fecha_evento : TIMESTAMP&#xa;resultado : VARCHAR(20)" style="swimlane;fontStyle=1;startSize=24;fillColor=#E2E8F0;strokeColor=#334155;" vertex="1" parent="1">
-          <mxGeometry x="30" y="610" width="235" height="180" as="geometry" />
-        </mxCell>
-        <mxCell id="t_cfg" value="parametro_sistema&#xa;---&#xa;PK id_parametro : INTEGER&#xa;UK clave : VARCHAR(50)&#xa;valor : VARCHAR(100)&#xa;descripcion : VARCHAR(200)&#xa;FK id_usuario_actualiza : INTEGER&#xa;fecha_actualizacion : TIMESTAMP" style="swimlane;fontStyle=1;startSize=24;fillColor=#E2E8F0;strokeColor=#334155;" vertex="1" parent="1">
-          <mxGeometry x="980" y="720" width="255" height="145" as="geometry" />
-        </mxCell>
-
-        <!-- Key FK edges -->
-        <mxCell id="k1" style="startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_sede" target="t_ficha"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="k2" style="startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_prog" target="t_ficha"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="k3" style="startArrow=ERmandOne;endArrow=ERoneToMany;strokeColor=#B45309;" edge="1" parent="1" source="t_ficha" target="t_fi"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="k4" style="startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#B45309;" edge="1" parent="1" source="t_usr" target="t_fi"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="k5" style="startArrow=ERmandOne;endArrow=ERzeroToOne;strokeColor=#226D00;" edge="1" parent="1" source="t_usr" target="t_apr"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="k6" style="startArrow=ERmandOne;endArrow=ERzeroToOne;strokeColor=#AD1457;" edge="1" parent="1" source="t_apr" target="t_bio"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="k7" style="startArrow=ERmandOne;endArrow=ERoneToMany;strokeColor=#006B5E;strokeWidth=2;" edge="1" parent="1" source="t_ses" target="t_qr"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="k8" style="startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#226D00;" edge="1" parent="1" source="t_ficha" target="t_ses"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="k9" style="startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#226D00;" edge="1" parent="1" source="t_ses" target="t_asi"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="k10" style="startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#226D00;" edge="1" parent="1" source="t_apr" target="t_asi"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="k11" style="startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#B45309;" edge="1" parent="1" source="t_ses" target="t_inc"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="k12" style="startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_ses" target="t_exc"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="k13" style="startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_apr" target="t_exc"><mxGeometry relative="1" as="geometry" /></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-</mxfile>
+<?xml version="1.0" encoding="UTF-8"?><mxfile host="app.diagrams.net"><diagram name="Modelo Logico Relacional (21 Tablas en 3FN) — SAB v2.3"><mxGraphModel dx="1120" dy="680" grid="1" gridSize="10"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="2" value="sede (PK id_sede)
+programa_formacion (PK id_prog)
+ambiente (FK id_sede)
+jornada (CHECK inicio&lt;fin)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2e7d32;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="25" y="80" width="230" height="115" as="geometry"/></mxCell><mxCell id="3" value="ficha (PK id_ficha, FK sede,prog)
+ficha_instructor (PK ficha,usu)
+  es_lider, materias
+competencia (FK id_programa)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#1b5e20;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="295" y="80" width="240" height="115" as="geometry"/></mxCell><mxCell id="4" value="usuario (PK id_usuario)
+  rol IN (APR, INS, SUP)
+  password_hash Argon2id
+aprendiz (FK UNIQUE id_usuario,
+  FK id_ficha)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="575" y="80" width="240" height="115" as="geometry"/></mxCell><mxCell id="5" value="horario (PK id_horario)
+  FK ficha, instructor,
+  ambiente, jornada
+  CHECK hora_inicio&lt;hora_fin
+  3 indices anti-cruce RN-027" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#ef6c00;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="855" y="80" width="235" height="115" as="geometry"/></mxCell><mxCell id="6" value="sesion (PK id_sesion)
+  FK ficha, instructor, amb, hor
+  CHECK cancelada-&gt;motivo+sop
+codigo_temporal (FK CASCADE)
+  tipo IN (QR, MANUAL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="25" y="250" width="250" height="125" as="geometry"/></mxCell><mxCell id="7" value="asistencia (PK id_asistencia)
+  FK id_sesion, id_aprendiz (RESTRICT)
+  UNIQUE (id_sesion, id_aprendiz)
+  UNIQUE (clave_idempotencia)
+  CHECK manual-&gt;motivo+resp
+  valor_anterior (RN-020)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#1b5e20;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="320" y="250" width="310" height="125" as="geometry"/></mxCell><mxCell id="8" value="consentimiento_biometrico (PK id_consentimiento)
+  FK id_aprendiz · version_aviso, autorizado, retiro
+-------------------------------------------------
+credencial_identidad (PK id_credencial)
+  FK id_aprendiz · FACIAL/WEBAUTHN · ACT/REV/SUP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4ec;strokeColor=#ad1457;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="675" y="250" width="415" height="125" as="geometry"/></mxCell><mxCell id="9" value="incidencia (PK id_incidencia)
+  FK sesion, aprendiz · intentos_fallidos
+-----------------------------------------
+excusa (PK id_excusa, FK aprendiz, sesion)
+  CHECK mime PDF/JPG/PNG &amp; &lt;=10MB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#ef6c00;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="25" y="435" width="330" height="125" as="geometry"/></mxCell><mxCell id="10" value="novedad_institucional (PK id_novedad)
+  FK id_autor · BORRADOR/PUBLICADA/RET
+-----------------------------------------
+notificacion (PK id_notificacion)
+  FK id_usuario · tipo, leida" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#6a1b9a;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="395" y="435" width="320" height="125" as="geometry"/></mxCell><mxCell id="11" value="auditoria (PK id_auditoria, FK id_actor)
+  valor_anterior, valor_nuevo, correlacion_id
+-----------------------------------------
+parametro_sistema (PK clave_parametro)
+  valor, version (sin recompilar)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eceff1;strokeColor=#455a64;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="755" y="435" width="335" height="125" as="geometry"/></mxCell><mxCell id="12" value="FK" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="255" y="135" as="sourcePoint"/><mxPoint x="295" y="135" as="targetPoint"/></mxGeometry></mxCell><mxCell id="13" value="FK" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535" y="135" as="sourcePoint"/><mxPoint x="575" y="135" as="targetPoint"/></mxGeometry></mxCell><mxCell id="14" value="FK" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="815" y="135" as="sourcePoint"/><mxPoint x="855" y="135" as="targetPoint"/></mxGeometry></mxCell><mxCell id="15" value="FK" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="415" y="195" as="sourcePoint"/><mxPoint x="150" y="250" as="targetPoint"/></mxGeometry></mxCell><mxCell id="16" value="FK" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="275" y="310" as="sourcePoint"/><mxPoint x="320" y="310" as="targetPoint"/></mxGeometry></mxCell><mxCell id="17" value="FK" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="695" y="195" as="sourcePoint"/><mxPoint x="850" y="250" as="targetPoint"/></mxGeometry></mxCell><mxCell id="18" value="FK" style="endArrow=block;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="475" y="375" as="sourcePoint"/><mxPoint x="190" y="435" as="targetPoint"/></mxGeometry></mxCell></root></mxGraphModel></diagram></mxfile>

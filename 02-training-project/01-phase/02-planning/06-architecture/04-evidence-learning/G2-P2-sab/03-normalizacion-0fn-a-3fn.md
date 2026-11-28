@@ -1,55 +1,64 @@
-# B3 · Evidencia de Normalización Paso a Paso (0FN → 1FN → 2FN → 3FN)
-## Producto G2-P2 · Sistema de Asistencia Biométrica (SAB)
+# B3 · Evidencia de Normalización Paso a Paso (`0FN → 1FN → 2FN → 3FN`) — SAB (v2.3)
 
-**Autor:** `@Stivenn-lgtm`  
-Se documenta la normalización completa de **2 tablas propias del proyecto SAB**: la **Tabla 1** parte con **llave compuesta** (evidencia violación de 1FN, dependencia parcial 2FN y transitiva 3FN) y la **Tabla 2** evidencia **dependencias transitivas 3FN** resueltas mediante la extracción de `programa_formacion` y `sede`.
+**Producto:** G2-P2 · Se normalizan **2 tablas propias reales de SAB v2.3**: una con **llave primaria compuesta** (`asistencia_sesion_raw`) y otra con **múltiples dependencias transitivas** (`programacion_horario_raw`).
 
 ---
 
-## Tabla 1 · Registro de Asistencia en Sesión (Llave Compuesta → 1FN, 2FN y 3FN)
+## Caso 1 · Tabla con Llave Compuesta: `asistencia_sesion_raw`
 
-### Estado Inicial (0FN — Planilla sin normalizar)
-`asistencia_sesion_raw(id_sesion, id_aprendiz, fecha_apertura, id_ficha, codigo_ficha, nombre_aprendiz, documento_aprendiz, contactos_emergencia, estado_asistencia, origen, marca_tiempo)`
-- **Llave primaria compuesta candidata:** `(id_sesion, id_aprendiz)`
-- **Problema 0FN:** `contactos_emergencia` almacena múltiples teléfonos separados por coma en una sola celda; `fecha_apertura` e `id_ficha` dependen solo de `id_sesion`; `nombre_aprendiz` y `documento_aprendiz` dependen solo de `id_aprendiz`; y `codigo_ficha` depende transitivamente de `id_ficha`.
+### Estado 0FN (Planilla sin normalizar recibida del proceso manual)
+`asistencia_sesion_raw(id_sesion, id_aprendiz, fecha_apertura, id_ficha, numero_ficha, nombre_aprendiz, estado_puntualidad, origen_registro, incidencias_lista)`
+- **Llave primaria compuesta:** `(id_sesion, id_aprendiz)`
+- **Problema 0FN:** `incidencias_lista` guarda varios eventos separados por coma (ej. `"Fallo facial #1, Fallo facial #2, Escalada"`), violando atomicidad.
 
-### Dependencias Funcionales (DF) Identificadas
-- `DF1 (completa): (id_sesion, id_aprendiz) → estado_asistencia, origen, marca_tiempo`
-- `DF2 (parcial sobre id_sesion): id_sesion → fecha_apertura, id_ficha, codigo_ficha`
-- `DF3 (parcial sobre id_aprendiz): id_aprendiz → documento_aprendiz, nombre_aprendiz`
-- `DF4 (transitiva): id_sesion → id_ficha → codigo_ficha`
+### Paso 1FN (Eliminar atributos multivaluados / grupos repetidos)
+Se separa `incidencias_lista` en su propia entidad `incidencia(id_incidencia PK, id_sesion FK, id_aprendiz FK, tipo, descripcion, intentos_fallidos, estado)`.  
+Queda: `asistencia_1fn(id_sesion PK, id_aprendiz PK, fecha_apertura, id_ficha, numero_ficha, nombre_aprendiz, estado_puntualidad, origen_registro)`.
 
-### Proceso Paso a Paso
+### Dependencias Funcionales (DF) en 1FN
+- `DF1 (completa): (id_sesion, id_aprendiz) → estado_puntualidad, origen_registro, fecha_hora_servidor, motivo_manual`
+- `DF2 (parcial sobre id_sesion): id_sesion → fecha_apertura, id_ficha, numero_ficha`
+- `DF3 (parcial sobre id_aprendiz): id_aprendiz → nombre_aprendiz`
+- `DF4 (transitiva): id_sesion → id_ficha → numero_ficha`
 
-| Forma Normal | Violación detectada | Dependencias funcionales (DF) | Estado resultante (después) |
-|---|---|---|---|
-| **1FN** (Atomicidad) | `contactos_emergencia` contenía varios valores en una celda (y además se decide no pedir teléfonos innecesarios por minimización `RNF-BIO-020`). | Atributos no atómicos prohibidos en 1FN. | Se elimina la columna multivaluada (si la institución requiere múltiples contactos en futuras fases, iría en tabla aparte `contacto_usuario(id_contacto, id_usuario, valor)`). Todas las columnas restantes son atómicas. |
-| **2FN** (Eliminar dependencias parciales de llave compuesta) | Con PK `(id_sesion, id_aprendiz)`: `fecha_apertura, id_ficha, codigo_ficha` dependen únicamente de `id_sesion`; `documento_aprendiz, nombre_aprendiz` dependen únicamente de `id_aprendiz`. | `id_sesion → fecha_apertura, id_ficha, codigo_ficha`<br>`id_aprendiz → documento_aprendiz, nombre_aprendiz` | Se descompone en 3 tablas:<br>• `asistencia(id_asistencia PK, id_sesion FK UK1, id_aprendiz FK UK1, estado, origen, marca_tiempo)`<br>• `sesion_tmp(id_sesion PK, fecha_apertura, id_ficha, codigo_ficha)`<br>• `aprendiz_tmp(id_aprendiz PK, documento_aprendiz, nombre_aprendiz)` |
-| **3FN** (Eliminar dependencias transitivas) | En `sesion_tmp`, `codigo_ficha` depende de `id_ficha` (atributo no clave). En `aprendiz_tmp`, `nombre_aprendiz` y `documento` pertenecen a la identidad `usuario`. | `id_sesion → id_ficha → codigo_ficha`<br>`id_aprendiz → id_usuario → documento, nombre_institucional` | Se separan en tablas finales en 3FN:<br>• `asistencia(id_asistencia PK, id_sesion FK UK1, id_aprendiz FK UK1, estado, origen, marca_tiempo, motivo_manual, id_usuario_registro FK)`<br>• `sesion(id_sesion PK, id_ficha FK, ...)`<br>• `ficha(id_ficha PK, codigo_ficha UK, ...)`<br>• `aprendiz(id_aprendiz PK, id_usuario FK UK, id_ficha FK, ...)`<br>• `usuario(id_usuario PK, documento UK, nombre_institucional, ...)` |
+### Paso 2FN (Eliminar dependencias parciales de la llave compuesta)
+- Se extraen los atributos que dependen solo de `id_sesion` a **`sesion(id_sesion PK, id_ficha FK, fecha_apertura, ...)`**.
+- Se extraen los atributos que dependen solo de `id_aprendiz` a **`aprendiz(id_aprendiz PK, id_usuario FK, ...)`** y **`usuario(id_usuario PK, nombre_completo, ...)`**.
+- En `asistencia` quedan únicamente atributos que dependen de la pareja `(id_sesion, id_aprendiz)` (se asigna `id_asistencia PK` con `UNIQUE (id_sesion, id_aprendiz)`).
 
----
-
-## Tabla 2 · Gestión de Ficha, Programa y Sede (Dependencias Transitivas → 3FN)
-
-### Estado Inicial (0FN — Ficha desnormalizada)
-`ficha_institucional_raw(id_ficha, codigo_ficha, jornada, estado_ficha, id_programa, codigo_programa, nombre_programa, nivel_formacion, id_sede, codigo_sede, nombre_sede, ciudad_sede, instructores_asignados)`
-- **Llave primaria:** `id_ficha`
-- **Problemas:** `instructores_asignados` contiene varios nombres/documentos en la misma celda (viola 1FN), y los atributos de programa y sede dependen transitivamente de atributos no clave (violan 3FN).
-
-### Dependencias Funcionales (DF) Identificadas
-- `DF1 (directa): id_ficha → codigo_ficha, jornada, estado_ficha, id_programa, id_sede`
-- `DF2 (transitiva de programa): id_ficha → id_programa → codigo_programa, nombre_programa, nivel_formacion`
-- `DF3 (transitiva de sede): id_ficha → id_sede → codigo_sede, nombre_sede, ciudad_sede`
-
-### Proceso Paso a Paso
-
-| Forma Normal | Violación detectada | Dependencias funcionales (DF) | Estado resultante (después) |
-|---|---|---|---|
-| **1FN** (Atomicidad) | `instructores_asignados` guarda varios instructores en una sola celda y omite historial de liderazgo (`RN-02`). | Grupo repetitivo N:M dentro de una celda. | Se extrae a la tabla asociativa `ficha_instructor(id_asignacion PK, id_ficha FK, id_usuario_instructor FK, es_lider, fecha_asignacion, fecha_fin, estado)`. |
-| **2FN** (Llave simple) | La llave primaria `id_ficha` es simple (un solo atributo); no existen dependencias parciales. | `id_ficha → todos los atributos restantes` | La tabla queda en 2FN conservando todavía las dependencias transitivas `DF2` y `DF3`. |
-| **3FN** (Eliminar dependencias transitivas) | `codigo_programa, nombre_programa, nivel_formacion` dependen de `id_programa`; `codigo_sede, nombre_sede, ciudad_sede` dependen de `id_sede`. Si cambia el nombre de la sede o del programa habría anomalía de actualización en todas las fichas. | `id_programa → codigo_programa, nombre_programa, nivel_formacion`<br>`id_sede → codigo_sede, nombre_sede, ciudad_sede` | Se descompone en 3 tablas finales en 3FN:<br>• `ficha(id_ficha PK, id_sede FK, id_programa FK, codigo_ficha UK, jornada, estado)`<br>• `programa_formacion(id_programa PK, codigo_programa UK, nombre_programa, nivel_formacion)`<br>• `sede(id_sede PK, codigo_sede UK, nombre, ciudad, estado)` |
+### Paso 3FN (Eliminar dependencias transitivas)
+- Como `id_sesion → id_ficha → numero_ficha`, se retira `numero_ficha` de `sesion` y permanece únicamente en **`ficha(id_ficha PK, numero_ficha UNIQUE, ...)`**.
+- **Resultado final en 3FN:** `ficha`, `sesion`, `usuario`, `aprendiz`, `asistencia` e `incidencia` — sin redundancia ni anomalías de inserción, actualización o borrado.
 
 ---
 
-## Verificación de Desnormalización
-No se aplica ninguna desnormalización intencional en las 14 tablas del modelo: todas cumplen **3FN** sin dependencias parciales ni transitivas. El rendimiento de consultas estadísticas (`RNF-BIO-007`) se garantiza mediante índices compuestos en [05-script-creacion-sab.sql](./05-script-creacion-sab.sql).
+## Caso 2 · Tabla con Dependencias Transitivas: `programacion_horario_raw`
+
+### Estado 0FN / 1FN (Hoja de horarios de coordinación antes de SAB)
+`programacion_horario_raw(id_horario PK, dia_semana, hora_inicio, hora_fin, id_ficha, numero_ficha, id_programa, nombre_programa, nivel_programa, id_ambiente, nombre_ambiente, id_sede, nombre_sede, id_jornada, nombre_jornada, id_instructor, materias_csv)`
+- **Problema 0FN:** `materias_csv` puede contener varias materias/competencias en una sola celda.
+
+### Paso 1FN
+Se deja `materia` atómica por bloque horario (una competencia/materia por registro de `horario`) y las competencias del programa se gestionan en `competencia(id_competencia PK, id_programa FK, codigo, nombre, resultado_aprendizaje)`.
+
+### Paso 2FN
+Como la llave primaria `id_horario` es simple (una sola columna), no existen dependencias parciales; la tabla pasa automáticamente a 2FN.
+
+### Dependencias Funcionales Transitivas detectadas en 2FN
+- `DF1 (directa): id_horario → dia_semana, hora_inicio, hora_fin, materia, id_ficha, id_ambiente, id_jornada, id_instructor`
+- `DF2 (transitiva 1): id_horario → id_ficha → numero_ficha, id_programa`
+- `DF3 (transitiva 2): id_ficha → id_programa → nombre_programa, nivel_programa`
+- `DF4 (transitiva 3): id_horario → id_ambiente → nombre_ambiente, id_sede`
+- `DF5 (transitiva 4): id_ambiente → id_sede → nombre_sede`
+- `DF6 (transitiva 5): id_horario → id_jornada → nombre_jornada`
+
+### Paso 3FN (Eliminar todas las dependencias transitivas)
+Se descompone en tablas limpias donde cada atributo no clave depende únicamente de su llave primaria:
+- `sede(id_sede PK, codigo_sede UNIQUE, nombre, direccion, activa)`
+- `programa_formacion(id_programa PK, codigo_programa UNIQUE, nombre, nivel, activo)`
+- `ambiente(id_ambiente PK, id_sede FK, codigo_ambiente, nombre, capacidad, activo)`
+- `jornada(id_jornada PK, nombre UNIQUE, hora_inicio, hora_fin, activa)`
+- `ficha(id_ficha PK, id_sede FK, id_programa FK, numero_ficha UNIQUE, ...)`
+- `horario(id_horario PK, id_ficha FK, id_instructor FK, id_ambiente FK, id_jornada FK, dia_semana, hora_inicio, hora_fin, materia, activo)`
+
+**Conclusión:** El esquema completo de `21` tablas queda en **Tercera Forma Normal (3FN)** sin desnormalizaciones innecesarias.
